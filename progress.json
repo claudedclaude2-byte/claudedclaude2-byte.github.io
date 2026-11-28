@@ -181,6 +181,10 @@
         {
           "title": "Checked: guided retry of a saved fictional fee review",
           "detail": "Focused checks of a private fictional fee-review candidate confirmed that an incomplete result remains available. A fresh eligible retry reuses the saved choice, runs the evaluator once and preserves the earlier partial result. Mismatched saved choices and reused output locations are refused. The candidate passed 41 scoped controls. Operator guidance is being clarified; installed, physical-computer and firm evaluations remain pending."
+        },
+        {
+          "title": "Checked: a fresh sender card in the recipient browser",
+          "detail": "A fresh fictional packet and separately copied sender card were checked through the normal recipient browser workflow. The current card and complete original matched; a stale card showed a mismatch, and mixed card and manual inputs were refused. The browser and local service were closed after the check. The earlier archived packet still needs its own separately sourced card evidence. Installed-package validation, physical-machine checks, customer acceptance and release remain open."
         }
       ]
     },
@@ -415,10 +419,6 @@
         {
           "title": "In progress: final Linux check of the updated build",
           "detail": "The Linux check of the updated build could not start: the development computer did not have enough free memory for the container that the check runs in, and the check is set to refuse to start rather than run short of memory, so nothing ran and no Linux result is claimed for this build. A Linux check of the earlier candidate had also been started but did not finish. A further attempt on 23 October 2026 could not start either: the development computer did not have enough free memory for the shared Docker safety limit, so no test ran and nothing was released. That updated build itself has not been checked on Linux. Later builds were checked on Linux in separate, partial runs that are described under the final checks of those builds; they do not replace the Linux result for the updated build, which stays open. Until all checks are done, the evaluation stays limited to fictional or non-confidential documents. Nothing is released; independent review, acceptance, release and a test on a separate computer remain open."
-        },
-        {
-          "title": "In progress: preparing a separate sender-card check",
-          "detail": "Preparation has started for a fictional sender-card check through the ordinary recipient browser workflow. The planned check will supply the card separately from the packet and original, then examine member comparisons, reselection and refusal behaviour. The sender-card result is pending."
         }
       ]
     },
