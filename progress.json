@@ -238,7 +238,7 @@
       "items": [
         {
           "title": "Pilot evaluation and target-Mac evidence",
-          "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. It has not been launched on a Mac. Physical Apple Silicon first use and evaluation by a firm remain open."
+          "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. A physical Mac launch and evaluation by a firm remain open."
         },
         {
           "title": "Costs-review integration in place",
