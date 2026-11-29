@@ -205,6 +205,10 @@
         {
           "title": "Checked how completed Windows run receipts are matched",
           "detail": "A private verifier update requires a completed live host receipt to carry its run identifier and one-use value. The 134 focused checks covered the new requirement and handling of earlier, stopped and dry-run receipts. The installed one-fee run remains open."
+        },
+        {
+          "title": "Checked the standalone Windows receipt verifier and Mac return guide",
+          "detail": "The private standalone Windows receipt verifier passed 184 focused tests and ran from a relocated folder on a fictional input. The maintained Mac guide now covers partial returns and passed 61 documentation checks."
         }
       ]
     },
@@ -213,8 +217,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Windows proof checks and Mac intake guide in progress",
-          "detail": "Work is under way on checks for missing Windows receipts, reporting an unconfirmed cleanup, and documenting how to handle a partial return from a Mac operator. The installed one-fee Windows run, the physical Mac return and firm evaluation remain open."
+          "title": "Correction to the Windows single-fee reference in progress",
+          "detail": "The installed one-fee Windows Sandbox exercise passed 53 of 54 checks. The failed export comparison used a reference with an older finding fingerprint. The four other installed workflows passed all 553 checks, and the Sandbox closed. Work is under way to verify the reference for a fresh run. The physical Mac return and firm evaluation remain open."
         },
         {
           "title": "Costs-review integration in place",
