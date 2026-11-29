@@ -200,7 +200,7 @@
         },
         {
           "title": "Checked intake for a Mac check that stops early",
-          "detail": "A private intake update checks the structure and kit identity of a returned evidence archive when the operator stops before the full report. Nine focused checks passed with fictional files. Physical Apple Silicon observations still await the operator’s return."
+          "detail": "The private repair is integrated in the normal intake tool. It passed 254 checks, with one symbolic-link case skipped on the test host. Fictional archives verified both full and early-stop intake paths. Physical Apple Silicon observations still await the operator’s return."
         },
         {
           "title": "Checked how completed Windows run receipts are matched",
