@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked: fresh single-fee rehearsal",
+          "detail": "A freshly staged fictional fee exercise passed all 361 preparation checks and all 53 export checks. An independent verifier matched the expected and exported packet and refused four inconsistent returns. The result covers the offline rehearsal."
+        },
+        {
           "title": "Published: one-minute fictional costs review",
           "detail": "The browser walkthrough follows a queried expert fee from the bill of costs to its fee note and records the difference in a draft review note. Both amounts link back to their original pages in a fictional PDF bundle."
         },
@@ -233,8 +237,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Offline rehearsal and pilot evaluation",
-          "detail": "Work is under way to rehearse the single-fee export from a freshly staged plan and verify the returned evidence independently. The pilot intake is being prepared to record the exact package and first-use observations. The physical Apple Silicon run and evaluation by a firm remain open."
+          "title": "Pilot evaluation and Apple Silicon preparation",
+          "detail": "The fictional evaluator exercise is prepared with a separate answer key, and the intake checks the identity of the delivered Mac kit. Source checks also verified the file list and dependency pins for a newer Apple Silicon candidate. A physical Apple Silicon run and evaluation by a firm remain open."
         },
         {
           "title": "Costs-review integration in place",
