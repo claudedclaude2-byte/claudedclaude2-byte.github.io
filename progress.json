@@ -8,7 +8,7 @@
       "items": [
         {
           "title": "Checked: fresh single-fee rehearsal",
-          "detail": "A freshly staged fictional fee exercise passed all 361 preparation checks and all 53 export checks. An independent verifier matched the expected and exported packet and refused four inconsistent returns. The result covers the offline rehearsal."
+          "detail": "A freshly staged fictional fee exercise passed all 361 preparation checks and all 53 export checks. An independent verifier matched the expected and exported packet and refused four inconsistent returns. The result covers the offline rehearsal. A new run through the repaired standalone tool passed the same checks with the corrected Windows process-ownership check. It also refused an occupied output folder and a verification folder inside the received evidence."
         },
         {
           "title": "Published: one-minute fictional costs review",
@@ -238,7 +238,7 @@
       "items": [
         {
           "title": "Pilot evaluation and Apple Silicon preparation",
-          "detail": "The fictional evaluator exercise is prepared with a separate answer key, and the intake checks the identity of the delivered Mac kit. Source checks also verified the file list and dependency pins for a newer Apple Silicon candidate. A physical Apple Silicon run and evaluation by a firm remain open."
+          "detail": "The fictional evaluator exercise is prepared with a separate answer key, and the intake checks the identity of the delivered Mac kit. Source checks also verified the file list and dependency pins for a newer Apple Silicon candidate. All 17 pinned build inputs were verified in the existing cache. A physical Apple Silicon run and evaluation by a firm remain open."
         },
         {
           "title": "Costs-review integration in place",
