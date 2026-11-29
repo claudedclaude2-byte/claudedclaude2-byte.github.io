@@ -222,7 +222,7 @@
       "items": [
         {
           "title": "Installed Windows single-fee validation pending",
-          "detail": "The installed Windows Sandbox exercise passed 53 of 54 checks. The single-fee export failed its byte comparison against the older reference. The four other installed workflows passed all 553 checks, and the Sandbox closed. A fresh installed check, the physical Mac return and firm evaluation remain open."
+          "detail": "The installed Windows Sandbox exercise passed 53 of 54 checks. The single-fee export failed its byte comparison against the older reference. The four other installed workflows passed all 553 checks, and the Sandbox closed. A fresh installed check, the physical Mac return and firm evaluation remain open. Work is under way to carry a fresh reference through the installed test tooling and verify it against the evidence returned by the run."
         },
         {
           "title": "Costs-review integration in place",
