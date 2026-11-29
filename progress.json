@@ -209,6 +209,10 @@
         {
           "title": "Checked the standalone Windows receipt verifier and Mac return guide",
           "detail": "The private standalone Windows receipt verifier passed 184 focused tests and ran from a relocated folder on a fictional input. The maintained Mac guide now covers partial returns and passed 61 documentation checks."
+        },
+        {
+          "title": "Checked a fresh single-fee reference in the source journey",
+          "detail": "The normal source-mode journey using the same test driver as the installed run passed all 53 checks with a fresh independently prepared reference. The same exact-byte comparison rejected the stale reference. The combined Windows receipt tooling passed 283 focused checks."
         }
       ]
     },
@@ -217,8 +221,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Correction to the Windows single-fee reference in progress",
-          "detail": "The installed one-fee Windows Sandbox exercise passed 53 of 54 checks. The failed export comparison used a reference with an older finding fingerprint. The four other installed workflows passed all 553 checks, and the Sandbox closed. Work is under way to verify the reference for a fresh run. The physical Mac return and firm evaluation remain open."
+          "title": "Installed Windows single-fee validation pending",
+          "detail": "The installed Windows Sandbox exercise passed 53 of 54 checks. The single-fee export failed its byte comparison against the older reference. The four other installed workflows passed all 553 checks, and the Sandbox closed. A fresh installed check, the physical Mac return and firm evaluation remain open."
         },
         {
           "title": "Costs-review integration in place",
