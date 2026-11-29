@@ -217,6 +217,10 @@
         {
           "title": "Passed all 54 installed Windows single-fee checks",
           "detail": "On 29 November the Windows Sandbox pilot passed all 54 checks on a fictional fee. The test prepared its expected packet from the fresh dossier before export. All four exported copies matched it byte for byte. The other four installed workflows passed all 553 checks, and the Sandbox closed."
+        },
+        {
+          "title": "Verified a fresh single-fee export from a copied staging package",
+          "detail": "In a fictional source-mode run on Windows, all 361 preparation checks and 53 export checks passed. The independent verifier confirmed a byte-for-byte packet match and refused four altered inputs. The command-line verifier also accepted the same preserved evidence."
         }
       ]
     },
@@ -225,8 +229,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Portable Windows test tooling and pilot evaluation",
-          "detail": "Separate work is integrating the fresh single-fee reference into the portable Windows staging and receipt tools. Physical Mac observations and evaluation by a firm remain open."
+          "title": "Packaging the offline single-fee verifier",
+          "detail": "The offline verification command works on the preserved Windows rehearsal. Work is under way on checking the same command from a relocated standalone package. Physical Mac observations and evaluation by a firm remain open."
         },
         {
           "title": "Costs-review integration in place",
