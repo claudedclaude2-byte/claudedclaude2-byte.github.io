@@ -213,6 +213,10 @@
         {
           "title": "Checked a fresh single-fee reference in the source journey",
           "detail": "The normal source-mode journey using the same test driver as the installed run passed all 53 checks with a fresh independently prepared reference. The same exact-byte comparison rejected the stale reference. The combined Windows receipt tooling passed 283 focused checks. A portable utility rebuilt the same expected bytes from relocated fictional inputs and passed six invalid-input refusal checks."
+        },
+        {
+          "title": "Passed all 54 installed Windows single-fee checks",
+          "detail": "On 29 November the Windows Sandbox pilot passed all 54 checks on a fictional fee. The test prepared its expected packet from the fresh dossier before export. All four exported copies matched it byte for byte. The other four installed workflows passed all 553 checks, and the Sandbox closed."
         }
       ]
     },
@@ -221,8 +225,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Installed Windows single-fee validation pending",
-          "detail": "The installed Windows Sandbox exercise passed 53 of 54 checks. The single-fee export failed its byte comparison against the older reference. The four other installed workflows passed all 553 checks, and the Sandbox closed. A fresh installed check, the physical Mac return and firm evaluation remain open. Work is under way to carry a fresh reference through the installed test tooling and verify it against the evidence returned by the run."
+          "title": "Portable Windows test tooling and pilot evaluation",
+          "detail": "Separate work is integrating the fresh single-fee reference into the portable Windows staging and receipt tools. Physical Mac observations and evaluation by a firm remain open."
         },
         {
           "title": "Costs-review integration in place",
