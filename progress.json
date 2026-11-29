@@ -221,6 +221,10 @@
         {
           "title": "Verified a fresh single-fee export from a copied staging package",
           "detail": "In a fictional source-mode run on Windows, all 361 preparation checks and 53 export checks passed. The independent verifier confirmed a byte-for-byte packet match and refused four altered inputs. The command-line verifier also accepted the same preserved evidence."
+        },
+        {
+          "title": "Verified the portable offline staging and verifier",
+          "detail": "On Windows, the combined staging and receipt tools passed all 284 focused checks. A copied staging package created and verified the opt-in reference plan. The standalone verifier accepted the preserved fictional result after the verifier, evidence and independent reference tool were relocated together."
         }
       ]
     },
@@ -229,8 +233,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Packaging the offline single-fee verifier",
-          "detail": "The offline verification command works on the preserved Windows rehearsal. Work is under way on checking the same command from a relocated standalone package. Physical Mac observations and evaluation by a firm remain open."
+          "title": "Pilot evaluation and target-Mac evidence",
+          "detail": "Physical Mac observations and evaluation by a firm remain open. The public Windows results above cover the installed run and the separate offline tooling checks."
         },
         {
           "title": "Costs-review integration in place",
