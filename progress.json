@@ -212,7 +212,7 @@
         },
         {
           "title": "Checked a fresh single-fee reference in the source journey",
-          "detail": "The normal source-mode journey using the same test driver as the installed run passed all 53 checks with a fresh independently prepared reference. The same exact-byte comparison rejected the stale reference. The combined Windows receipt tooling passed 283 focused checks."
+          "detail": "The normal source-mode journey using the same test driver as the installed run passed all 53 checks with a fresh independently prepared reference. The same exact-byte comparison rejected the stale reference. The combined Windows receipt tooling passed 283 focused checks. A portable utility rebuilt the same expected bytes from relocated fictional inputs and passed six invalid-input refusal checks."
         }
       ]
     },
