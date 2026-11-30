@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked the combined evidence verifier",
+          "detail": "The final verifier checked the saved fictional rehearsal and installed Windows trial records in their own modes and rejected nine invalid inputs. Focused suites recorded 417 passes and one skip on the integrated code, then 36 passes on the final candidate. A broader test run stopped partway through. A fresh installed run and firm evaluation remain open."
+        },
+        {
           "title": "Checked: fresh single-fee rehearsal",
           "detail": "A freshly staged fictional fee exercise passed all 361 preparation checks and all 53 export checks. An independent verifier matched the expected and exported packet and refused four inconsistent returns. The result covers the offline rehearsal. A new run through the repaired standalone tool passed the same checks with the corrected Windows process-ownership check. It also refused an occupied output folder and a verification folder inside the received evidence."
         },
@@ -236,10 +240,6 @@
       "id": "working",
       "title": "Acceptance still open",
       "items": [
-        {
-          "title": "Offline and installed evidence verification in progress",
-          "detail": "Work has begun on a shared tool for checking the fictional offline rehearsal and the records from the installed Windows trial. Each result keeps its own evidence and verification requirements. Focused checks on the combined tool are pending."
-        },
         {
           "title": "Pilot evaluation and target-Mac evidence",
           "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. A physical Mac launch and evaluation by a firm remain open."
