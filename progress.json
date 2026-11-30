@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked the Windows verifier source",
+          "detail": "A fresh checkout with standard Windows settings preserved the original verification runner and the installed-reference runner byte for byte. We checked that checkout and the combined source in separate offline runs. Each run accounted for all 2,324 tests across 44 files, with 2,321 passes and three skips."
+        },
+        {
           "title": "Checked the combined evidence verifier",
           "detail": "The final verifier checked the saved fictional rehearsal and installed Windows trial records in their respective modes and rejected nine invalid inputs. The integrated code recorded 417 passes and one skip. The final candidate passed 36 added checks and 263 checks across five further regression files. A companion command reference clarifies which claims each mode supports. The broader suite stopped partway through. A fresh installed run and firm evaluation remain open."
         },
@@ -241,8 +245,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Windows verification in progress",
-          "detail": "On 30 November we began checking whether a standard Windows checkout preserves the exact files used to verify a case handoff. A separate offline run covers 44 test files. We are also checking that tests run outside the project folder and that every collected test has a recorded result."
+          "title": "Checking the two extracted verifier packages",
+          "detail": "We are checking the full verifier source and the standalone verifier after extracting each from its private ZIP file. The functional checks use previously saved handoff records."
         },
         {
           "title": "Pilot evaluation and target-Mac evidence",
