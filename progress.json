@@ -7,8 +7,12 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked the two extracted verifier packages",
+          "detail": "When we ran the extracted source without a Git checkout, all 11 historical cases gave the expected result. The standalone verifier reproduced the documented mismatch in a fictional handoff. It also refused an older record that lacked the original field identifying the staged tools. A separate update to the operator guide explains how to tell a missing field from evidence that different tools were used."
+        },
+        {
           "title": "Checked the Windows verifier source",
-          "detail": "A fresh checkout with standard Windows settings preserved the original verification runner and the installed-reference runner byte for byte. We checked that checkout and the combined source in separate offline runs. Each run accounted for all 2,324 tests across 44 files, with 2,321 passes and three skips."
+          "detail": "A fresh checkout with standard Windows settings preserved the original verification runner and the installed-reference runner byte for byte. We checked that checkout and the combined source in separate offline runs. Each run accounted for all 2,324 tests across 44 files, with 2,321 passes and three skips. Two of the three skipped tests later passed in a separate run using their original saved inputs."
         },
         {
           "title": "Checked the combined evidence verifier",
@@ -244,10 +248,6 @@
       "id": "working",
       "title": "Acceptance still open",
       "items": [
-        {
-          "title": "Checking the two extracted verifier packages",
-          "detail": "We are checking the full verifier source and the standalone verifier after extracting each from its private ZIP file. The functional checks use previously saved handoff records."
-        },
         {
           "title": "Pilot evaluation and target-Mac evidence",
           "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. A physical Mac launch and evaluation by a firm remain open."
