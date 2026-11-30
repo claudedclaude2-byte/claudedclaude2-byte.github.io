@@ -241,6 +241,10 @@
       "title": "Acceptance still open",
       "items": [
         {
+          "title": "Windows verification in progress",
+          "detail": "On 30 November we began checking whether a standard Windows checkout preserves the exact files used to verify a case handoff. A separate offline run covers 44 test files. We are also checking that tests run outside the project folder and that every collected test has a recorded result."
+        },
+        {
           "title": "Pilot evaluation and target-Mac evidence",
           "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. A physical Mac launch and evaluation by a firm remain open."
         },
