@@ -7,6 +7,14 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Validated the single-decode matter preview",
+          "detail": "The preview fills the form from the object accepted by its bounded validator and preserves the editable text and explicit Save step. Focused preview checks passed. The related PDF and recipient batch passed all 81 checks with the pinned PDF library."
+        },
+        {
+          "title": "Checked recipient summary downloads in Edge",
+          "detail": "The private source trial passed 17 browser checks with JavaScript disabled. It downloaded a summary for the original fictional packet, refused a different packet with the same filename and showed a fixed message for an oversized custody card."
+        },
+        {
           "title": "Prepared the offline Apple Silicon first-use exercise",
           "detail": "Built private participant and facilitator kits for a fictional fee review with source-page links. Automated checks confirmed the contents and separation, and two extraction methods reproduced the same files. First use on a physical Apple Silicon Mac and firm evaluation remain pending."
         },
@@ -281,8 +289,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Matter preview parsing in progress",
-          "detail": "The next private source change keeps the matter preview on its existing bounded decoder and preserves the editable text. The combined source checks are pending."
+          "title": "Source checks for the preview candidate",
+          "detail": "A follow-up is repairing existing source-check findings for the preview, with focused controls for UTF-8 handling, PDF inspection and the form boundary. Combined product verification is pending."
         },
         {
           "title": "Windows participant handoff and firm evaluation",
