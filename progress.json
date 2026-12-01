@@ -270,7 +270,7 @@
       "items": [
         {
           "title": "Windows participant handoff and firm evaluation",
-          "detail": "A single package combining the Windows evaluation materials and participant exercise is planned. Distribution, a participant session with the installed application and evaluation by a firm remain pending."
+          "detail": "The private Windows delivery package now combines the unchanged installer package and participant exercise with a Start Here guide. Two builds produced identical bytes and extraction checks verified both original components. Distribution, a participant session with the installed application and evaluation by a firm remain pending."
         },
         {
           "title": "Pilot evaluation and target-Mac evidence",
