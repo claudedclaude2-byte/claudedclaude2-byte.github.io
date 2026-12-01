@@ -7,6 +7,14 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Prepared the offline Apple Silicon first-use exercise",
+          "detail": "Built private participant and facilitator kits for a fictional fee review with source-page links. Automated checks confirmed the contents and separation, and two extraction methods reproduced the same files. First use on a physical Apple Silicon Mac and firm evaluation remain pending."
+        },
+        {
+          "title": "Ran the offline facilitator workflow in Edge",
+          "detail": "Passed 17 scripted checks in local Edge with JavaScript disabled. The private source trial loaded a fictional matter, preserved explicit saving with the inbox unavailable, and delivered the revision after the inbox was restored."
+        },
+        {
           "title": "Checked the offline Windows delivery without extracting it",
           "detail": "On a private fictional Windows evaluation package, the read-only verifier checked five archive members and matched both original package fingerprints without extracting files. Focused checks of the recipient tool confirmed that a reported checksum mismatch fails the verification even if PowerShell exits successfully."
         },
@@ -273,8 +281,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Apple Silicon participant exercise in progress",
-          "detail": "Work is under way on an offline first-use exercise for Apple Silicon, with separate materials for the participant and facilitator. The exercise uses a fictional fee review with source-page links. First use on a physical Mac and firm evaluation remain pending."
+          "title": "Matter preview parsing in progress",
+          "detail": "The next private source change keeps the matter preview on its existing bounded decoder and preserves the editable text. The combined source checks are pending."
         },
         {
           "title": "Windows participant handoff and firm evaluation",
