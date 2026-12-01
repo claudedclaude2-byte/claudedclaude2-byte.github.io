@@ -7,6 +7,18 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Windows participant and facilitator packs checked",
+          "detail": "Both private first-use packs passed checks after extraction in two folders. Only the facilitator pack contains the answer key. In two fresh folders, the supplier's portable form checker recognised the blank supplied in the final participant pack and found zero observations. In both folders it classified a partly filled fictional form as partial and refused a fictional form with a mismatched identity. In Windows PowerShell 5.1, the supplied file check printed DIFFERENT after a one-byte change. The command still exited successfully, so operators need to read the result for each file."
+        },
+        {
+          "title": "Browser rehearsal of the Windows participant exercise",
+          "detail": "In an automated Edge run from the application source, the linked fictional PDF page was visible in the browser. Cancelling the preview cleared the form and left the workspace unchanged. The downloaded packet included the selected excerpt and typed note. Both the preview and the packet omitted the private follow-up reason and next step."
+        },
+        {
+          "title": "Privacy checks for Windows support reports",
+          "detail": "In eight fictional support cases, the revised checker kept test filenames and marked sample text out of its reports and command output. It counted unknown diagnostic codes, reported recognised support categories and refused a sample containing simulated sensitive information."
+        },
+        {
           "title": "Revised Windows verifier and standalone ZIP checked",
           "detail": "The full offline Windows test run recorded 2,342 passes and three skips. Two of the skipped tests passed separately with their original archived evidence files. Two builds produced identical standalone ZIPs. The packaged verifier identified a missing tool summary in an older handoff, refused verification and wrote no output. For the fictional handoff it returned FIXTURE_ONLY, with 23 of 25 required checks unmatched."
         },
@@ -257,8 +269,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Portable Windows participant exercise and firm evaluation",
-          "detail": "A separate portable Windows exercise pack for participants is planned. Evaluation by a firm is pending."
+          "title": "Windows participant handoff and firm evaluation",
+          "detail": "A single package combining the Windows evaluation materials and participant exercise is planned. Distribution, a participant session with the installed application and evaluation by a firm remain pending."
         },
         {
           "title": "Pilot evaluation and target-Mac evidence",
