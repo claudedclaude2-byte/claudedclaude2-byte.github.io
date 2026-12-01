@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Revised Windows verifier and standalone ZIP checked",
+          "detail": "The full offline Windows test run recorded 2,342 passes and three skips. Two of the skipped tests passed separately with their original archived evidence files. Two builds produced identical standalone ZIPs. The packaged verifier identified a missing tool summary in an older handoff, refused verification and wrote no output. For the fictional handoff it returned FIXTURE_ONLY, with 23 of 25 required checks unmatched."
+        },
+        {
           "title": "Clearer explanations when the verifier refuses a handoff",
           "detail": "The private verifier now explains when the original handoff record is missing tool details, when those details are incomplete or malformed, and when they identify a different set of tools. Focused checks confirmed all three explanations."
         },
@@ -253,12 +257,12 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Checking the revised verifier and its package",
-          "detail": "Broader regression and package checks are under way. They cover saved handoff cases and whether a repeat build produces the same standalone ZIP. A separate portable Windows exercise pack for participants is planned. Evaluation by a firm is pending."
+          "title": "Portable Windows participant exercise and firm evaluation",
+          "detail": "A separate portable Windows exercise pack for participants is planned. Evaluation by a firm is pending."
         },
         {
           "title": "Pilot evaluation and target-Mac evidence",
-          "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. A physical Mac launch and evaluation by a firm remain open."
+          "detail": "The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. All 98 arm64 binary slices declared macOS 11.0 as their minimum. These build settings are consistent with the application's requirement for macOS 12 or later. The oldest macOS version that runs this package is still unverified. First use on a physical M1 Mac and evaluation by a firm remain pending."
         },
         {
           "title": "Costs-review integration in place",
