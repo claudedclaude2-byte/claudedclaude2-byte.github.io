@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked the offline Windows delivery without extracting it",
+          "detail": "On a private fictional Windows evaluation package, the read-only verifier checked five archive members and matched both original package fingerprints without extracting files. Focused checks of the recipient tool confirmed that a reported checksum mismatch fails the verification even if PowerShell exits successfully."
+        },
+        {
           "title": "Windows participant and facilitator packs checked",
           "detail": "Both private first-use packs passed checks after extraction in two folders. Only the facilitator pack contains the answer key. In two fresh folders, the supplier's portable form checker recognised the blank supplied in the final participant pack and found zero observations. In both folders it classified a partly filled fictional form as partial and refused a fictional form with a mismatched identity. In Windows PowerShell 5.1, the supplied file check printed DIFFERENT after a one-byte change. The command still exited successfully, so operators need to read the result for each file."
         },
@@ -268,6 +272,10 @@
       "id": "working",
       "title": "Acceptance still open",
       "items": [
+        {
+          "title": "Apple Silicon participant exercise in progress",
+          "detail": "Work is under way on an offline first-use exercise for Apple Silicon, with separate materials for the participant and facilitator. The exercise uses a fictional fee review with source-page links. First use on a physical Mac and firm evaluation remain pending."
+        },
         {
           "title": "Windows participant handoff and firm evaluation",
           "detail": "The private Windows delivery package now combines the unchanged installer package and participant exercise with a Start Here guide. Two builds produced identical bytes and extraction checks verified both original components. Distribution, a participant session with the installed application and evaluation by a firm remain pending."
