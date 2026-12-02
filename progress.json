@@ -7,6 +7,14 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked the integrated pilot source",
+          "detail": "The private candidate passed 395 focused checks on Windows, with 11 skipped. The run covered saving a preview with the inbox unavailable, opening verified originals, recipient summary responses, typed card refusals and the Linux test inventory. Installed and firm evaluation remain pending."
+        },
+        {
+          "title": "Measured workspace writes during the recipient check",
+          "detail": "A separate Edge run passed all 21 checks with JavaScript disabled. The inbox and workspace snapshots matched across the recipient actions, and both fictional packet hashes matched."
+        },
+        {
           "title": "Validated the single-decode matter preview",
           "detail": "The preview fills the form from the object accepted by its bounded validator and preserves the editable text and explicit Save step. Focused preview checks passed. The related PDF and recipient batch passed all 81 checks with the pinned PDF library."
         },
@@ -288,10 +296,6 @@
       "id": "working",
       "title": "Acceptance still open",
       "items": [
-        {
-          "title": "Source checks for the preview candidate",
-          "detail": "A follow-up is repairing existing source-check findings for the preview, with focused controls for UTF-8 handling, PDF inspection and the form boundary. Combined product verification is pending."
-        },
         {
           "title": "Windows participant handoff and firm evaluation",
           "detail": "The private Windows delivery package now combines the unchanged installer package and participant exercise with a Start Here guide. Two builds produced identical bytes and extraction checks verified both original components. Distribution, a participant session with the installed application and evaluation by a firm remain pending."
