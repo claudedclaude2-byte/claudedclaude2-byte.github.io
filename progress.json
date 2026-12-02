@@ -7,12 +7,20 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked the installed Windows sender workflow",
+          "detail": "The Windows runtime installed from the relocated ZIP passed all 11 installation checks and all 11 sender handoff checks using a fictional matter."
+        },
+        {
+          "title": "Verified the recipient workflow in Microsoft Edge",
+          "detail": "All nine steps passed in an Edge window on the same installed runtime. The run followed a PDF citation and verified the served bytes. It downloaded the expected summary, rejected a modified packet and confirmed the local test port closed."
+        },
+        {
           "title": "Preserved the pilot source used for verification",
           "detail": "The exact version used for the integrated pilot checks can now be retrieved from the private project archive."
         },
         {
           "title": "Checked the integrated pilot source",
-          "detail": "The private candidate passed 395 focused checks on Windows, with 11 skipped. The run covered saving a preview with the inbox unavailable, opening verified originals, recipient summary responses, typed card refusals and the Linux test inventory. Installed and firm evaluation remain pending."
+          "detail": "The private candidate passed 395 focused checks on Windows, with 11 skipped. The run covered saving a preview with the inbox unavailable, opening verified originals, recipient summary responses, typed card refusals and the Linux test inventory. These results cover source checks on that version."
         },
         {
           "title": "Measured workspace writes during the recipient check",
@@ -301,8 +309,8 @@
       "title": "Acceptance still open",
       "items": [
         {
-          "title": "Checking file reads and the installed Windows pilot",
-          "detail": "Work is underway to check how four file readers handle invalid UTF-8. Windows sender and recipient checks are in progress with a fictional matter, and the hosted Linux run is in preparation. Firm evaluation remains pending."
+          "title": "File-reading follow-up and hosted Linux verification",
+          "detail": "The source follow-up covers four file readers that handle invalid UTF-8. Hosted Linux verification of the pilot remains pending."
         },
         {
           "title": "Windows participant handoff and firm evaluation",
@@ -548,7 +556,7 @@
       "items": [
         {
           "title": "Broader costs-review validation",
-          "detail": "Run the installed Windows journey, the Linux checks and the recipient check on the integrated handoff. Customer acceptance and product release remain open."
+          "detail": "Verify the standalone Setup.exe installer under a standard Windows user account. Visual confirmation of the displayed PDF page and evaluation by a firm remain open."
         },
         {
           "title": "Separate-computer pilot evaluation remains next",
