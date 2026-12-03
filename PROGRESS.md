@@ -6,6 +6,7 @@ Current checkpoint, 9 November 2026: the frozen pilot-validation successor compl
 
 ## Completed
 
+- [x] **A private website preview for tracing an expert fee** — In a fictional fee review, readers can open the page behind each of three findings and compare the estimate, invoice and correspondence. The preview was checked with keyboard navigation at five screen widths. A standalone copy also opened offline.
 - [x] **Checked the revised witness statement exercise** — A fictional handover lets a reader compare the earlier statement with its replacement. All 19 local links still worked after the example was moved to a different folder. Seven quotations matched their source wording.
 - [x] **Free expert fee exercise** — A three-question fictional exercise gives feedback on each answer. A one-page PDF previews the separate training kit. Trainers can enquire about team use.
 - [x] **Checked the installed Windows sender workflow** — The Windows runtime installed from the relocated ZIP passed all 11 installation checks and all 11 sender handoff checks using a fictional matter.
