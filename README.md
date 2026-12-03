@@ -16,7 +16,8 @@ Normal updates go through a pull request. GitHub Pages deploys `main` from the r
 - `platform.html`: platform and bounded-pilot guide.
 - `roadmap.html`: built capabilities, current priorities and future ambitions, plus the progress checklist.
 - `trust.html`: source, revision and review principles.
-- `assets/` and `mark.svg`: the built styles, scripts, bundled Manrope and Instrument Serif fonts, the hero image, the link-preview card (`assets/records-intelligence-share.jpg`, 1200×630) and the project mark.
-- `licenses/`: the Instrument Serif font licence.
+- `assets/` and `mark.svg` contain the built styles, scripts, Manrope and Barlow Condensed fonts, optical hero images, the link-preview card and the project mark.
+- `business-motion/` contains the three locally hosted 1920 × 1080 films, their opening-frame posters and the accessible playback controls.
+- `licenses/` contains notices for the bundled fonts, animation tools and shaders.
 
 This repository contains only the public website and its public progress data. Keep product source, private records, runtime databases, credentials and internal work logs out of it.
