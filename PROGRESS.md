@@ -87,6 +87,7 @@ Current checkpoint, 9 November 2026: the frozen pilot-validation successor compl
 
 ## Acceptance still open
 
+- [ ] **Website redesign in progress** — Work has begun to adapt the public design preview for the main website. The current pages and their editable source have been checked.
 - [ ] **File-reading follow-up and hosted Linux verification** — The source follow-up covers four file readers that handle invalid UTF-8. Hosted Linux verification of the pilot remains pending.
 - [ ] **Windows participant handoff and firm evaluation** — The private Windows delivery package now combines the unchanged installer package and participant exercise with a Start Here guide. Two builds produced identical bytes and extraction checks verified both original components. Distribution, a participant session with the installed application and evaluation by a firm remain pending.
 - [ ] **Pilot evaluation and target-Mac evidence** — The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. All 98 arm64 binary slices declared macOS 11.0 as their minimum. These build settings are consistent with the application's requirement for macOS 12 or later. The oldest macOS version that runs this package is still unverified. First use on a physical M1 Mac and evaluation by a firm remain pending.
