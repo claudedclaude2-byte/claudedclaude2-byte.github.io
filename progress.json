@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Reports explain when a document could not be searched",
+          "detail": "A private development build was checked with three fictional cases. When both readers could open a PDF but disagreed on its text, the report gave the reason and requested a page comparison. When no page could be searched, the findings showed ‘Not searched’. With a readable page, two quotations were verified and a deliberately absent passage was recorded as ‘Not found’. A mixed case kept the readable findings and flagged the other document for review. Checks on an installed customer system remain open."
+        },
+        {
           "title": "Two dates traced to one fictional email",
           "detail": "In a development check, a numbered fictional email went to human review because two readers returned its text in different orders. We corrected the reading order in our training PDF. The page looked the same, and both readers agreed. The tool then verified two quotations on page one. The email was dated 14 May and referred to a meeting on 12 May. The email gives no year. The chronology added no date. Whether the meeting happened still requires other evidence."
         },
