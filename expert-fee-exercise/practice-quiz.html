@@ -54,6 +54,7 @@
     .feedback[data-match="false"]:not(:empty) { border-color:#96521b; background:#faf0e4; }
     .feedback:empty, #score:empty { margin:0; }
     #score { font-weight:700; }
+    .visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
     footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
     @media(max-width:48rem) { .spread { grid-template-columns:1fr; } }
     @media print { header,main,footer { width:100%; } .spread { display:block; } .records { background:white; } fieldset, article { break-inside:avoid; } .actions { display:none; } }
@@ -97,7 +98,8 @@
             <p id="handover-feedback" class="feedback"></p>
           </fieldset>
           <div id="actions" class="actions" hidden><button type="submit">Check my handover</button><button type="reset">Start again</button></div>
-          <p id="score" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="score" tabindex="-1"></p>
+          <p id="quiz-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
         <noscript><details><summary>Check your answers</summary><p>Record B shows one £120 credit. The second attachment repeats CN-8. Records A, B and C give £820 − £120 − £500 = £200 at 6 February. Ask for later receipts and adjustments allocated to PV-17 before chasing it.</p></details></noscript>
       </section>
@@ -124,8 +126,13 @@
     ];
     const quiz = document.getElementById("quiz");
     const score = document.getElementById("score");
+    const status = document.getElementById("quiz-status");
+    const firstAnswer = quiz.querySelector('input[name="credit"]');
+    let statusTimer;
     document.getElementById("actions").hidden = false;
     function clearFeedback() {
+      clearTimeout(statusTimer);
+      status.textContent = "";
       score.textContent = "";
       for (const question of questions) {
         const output = document.getElementById(question.name + "-feedback");
@@ -134,7 +141,12 @@
       }
     }
     quiz.addEventListener("change", clearFeedback);
-    quiz.addEventListener("reset", clearFeedback);
+    quiz.addEventListener("reset", () => {
+      clearFeedback();
+      // Back to the first question, then confirm the restart once (a fresh write is announced again).
+      firstAnswer.focus();
+      statusTimer = setTimeout(() => { status.textContent = "Answers cleared. Start again with question 1."; }, 100);
+    });
     quiz.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!quiz.reportValidity()) return;
@@ -149,6 +161,10 @@
         output.textContent = (match ? "Correct. " : "Review this decision. ") + question.explanations[answer];
       }
       score.textContent = total + " of 3 correct. Read the source notes beneath each decision.";
+      // The notes above can push the buttons off a small screen: move focus to the score and show it.
+      // Moving focus announces the score once, so the score is not also a live region.
+      score.focus({ preventScroll: true });
+      score.scrollIntoView({ block: "center" });
     });
   </script>
 </body>
