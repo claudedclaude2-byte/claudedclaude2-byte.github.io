@@ -6,6 +6,7 @@ Current checkpoint, 9 November 2026: the frozen pilot-validation successor compl
 
 ## Completed
 
+- [x] **Checked the revised witness statement exercise** — A fictional handover lets a reader compare the earlier statement with its replacement. All 19 local links still worked after the example was moved to a different folder. Seven quotations matched their source wording.
 - [x] **Free expert fee exercise** — A three-question fictional exercise gives feedback on each answer. A one-page PDF previews the separate training kit. Trainers can enquire about team use.
 - [x] **Checked the installed Windows sender workflow** — The Windows runtime installed from the relocated ZIP passed all 11 installation checks and all 11 sender handoff checks using a fictional matter.
 - [x] **Verified the recipient workflow in Microsoft Edge** — All nine steps passed in an Edge window on the same installed runtime. The run followed a PDF citation and verified the served bytes. It downloaded the expected summary, rejected a modified packet and confirmed the local test port closed.
@@ -84,7 +85,7 @@ Current checkpoint, 9 November 2026: the frozen pilot-validation successor compl
 
 ## Acceptance still open
 
-- [ ] **Fictional chronology example** — A private example is being prepared to show how an email dated 14 May can describe a meeting on 12 May. It links each date to the wording on the source page.
+- [ ] **Fictional chronology example** — The example links the email date and the reported meeting date to the original wording. The six quotations and five local links were checked. The first A4 print took two pages. Work continues on fitting the complete example onto one page.
 - [ ] **File-reading follow-up and hosted Linux verification** — The source follow-up covers four file readers that handle invalid UTF-8. Hosted Linux verification of the pilot remains pending.
 - [ ] **Windows participant handoff and firm evaluation** — The private Windows delivery package now combines the unchanged installer package and participant exercise with a Start Here guide. Two builds produced identical bytes and extraction checks verified both original components. Distribution, a participant session with the installed application and evaluation by a firm remain pending.
 - [ ] **Pilot evaluation and target-Mac evidence** — The current private Apple Silicon runtime archive was assembled on Windows and passed package integrity and checksum verification. A standalone input checker matched all 17 files to the build manifest and refused an altered file and an extra file in separate checks. All 98 arm64 binary slices declared macOS 11.0 as their minimum. These build settings are consistent with the application's requirement for macOS 12 or later. The oldest macOS version that runs this package is still unverified. First use on a physical M1 Mac and evaluation by a firm remain pending.
