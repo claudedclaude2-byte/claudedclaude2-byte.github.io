@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconcile the piano valuation fee · Records Intelligence</title>
+  <style>
+    :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; accent-color:var(--green); font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); }
+    header, main, footer { width:min(72rem, calc(100% - 2.5rem)); margin:auto; }
+    header { padding:1.3rem 0; border-bottom:2px solid var(--green); color:var(--green); font-weight:700; }
+    h1, h2 { font-family:"STIX Two Text",Georgia,serif; line-height:1.12; font-weight:500; }
+    h1 { font-size:clamp(2.5rem, 1.6rem + 3.4vw, 4.55rem); margin:2rem 0 1rem; letter-spacing:-.035em; }
+    h2 { font-size:clamp(1.65rem,1.1rem + 1.15vw,2.15rem); margin:0 0 .85rem; }
+    .intro { max-width:65ch; font-size:1.12rem; margin:0 0 2rem; }
+    .spread { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(1.4rem,4vw,3rem); align-items:start; }
+    .records { border-top:3px solid var(--green); background:#eff4ef; padding:clamp(1rem,2.5vw,1.6rem); }
+    .records article { padding:1.12rem 0; border-top:1px solid var(--line); }
+    .records article:last-child { padding-bottom:0; }
+    .source { color:var(--green); font-size:.86rem; font-weight:700; }
+    h3 { font-size:1.08rem; margin:.15rem 0 .35rem; }
+    .records p { margin:0; }
+    .directions { color:var(--muted); margin:0 0 1.1rem; }
+    fieldset { min-width:0; margin:1.3rem 0; border:0; border-bottom:1px solid var(--line); padding:0 0 1.15rem; }
+    legend { font-weight:700; padding:0; margin-bottom:.45rem; }
+    label { display:flex; align-items:baseline; gap:.65rem; cursor:pointer; padding:.34rem .5rem; border-radius:.25rem; }
+    label:hover, label:focus-within { background:#f1f5f1; }
+    input { flex:none; margin:0; }
+    :focus-visible { outline:3px solid #9d4109; outline-offset:3px; }
+    button { color:white; background:var(--green); border:1px solid var(--green); border-radius:.2rem; padding:.65rem 1rem; font:inherit; font-weight:650; cursor:pointer; }
+    button[type=reset] { color:var(--green); background:transparent; }
+    [hidden] { display:none !important; }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+    .feedback:not(:empty) { margin:.6rem 0 0; padding:.6rem .8rem; border-left:3px solid var(--green); background:#edf4ee; }
+    .feedback[data-match="false"]:not(:empty) { border-color:#96521b; background:#faf0e4; }
+    .feedback:empty, #score:empty { margin:0; }
+    #score { font-weight:700; }
+    footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
+    @media(max-width:48rem) { .spread { grid-template-columns:1fr; } }
+    @media print { header,main,footer { width:100%; } .spread { display:block; } .records { background:white; } fieldset, article { break-inside:avoid; } .actions { display:none; } }
+  </style>
+</head>
+<body>
+  <header>Records Intelligence</header>
+  <main>
+    <h1>Reconcile the piano valuation fee</h1>
+    <p class="intro">A colleague is about to chase a balance on the Fern Hall valuation. Read the three fictional records and decide what the accounts team can support as of 6 February.</p>
+    <div class="spread">
+      <section class="records" aria-labelledby="records">
+        <h2 id="records">The records</h2>
+        <article><span class="source">Record A · page 1</span><h3>Valuation invoice · 2 February</h3>
+          <p>Invoice PV-17 bills £700 for the instrument valuation and £120 for travel to Fern Hall. The invoice shows £820 due.</p></article>
+        <article><span class="source">Record B · page 1</span><h3>Credit note · 4 February</h3>
+          <p>Credit CN-8 applies £120 to PV-17 after the visit was cancelled. A second attachment is marked “Copy of CN-8” and carries the same issue date and reference.</p></article>
+        <article><span class="source">Record C · page 1</span><h3>Receipts extract · to 6 February</h3>
+          <p>The accounts ledger records £500 received and allocated to PV-17 on 5 February. The extract ends on 6 February.</p></article>
+      </section>
+      <section aria-labelledby="review">
+        <h2 id="review">Your handover</h2>
+        <p class="directions">Select one answer for each question, then check your handover.</p>
+        <form id="quiz">
+          <fieldset><legend>1. How much credit belongs against PV-17?</legend>
+            <label><input type="radio" name="credit" value="double" required> £240 across the two attachments</label>
+            <label><input type="radio" name="credit" value="single" required> £120 under credit note CN-8</label>
+            <label><input type="radio" name="credit" value="zero" required> £0 until cash reaches the bank</label>
+            <p id="credit-feedback" class="feedback"></p>
+          </fieldset>
+          <fieldset><legend>2. What balance do the supplied records show at 6 February?</legend>
+            <label><input type="radio" name="balance" value="320" required> £320</label>
+            <label><input type="radio" name="balance" value="700" required> £700</label>
+            <label><input type="radio" name="balance" value="200" required> £200</label>
+            <p id="balance-feedback" class="feedback"></p>
+          </fieldset>
+          <fieldset><legend>3. What should the reviewer request before chasing the balance today?</legend>
+            <label><input type="radio" name="handover" value="ledger" required> A receipts and adjustments extract from 7 February through today for PV-17</label>
+            <label><input type="radio" name="handover" value="copy" required> Another copy of CN-8 from the valuer</label>
+            <label><input type="radio" name="handover" value="chase" required> Immediate collection of the balance shown on 6 February</label>
+            <p id="handover-feedback" class="feedback"></p>
+          </fieldset>
+          <div id="actions" class="actions" hidden><button type="submit">Check my handover</button><button type="reset">Start again</button></div>
+          <p id="score" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+        <noscript><details><summary>Check your answers</summary><p>Record B shows one £120 credit. The second attachment repeats CN-8. Records A, B and C give £820 − £120 − £500 = £200 at 6 February. Ask for later receipts and adjustments allocated to PV-17 before chasing it.</p></details></noscript>
+      </section>
+    </div>
+  </main>
+  <footer>Fictional training exercise. All amounts are in GBP.<p><a href="index.html">Explore the Expert Fee Review Kit</a></p></footer>
+  <script>
+    const questions = [
+      { name: "credit", correct: "single", explanations: {
+        single: "Record B, page 1 identifies both attachments as CN-8. Count the £120 credit once.",
+        double: "Check the reference in Record B, page 1. Both attachments are CN-8, so the second £120 would duplicate the first.",
+        zero: "Record B, page 1 applies the credit directly to PV-17. The cash receipt is a separate entry in Record C."
+      }},
+      { name: "balance", correct: "200", explanations: {
+        "200": "Record A, page 1 bills £820. Subtract £120 from Record B, page 1 and £500 received in Record C, page 1. That leaves £200.",
+        "320": "£320 reflects the cash receipt alone. Apply the £120 credit in Record B, page 1 as well.",
+        "700": "£700 is the revised invoice total after the credit. Record C, page 1 also shows a £500 receipt against PV-17."
+      }},
+      { name: "handover", correct: "ledger", explanations: {
+        ledger: "Record C, page 1 stops on 6 February. Later entries can show whether the £200 remained outstanding.",
+        copy: "Record B, page 1 already identifies the credit. A further copy cannot show whether a later payment arrived.",
+        chase: "Record C, page 1 only covers receipts through 6 February. The file needs later receipts and adjustments to establish today's position."
+      }}
+    ];
+    const quiz = document.getElementById("quiz");
+    const score = document.getElementById("score");
+    document.getElementById("actions").hidden = false;
+    function clearFeedback() {
+      score.textContent = "";
+      for (const question of questions) {
+        const output = document.getElementById(question.name + "-feedback");
+        output.textContent = "";
+        delete output.dataset.match;
+      }
+    }
+    quiz.addEventListener("change", clearFeedback);
+    quiz.addEventListener("reset", clearFeedback);
+    quiz.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!quiz.reportValidity()) return;
+      const answers = new FormData(quiz);
+      let total = 0;
+      for (const question of questions) {
+        const answer = answers.get(question.name);
+        const match = answer === question.correct;
+        if (match) total += 1;
+        const output = document.getElementById(question.name + "-feedback");
+        output.dataset.match = String(match);
+        output.textContent = (match ? "Correct. " : "Review this decision. ") + question.explanations[answer];
+      }
+      score.textContent = total + " of 3 correct. Read the source notes beneath each decision.";
+    });
+  </script>
+</body>
+</html>
