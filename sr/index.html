@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sr-Cyrl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Records Intelligence — водич на српском</title>
+  <meta name="description" content="Како да проверите податак у списима предмета и покажете колеги на којој страни сте га нашли. Кратак водич са примером трошкова вештачења.">
+  <meta property="og:title" content="Records Intelligence — како се проверава једна ставка трошкова">
+  <meta property="og:description" content="На примеру трошковника и рачуна вештака погледајте како се од податка стиже до изворне стране и белешке за колегу.">
+  <meta property="og:locale" content="sr_RS">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172e38;
+      --muted: #485b60;
+      --teal: #15564d;
+      --paper: #f8f6f0;
+      --rule: #c9d3ca;
+      --serif: Georgia, "Times New Roman", serif;
+      font: 100%/1.65 system-ui, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    header, main, footer { width: min(58rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    header { min-height: 4.5rem; border-bottom: 1px solid var(--rule); }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-weight: 750; }
+    .language, .source, footer { font-size: .9rem; color: var(--muted); }
+    .hero { padding-block: clamp(2.75rem, 7vw, 5rem) 2.75rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.12; text-wrap: balance; }
+    h1 { max-width: 16ch; font-size: clamp(2.65rem, 6.4vw, 4.8rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); margin-bottom: .85rem; }
+    h3 { font-size: 1.15rem; line-height: 1.4; }
+    p { max-width: 68ch; }
+    p + p { margin-top: .8rem; }
+    .intro { margin: 1.3rem 0 1.5rem; max-width: 60ch; font-size: clamp(1.1rem, 2.2vw, 1.28rem); }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid #a43f2a; outline-offset: 4px; }
+    .jump { display: inline-block; padding: .65rem 1.2rem; color: white; background: var(--teal); border-radius: .3rem; text-decoration: none; font-weight: 650; }
+    .jump:hover { background: #0e473f; }
+    .skip { position: absolute; left: .5rem; top: .5rem; padding: .6rem; background: white; }
+    .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    section { padding-block: clamp(1.8rem, 5vw, 3rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+    .documents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .document { padding: clamp(1.2rem, 3vw, 1.75rem); border: 1px solid var(--rule); border-top: 3px solid var(--teal); background: #fffefa; }
+    .value { display: block; margin: .45rem 0; font: 500 clamp(2.2rem, 5vw, 3.15rem)/1.12 var(--serif); }
+    .document p { color: var(--muted); }
+    .source { display: inline-block; margin-top: 1.1rem; color: var(--teal); }
+    details { background: #e6eee6; border-radius: .3rem; padding: .95rem 1.2rem; }
+    summary { color: #123d36; font-weight: 700; cursor: pointer; }
+    details p { margin-top: .7rem; }
+    blockquote { margin: .9rem 0 .25rem; padding-left: 1rem; border-left: 3px solid #6e8c7c; max-width: 62ch; }
+    ol { max-width: 71ch; padding-left: 1.65rem; margin: 1.1rem 0 0; }
+    li { padding-left: .35rem; margin-top: .7rem; }
+    li::marker { color: var(--teal); font-weight: 700; }
+    footer { border-top: 1px solid var(--rule); padding-block: 1.2rem 2rem; flex-wrap: wrap; }
+    @media (max-width: 30rem) {
+      header, main, footer { width: calc(100% - 2rem); }
+      header { gap: .5rem; }
+      .language { font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#sadrzaj">Пређите на садржај</a>
+  <header>
+    <a class="brand" href="../" aria-label="Records Intelligence — почетна страна на енглеском"><img src="../mark.svg" width="31" height="31" alt=""><span lang="en">Records Intelligence</span></a>
+    <span class="language">Водич на српском</span>
+  </header>
+  <main id="sadrzaj">
+    <div class="hero">
+      <h1>Где то пише у списима предмета?</h1>
+      <p class="intro"><span lang="en">Records Intelligence</span> помаже људима који прегледају документацију предмета. Уз податак који проверавате бележите назив документа и број стране. Кад колега преузме предмет, може да отвори исту страну и види на чему се ваш закључак заснива.</p>
+      <a class="jump" href="#primer">Погледајте пример са рачуном</a>
+    </div>
+    <section id="primer">
+      <h2>Колико је вештак обрачунао за извештај?</h2>
+      <p>Замислите да прегледате трошкове једног предмета. У трошковнику је наведен износ за извештај вештака. Да бисте га проверили, отварате рачун на који се трошковник позива. Оба документа у овом примеру су измишљена, а износи су у британским фунтама.</p>
+      <div class="documents">
+        <div class="document">
+          <h3>Трошковник · ставка 14</h3>
+          <strong class="value">1.800 фунти</strong>
+          <p>Толико је у трошковнику наведено за извештај, са ПДВ-ом. Као основ је наведен рачун <b>FN-014</b>.</p>
+          <a class="source" href="../costs-demo/fictional-costs-bundle.pdf#page=1">Отворите трошковник · стр. 1 (PDF на енглеском)</a>
+        </div>
+        <div class="document">
+          <h3>Рачун вештака · FN-014</h3>
+          <strong class="value">1.440 фунти</strong>
+          <p>Вештак је на истом рачуну обрачунао 1.200 фунти за извештај и 240 фунти ПДВ-а.</p>
+          <a class="source" href="../costs-demo/fictional-costs-bundle.pdf#page=2">Отворите рачун · стр. 2 (PDF на енглеском)</a>
+        </div>
+      </div>
+      <details>
+        <summary>Разлика је 360 фунти. Шта бисте забележили?</summary>
+        <p>Из ова два документа се види колика је разлика. Њен разлог остаје отворен. Колеги можете да оставите овакву белешку:</p>
+        <blockquote>„У трошковнику на стр. 1 наведено је 1.800 фунти. На рачуну FN-014 на стр. 2 пише 1.440 фунти. Да ли постоји још један рачун који објашњава разлику од 360 фунти?“</blockquote>
+      </details>
+    </section>
+    <section>
+      <h2>Како бисте то користили у свом раду?</h2>
+      <ol>
+        <li><strong>Поставите једно конкретно питање.</strong> На пример, желите да проверите који износ на рачуну одговара једној ставци трошковника.</li>
+        <li><strong>Упоредите навод са документом.</strong> У пробној верзији ви задајете шта треба проверити и који одломак очекујете да нађете. Програм припрема преглед и означава тачна и могућа подударања, као и документе који недостају или чији текст није могао да прочита.</li>
+        <li><strong>Оставите траг за колегу.</strong> Уз белешку остају назив документа, страна и питање које још треба разјаснити. Особа која прегледа предмет процењује шта из тих података може да закључи.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Шта можете да погледате данас?</h2>
+      <p>Овај пример можете да прођете у прегледачу без налога и без слања својих докумената. Сам програм је у приватној фази испитивања. Пробна верзија за Windows ради локално са PDF документима у којима текст може да се означи и копира.</p>
+      <p>За разговор о примени у вашем тиму довољан је један измишљен пример: коју бисте ставку проверили и шта би колега морао да види да би могао да настави рад?</p>
+      <p><a href="https://claudedclaude2--byte-github-io.translate.goog/?_x_tr_sl=en&amp;_x_tr_tl=sr&amp;_x_tr_hl=sr">Цео сајт на српском (аутоматски превод)</a></p>
+    </section>
+  </main>
+  <footer><span lang="en">Records Intelligence</span><a href="../platform.html">О програму и пробној верзији (на енглеском)</a></footer>
+</body>
+</html>
