@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "A private website preview for tracing an expert fee",
+          "detail": "In a fictional fee review, readers can open the page behind each of three findings and compare the estimate, invoice and correspondence. The preview was checked with keyboard navigation at five screen widths. A standalone copy also opened offline."
+        },
+        {
           "title": "Checked the revised witness statement exercise",
           "detail": "A fictional handover lets a reader compare the earlier statement with its replacement. All 19 local links still worked after the example was moved to a different folder. Seven quotations matched their source wording."
         },
