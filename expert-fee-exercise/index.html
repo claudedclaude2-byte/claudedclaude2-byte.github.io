@@ -64,6 +64,11 @@
     td, th { text-align: left; padding-block: .5rem; padding-inline-end: .75rem; border-bottom: 1px solid var(--rule); }
     thead th { font-size: .88rem; color: var(--muted); font-weight: 600; }
     td:last-child, thead th:last-child { text-align: right; padding-inline-end: 0; }
+    caption { padding-bottom: .35rem; text-align: left; font-size: .88rem; font-weight: 600; color: var(--muted); }
+    #html-preview { scroll-margin-top: 1rem; }
+    .excerpt h4 { margin: 1.25rem 0 0; font-size: 1rem; }
+    .excerpt ul { margin: .5rem 0 0; padding-inline-start: 1.3rem; }
+    .excerpt li + li { margin-top: .35rem; }
     .kit { border-top: 1px solid var(--rule); padding-block: clamp(2.2rem, 5vw, 3.5rem) 2rem; }
     .kit-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
       align-items: start; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: 1.25rem; }
@@ -105,20 +110,27 @@
         <div>
           <p class="lede">The Expert Fee Review Kit is a fuller exercise proposed for legal costs teams. Give a legal costs trainee 15 minutes to identify the right fee note, cite the source page and explain what a supervisor still needs to check.</p>
           <p class="price">Proposed team price &middot; US$19 once</p>
-          <p><a href="Free-Preview.pdf">Preview one page from the team kit (PDF)</a></p>
+          <p><a href="Free-Preview.pdf">Preview one page from the team kit (PDF)</a> or read its <a href="#html-preview">HTML preview</a> on this page</p>
           <p><a href="mailto:kimivacko@yahoo.com?subject=Expert%20Fee%20Review%20Kit%20for%20my%20team">Ask about the team kit</a></p>
         </div>
         <div class="excerpt excerpt--quiet">
-          <h3>Two notes. One matter.</h3>
+          <h3 id="html-preview" tabindex="-1">Two notes. One matter.</h3>
+          <p>Which fee note belongs in the handover? The expert, date and total all match. Your supervisor needs a fee review for the Tern Quay inspection. Where would you look next?</p>
           <p>Greyleaf Survey Studio issued both fictional fee notes on 22 October 2026.</p>
-          <table aria-label="Amounts shown on the two fictional fee notes">
+          <table aria-describedby="tq-note">
+            <caption>Fee notes received</caption>
             <thead><tr><th scope="col">Fee note</th><th scope="col">Amount shown</th></tr></thead>
             <tbody>
               <tr><th scope="row">FN-632</th><td>&pound;600.00</td></tr>
               <tr><th scope="row">FN-623</th><td>&pound;600.00</td></tr>
             </tbody>
           </table>
-          <p>Which one belongs in the Tern Quay handover? What evidence would you show the next reviewer?</p>
+          <p id="tq-note">Fictional records. Selected fields from two fee notes in the exercise.</p>
+          <h4>Try the first check</h4>
+          <ul>
+            <li>Name two identifiers you would compare before carrying either note forward.</li>
+            <li>What document would you consult to see which charges were agreed?</li>
+          </ul>
         </div>
       </div>
       <div class="columns">
