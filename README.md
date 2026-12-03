@@ -12,10 +12,11 @@ Normal updates go through a pull request. GitHub Pages deploys `main` from the r
 
 ## Website files
 
-- `index.html`: overview, fictional interactive example, current progress and roadmap summary.
+- `index.html`: overview, a fictional fee case with three illustrative source pages, current progress and roadmap summary. Its head declares the canonical address and the link-preview card.
 - `platform.html`: platform and bounded-pilot guide.
 - `roadmap.html`: built capabilities, current priorities and future ambitions, plus the progress checklist.
 - `trust.html`: source, revision and review principles.
-- `assets/` and `mark.svg`: the built styles, scripts, bundled Manrope fonts and project mark.
+- `assets/` and `mark.svg`: the built styles, scripts, bundled Manrope and Instrument Serif fonts, the hero image, the link-preview card (`assets/records-intelligence-share.jpg`, 1200×630) and the project mark.
+- `licenses/`: the Instrument Serif font licence.
 
 This repository contains only the public website and its public progress data. Keep product source, private records, runtime databases, credentials and internal work logs out of it.

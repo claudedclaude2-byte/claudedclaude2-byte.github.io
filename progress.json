@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Main website redesign",
+          "detail": "The four main pages now use the new forest-and-paper design. The homepage opens with a fictional fee case: each of its three findings opens the illustrative source page it cites. Navigation, the progress checklist, the roadmap and the existing exercise pages are kept. Before publication the pages were checked in desktop and mobile browsers, including keyboard use and reduced motion."
+        },
+        {
           "title": "Two fee notes with the same total required a page check",
           "detail": "We tested a fictional draft bill and two fee notes, each for £600. The notes have the same issue date and refer to different matters. Both text readers opened the files, but they disagreed on the text of all three pages. The private pilot referred the pages for comparison and verified zero quotations. We corrected the saved revision page so it explains an empty citation check, and the findings filter now shows one ‘Not searched’ option. We tested both corrections in the application extracted from the rebuilt Windows installer."
         },
@@ -341,10 +345,6 @@
       "id": "working",
       "title": "Acceptance still open",
       "items": [
-        {
-          "title": "Website redesign in progress",
-          "detail": "Work has begun to adapt the public design preview for the main website. The current pages and their editable source have been checked."
-        },
         {
           "title": "File-reading follow-up and hosted Linux verification",
           "detail": "The source follow-up covers four file readers that handle invalid UTF-8. Hosted Linux verification of the pilot remains pending."
