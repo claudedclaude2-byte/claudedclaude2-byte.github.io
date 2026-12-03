@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Two fee notes with the same total required a page check",
+          "detail": "We tested a fictional draft bill and two fee notes, each for £600. The notes have the same issue date and refer to different matters. Both text readers opened the files, but they disagreed on the text of all three pages. The private pilot referred the pages for comparison and verified zero quotations. We corrected the saved revision page so it explains an empty citation check, and the findings filter now shows one ‘Not searched’ option. We tested both corrections in the application extracted from the rebuilt Windows installer."
+        },
+        {
           "title": "A saved correction survived a blocked refresh on Windows",
           "detail": "We installed the private pilot in a fresh Windows Sandbox with networking off. Its Start menu shortcut opened the local application. We tested a readable fictional document, a document that needed a page comparison, and both together. Of six saved preparation checks, five opened the page. In the sixth, the app explained why it could not open a folder in place of the saved file. The saved preparation stayed intact. When an open file blocked a report update, the app told the reviewer that the correction had been saved. After the file was closed, one refresh updated the report and left exactly one correction entry. A firm evaluation is still pending."
         },
