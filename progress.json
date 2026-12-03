@@ -11,8 +11,9 @@
           "detail": "The exercises distinguish a meeting date from an email date, a request for approval from approval granted, an observation from an inference about time, and an instruction date from its receipt. Each printed on one A4 page. The citations and local source links were checked again after the files were moved."
         },
         {
-          "title": "A private website preview for tracing an expert fee",
-          "detail": "In a fictional fee review, readers can open the page behind each of three findings and compare the estimate, invoice and correspondence. The preview was checked with keyboard navigation at five screen widths. A standalone copy also opened offline."
+          "title": "A public website preview for tracing an expert fee",
+          "detail": "In a fictional fee review, readers can open the page behind each of three findings and compare the estimate, invoice and correspondence. The preview was checked with keyboard navigation at five screen widths. A standalone copy also opened offline.",
+          "url": "https://records-intelligence-case-preview.astute-cocoa-7609.chatgpt.site/"
         },
         {
           "title": "Checked the revised witness statement exercise",
