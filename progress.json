@@ -326,6 +326,10 @@
       "title": "Acceptance still open",
       "items": [
         {
+          "title": "Website redesign in progress",
+          "detail": "Work has begun to adapt the public design preview for the main website. The current pages and their editable source have been checked."
+        },
+        {
           "title": "File-reading follow-up and hosted Linux verification",
           "detail": "The source follow-up covers four file readers that handle invalid UTF-8. Hosted Linux verification of the pilot remains pending."
         },
