@@ -7,6 +7,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "The evaluation build installed and ran offline in a fresh Windows Sandbox",
+          "detail": "We installed the build from the private evaluation package in a fresh Windows Sandbox with networking off. Setup finished, every file on the package’s list was present and matched, and the Start menu shortcut opened the local application. In a readable fictional email, two quotations were verified on page 1 of the original and page 2 of the review bundle. Where the two text readers disagreed about a second copy, the pilot quoted nothing and asked a person to compare the page. Both saved cases reopened unchanged. It was one automated check with fictional files. The full Windows regression was still running when this was written; firm evaluation, physical Mac testing and release remain open."
+        },
+        {
           "title": "Main website redesign",
           "detail": "The four main pages now use the new forest-and-paper design. The homepage opens with a fictional fee case: each of its three findings opens the illustrative source page it cites. Navigation, the progress checklist, the roadmap and the existing exercise pages are kept. Before publication the pages were checked in desktop and mobile browsers, including keyboard use and reduced motion."
         },
