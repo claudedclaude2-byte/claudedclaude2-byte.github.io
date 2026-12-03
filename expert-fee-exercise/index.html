@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 15-minute expert fee review exercise for legal costs teams, with four fictional source records, a reusable worksheet and a trainer's marking guide.">
+  <title>Expert Fee Review Kit for Legal Costs Teams | Records Intelligence</title>
+  <style>
+    :root {
+      --ink: #182f2d;
+      --green: #175749;
+      --muted: #52635e;
+      --rule: #bdccc3;
+      --paper: #fcfcf7;
+      --wash: #edf3ec;
+      color-scheme: light;
+      font: 100%/1.55 "Source Sans 3", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .wrap { width: min(69rem, 100% - clamp(2.25rem, 8vw, 8rem)); margin-inline: auto; }
+    header { padding-block: 1.65rem 1rem; border-bottom: 2px solid var(--green); }
+    header strong { font-size: 1rem; color: var(--green); letter-spacing: .035em; }
+    h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+    h1, h2 { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; }
+    h1 { max-width: 11ch; font-size: clamp(3.1rem, 2rem + 4.5vw, 7rem); letter-spacing: -.04em; }
+    h2 { font-size: clamp(1.85rem, 1.45rem + 1vw, 2.6rem); }
+    h3 { font-size: 1.15rem; }
+    p { margin: .75rem 0 0; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.6rem, 7vw, 6rem); }
+    .intro { max-width: 44ch; margin-top: 1.4rem; font-size: 1.17rem; }
+    .price { margin-block: 1.4rem .75rem; color: var(--green); font-weight: 650; }
+    a { color: var(--green); text-underline-offset: .19em; }
+    .action { display: inline-block; padding: .75rem 1.05rem; border: 1px solid var(--green);
+      background: var(--green); color: white; font-weight: 650; border-radius: .2rem; }
+    .action:hover { background: #0e4439; }
+    a:focus-visible { outline: 3px solid #943e0c; outline-offset: 4px; }
+    .excerpt { padding: clamp(1.1rem, 3vw, 2.2rem); background: var(--wash); border-top: 3px solid var(--green); }
+    .excerpt h2 { font-size: clamp(1.5rem, 1rem + 1.7vw, 2.45rem); }
+    .excerpt p { color: var(--muted); }
+    table { width: 100%; margin-block: 1.3rem .8rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    td, th { text-align: left; padding-block: .5rem; border-bottom: 1px solid var(--rule); }
+    thead th { font-size: .88rem; color: var(--muted); font-weight: 600; }
+    td:last-child, thead th:last-child { text-align: right; }
+    .contents { border-top: 1px solid var(--rule); padding-block: 2.2rem 2rem; }
+    .columns { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-top: 1.5rem; }
+    .columns p, footer p { max-width: 58ch; color: var(--muted); }
+    footer { padding-block: 1rem 2rem; border-top: 1px solid var(--rule); font-size: .94rem; }
+    @media (max-width: 45rem) { .hero { grid-template-columns: 1fr; } }
+    @media print { body { background: white; } .action { color: var(--green); background: white; } }
+  </style>
+</head>
+<body>
+  <header class="wrap"><strong>Records Intelligence</strong></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="product">
+      <div>
+        <h1 id="product">Expert Fee Review Kit</h1>
+        <p class="intro">Give a legal costs trainee 15 minutes to identify the right fee note, cite the source page and explain what a supervisor still needs to check.</p>
+        <p class="price">Proposed team price &middot; US$19 once</p>
+        <a class="action" href="practice-quiz.html">Try a free three-question fee review</a>
+        <p><a href="Free-Preview.pdf">Preview a page from the team kit (PDF)</a></p>
+        <p><a href="mailto:kimivacko@yahoo.com?subject=Expert%20Fee%20Review%20Kit%20for%20my%20team">Ask about the team kit</a></p>
+      </div>
+      <section class="excerpt" aria-labelledby="sample">
+        <h2 id="sample">Two notes. One matter.</h2>
+        <p>Greyleaf Survey Studio issued both fictional fee notes on 22 October 2026.</p>
+        <table aria-label="Amounts shown on the two fictional fee notes">
+          <thead><tr><th scope="col">Fee note</th><th scope="col">Amount shown</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FN-632</th><td>&pound;600.00</td></tr>
+            <tr><th scope="row">FN-623</th><td>&pound;600.00</td></tr>
+          </tbody>
+        </table>
+        <p>Which one belongs in the Tern Quay handover? What evidence would you show the next reviewer?</p>
+      </section>
+    </section>
+    <section class="contents" aria-labelledby="inside">
+      <h2 id="inside">Inside the download</h2>
+      <div class="columns">
+        <section aria-labelledby="learner">
+          <h3 id="learner">For the trainee</h3>
+          <p>Four fictional one-page source PDFs, a short brief and an editable CSV worksheet. Trace each finding to a page, then write a three-sentence handover.</p>
+        </section>
+        <section aria-labelledby="trainer">
+          <h3 id="trainer">For the trainer</h3>
+          <p>A separate answer key and 10-point scoring guide. Compare the trainee&rsquo;s reasoning with the worked handover, then reuse the blank worksheet with the next colleague.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>The kit opens with a PDF reader and a spreadsheet or text editor. The purchaser may make training copies for their own team. Public redistribution and resale are excluded.</p>
+  </footer>
+</body>
+</html>
