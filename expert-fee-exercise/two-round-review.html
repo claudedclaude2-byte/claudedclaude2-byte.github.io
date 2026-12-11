@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-round review desk: Fern Hall piano valuation fee · Records Intelligence</title>
+  <meta name="description" content="A fictional two-round review desk for recording earlier and later observations in the Fern Hall piano valuation fee exercise.">
+  <script src="two-round-review.js" defer></script>
+  <style>
+    :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); }
+    header, main, footer { width:min(72rem, calc(100% - 2.5rem)); margin:auto; }
+    header { padding:1.3rem 0; border-bottom:2px solid var(--green); color:var(--green); font-weight:700; }
+    header a { display:inline-block; padding-block:.2rem; color:inherit; text-decoration:none; }
+    header a:hover { text-decoration:underline; }
+    h1, h2 { font-family:"STIX Two Text",Georgia,serif; line-height:1.12; font-weight:500; }
+    h1 { font-size:clamp(2.3rem, 1.5rem + 3vw, 4rem); margin:2rem 0 1rem; letter-spacing:-.035em; }
+    h2 { font-size:clamp(1.45rem, 1.15rem + .9vw, 1.9rem); margin:0 0 .7rem; }
+    p { max-width:65ch; margin:.7rem 0 0; }
+    a { color:var(--green); text-underline-offset:.19em; }
+    :focus-visible { outline:3px solid #9d4109; outline-offset:3px; }
+    section, fieldset { border:0; border-top:1px solid var(--line); padding:1.6rem 0 .4rem; margin:1.6rem 0 0; min-width:0; }
+    fieldset { padding-bottom:1.2rem; }
+    legend { font-weight:700; padding:0; }
+    .intro { font-size:1.08rem; }
+    .note, .hint { color:var(--muted); font-size:.94rem; }
+    .field { margin-top:1.2rem; }
+    label { display:block; font-weight:700; }
+    .required { color:var(--muted); font-weight:400; }
+    input, textarea { display:block; width:100%; margin-top:.45rem; padding:.65rem .75rem; border:1px solid var(--muted); border-radius:.25rem; background:white; color:var(--ink); font:inherit; }
+    textarea { min-height:6rem; resize:vertical; }
+    [aria-invalid="true"] { border-color:#96521b; }
+    .error { color:#7a3b08; font-weight:700; }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.6rem; }
+    button { color:white; background:var(--green); border:1px solid var(--green); border-radius:.2rem; padding:.65rem 1rem; font:inherit; font-weight:650; cursor:pointer; }
+    button.secondary { color:var(--green); background:transparent; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .status { min-height:1.55em; font-weight:700; }
+    ul { margin:.7rem 0 0; padding-inline-start:1.3rem; }
+    li + li { margin-top:.35rem; }
+    footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
+    .print-note { display:none; }
+    @media print {
+      body { background:white; }
+      header, main, footer { width:100%; }
+      .no-print { display:none !important; }
+      #note-section { display:none !important; }
+      .print-note { display:block; white-space:pre-wrap; color:var(--ink); font:1rem/1.55 "Source Sans 3",system-ui,sans-serif; }
+      section, fieldset { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">Records Intelligence</a></header>
+  <main id="main">
+    <h1>Two-round review desk: Fern Hall piano valuation fee</h1>
+    <p class="intro">Fictional practice only. Do not enter real or sensitive material. Record the earlier and later observations separately; this desk does not calculate a balance, allocation, conclusion, approval, or confirmed status.</p>
+
+    <section class="no-print" aria-labelledby="records-heading">
+      <h2 id="records-heading">Records to review</h2>
+      <ul>
+        <li><a href="practice-quiz.html#record-a">Record A · page 1 — Valuation invoice</a></li>
+        <li><a href="practice-quiz.html#record-b">Record B · page 1 — Credit note</a></li>
+        <li><a href="practice-quiz.html#record-c">Record C · page 1 — Receipts extract</a></li>
+        <li><a href="revision-follow-up.html#record-d">Record D · page 1 — Receipts extract</a></li>
+      </ul>
+      <p><a href="index.html">Exercise landing page</a> · <a href="review-worksheet.html">Blank review worksheet</a> · <a href="worked-handover.html">Worked handover</a></p>
+    </section>
+
+    <noscript>
+      <section class="no-print" aria-labelledby="noscript-heading">
+        <h2 id="noscript-heading">Interactive desk unavailable</h2>
+        <p>This two-round review desk needs JavaScript to generate a transient note. Without JavaScript, use the <a href="review-worksheet.html">blank review worksheet</a> to complete the review on paper.</p>
+      </section>
+    </noscript>
+
+    <div id="review-tool" class="no-print" hidden>
+      <form id="review-form" novalidate>
+        <p>All fields marked required must be completed to generate a note. Describe unresolved uncertainty where needed; generation does not verify your entries.</p>
+
+        <fieldset aria-describedby="earlier-intro">
+          <legend>Round 1 — earlier cutoff</legend>
+          <p class="hint" id="earlier-intro">Keep this round tied to the earlier evidence and its own date or point.</p>
+
+          <div class="field">
+            <label for="earlier-point">Earlier as-of date or point <span class="required">(required)</span></label>
+            <p class="hint" id="earlier-point-hint">Write the date or point for the earlier observation. Up to 80 characters.</p>
+            <input id="earlier-point" type="text" maxlength="80" required autocomplete="off" placeholder="Write the earlier date or point" aria-describedby="earlier-point-hint">
+            <p class="error" id="earlier-point-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="earlier-observation">Earlier observation <span class="required">(required)</span></label>
+            <p class="hint" id="earlier-observation-hint">Describe only what the earlier records show. Up to 1,500 characters.</p>
+            <textarea id="earlier-observation" maxlength="1500" required placeholder="Describe the earlier observation" aria-describedby="earlier-observation-hint"></textarea>
+            <p class="error" id="earlier-observation-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="earlier-citation">Earlier precise source/page citation <span class="required">(required)</span></label>
+            <p class="hint" id="earlier-citation-hint">Name the exact source and page for the earlier observation. Up to 240 characters.</p>
+            <input id="earlier-citation" type="text" maxlength="240" required autocomplete="off" placeholder="Write the exact source and page" aria-describedby="earlier-citation-hint">
+            <p class="error" id="earlier-citation-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset aria-describedby="later-intro">
+          <legend>Round 2 — later evidence</legend>
+          <p class="hint" id="later-intro">Keep this round separate from the earlier cutoff and its evidence.</p>
+
+          <div class="field">
+            <label for="later-point">Later date or point <span class="required">(required)</span></label>
+            <p class="hint" id="later-point-hint">Write the date or point for the later observation. Up to 80 characters.</p>
+            <input id="later-point" type="text" maxlength="80" required autocomplete="off" placeholder="Write the later date or point" aria-describedby="later-point-hint">
+            <p class="error" id="later-point-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="later-observation">Later observation <span class="required">(required)</span></label>
+            <p class="hint" id="later-observation-hint">Describe only what the later record shows. Up to 1,500 characters.</p>
+            <textarea id="later-observation" maxlength="1500" required placeholder="Describe the later observation" aria-describedby="later-observation-hint"></textarea>
+            <p class="error" id="later-observation-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="later-citation">Later precise source/page citation <span class="required">(required)</span></label>
+            <p class="hint" id="later-citation-hint">Name the exact source and page for the later observation. Up to 240 characters.</p>
+            <input id="later-citation" type="text" maxlength="240" required autocomplete="off" placeholder="Write the exact source and page" aria-describedby="later-citation-hint">
+            <p class="error" id="later-citation-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Uncertainty, evidence request and handoff</legend>
+
+          <div class="field">
+            <label for="remaining-uncertainty">Remaining uncertainty <span class="required">(required)</span></label>
+            <textarea id="remaining-uncertainty" maxlength="1500" required placeholder="Describe what remains uncertain" aria-describedby="remaining-uncertainty-hint"></textarea>
+            <p class="hint" id="remaining-uncertainty-hint">You may state that an answer is still unresolved. Up to 1,500 characters.</p>
+            <p class="error" id="remaining-uncertainty-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="evidence-request">Next evidence request <span class="required">(required)</span></label>
+            <textarea id="evidence-request" maxlength="1500" required placeholder="Write the next evidence requested" aria-describedby="evidence-request-hint"></textarea>
+            <p class="hint" id="evidence-request-hint">Name the further evidence needed. Up to 1,500 characters.</p>
+            <p class="error" id="evidence-request-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="handoff-owner">Proposed handoff owner <span class="required">(required)</span></label>
+            <input id="handoff-owner" type="text" maxlength="120" required autocomplete="off" placeholder="Write the proposed owner" aria-describedby="handoff-owner-hint">
+            <p class="hint" id="handoff-owner-hint">Write a role or name proposed for the handoff. Up to 120 characters.</p>
+            <p class="error" id="handoff-owner-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="handoff-action">Proposed handoff action <span class="required">(required)</span></label>
+            <textarea id="handoff-action" maxlength="1500" required placeholder="Write the proposed action" aria-describedby="handoff-action-hint"></textarea>
+            <p class="hint" id="handoff-action-hint">Write the proposed next action. Up to 1,500 characters.</p>
+            <p class="error" id="handoff-action-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="generate-note">Generate note</button>
+          <button type="button" id="reset-review" class="secondary">Reset</button>
+        </div>
+        <p id="stale-message" class="note" hidden>Entries changed — generate the note again before copying or printing.</p>
+        <p id="review-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="note-section" class="no-print" aria-labelledby="note-heading" hidden>
+        <h2 id="note-heading" tabindex="-1">Your generated note</h2>
+        <p class="note">This note reflects only the entries you wrote. It is not a worked answer or a verification of those entries.</p>
+        <div class="field">
+          <label for="generated-note">Generated note</label>
+          <textarea id="generated-note" rows="14" readonly></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy-note" disabled>Copy note</button>
+          <button type="button" id="print-note-button" disabled>Print note</button>
+          <button type="button" id="edit-note" class="secondary" disabled>Edit entries</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="print-note" class="print-note" aria-hidden="true"></div>
+  </main>
+  <footer class="no-print">
+    <p>Fictional training exercise.</p>
+    <p><a href="index.html">Back to the exercise landing page</a> · <a href="review-worksheet.html">Use the blank review worksheet</a> · <a href="worked-handover.html">Worked handover</a></p>
+  </footer>
+</body>
+</html>
