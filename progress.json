@@ -388,7 +388,7 @@
         },
         {
           "title": "From source folder to portable review pack",
-          "detail": "The development branch requires the reviewer to choose the complete source folder for a first review or a correction, and can recheck it after fixing a problem. The revision page links to human review and the portable review pack. Reviewers can open a source and return to the same filters, sort order and page. The colleague packet screen links to the local packet check. Pilot acceptance remains open."
+          "detail": "The development branch requires an explicit source folder for each review. A reviewer can recheck the same folder, open sources after preparation, and return to the same entry in the source list. The source pages link to human review and the portable review pack. The pack view shows the current review status and points to the separate transcript anchor when quotations came from reviewed scans. The colleague packet screen links to the local packet check. Pilot acceptance remains open."
         },
         {
           "title": "Full Linux and Windows checks on the rebuilt evaluation",
