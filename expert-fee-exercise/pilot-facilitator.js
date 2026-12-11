@@ -26,6 +26,33 @@
     'discuss-separately': 'Discuss the workflow separately',
     'stop-here': 'Stop here'
   };
+  const SOURCE_USE_LABELS = {
+    '': 'Unrecorded',
+    'not-opened': 'Not opened',
+    'opened-reported': 'Opened as reported',
+    'opened-observed': 'Opened and observed by the recorder'
+  };
+  const SOURCE_RECORDS = [
+    ['record-a', 'Record A · page 1'],
+    ['record-b', 'Record B · page 1'],
+    ['record-c', 'Record C · page 1'],
+    ['record-d', 'Record D · page 1']
+  ];
+  const COMPARE_RESULT_LABELS = {
+    '': 'Unrecorded',
+    'not-run': 'Not run',
+    'exact-match-reported': 'Exact match reported',
+    'mismatch-reported': 'Mismatch reported',
+    'mixed-results': 'Mixed results',
+    'unable-determine': 'Unable to determine'
+  };
+  const STOP_LABELS = {
+    '': 'Unrecorded',
+    'still-in-progress': 'Still in progress',
+    'stopped-by-choice': 'Stopped by choice',
+    'stopped-by-difficulty': 'Stopped by difficulty',
+    'finished-scope': 'Finished the intended scope as reported'
+  };
   const STAGE_TITLES = [
     'Choose online or offline route',
     'Identify cutoff and inspect source records',
@@ -122,6 +149,29 @@
       }
     });
 
+    const sourceUse = data.sourceUse || {};
+    SOURCE_RECORDS.forEach(([recordId]) => {
+      if (!(sourceUse[recordId] in SOURCE_USE_LABELS)) errorKeys.push('source-use-' + recordId);
+    });
+
+    [['recipient', data.comparisons && data.comparisons.recipient, 'stage4'],
+     ['sender', data.comparisons && data.comparisons.sender, 'stage5']].forEach(([, comparison, prefix]) => {
+      if (!comparison) return;
+      if (!(comparison.result in COMPARE_RESULT_LABELS)) errorKeys.push(prefix + '-compare-result');
+      if (['exact-match-reported', 'mismatch-reported', 'mixed-results'].includes(comparison.result) &&
+          !comparison.detail) {
+        errorKeys.push(prefix + '-compare-detail');
+      }
+    });
+
+    if (data.stop) {
+      if (!(data.stop.state in STOP_LABELS)) errorKeys.push('run-stop-state');
+      if (data.stop.state && !data.stop.location) errorKeys.push('run-stop-location');
+      if (data.stop.state === 'stopped-by-difficulty' && !data.stop.reason) {
+        errorKeys.push('run-stop-reason');
+      }
+    }
+
     if (data.timing && data.timing.state === 'running') errorKeys.push('facilitator-timer');
     if (recordedCount === 0 && meaningfulNotes === 0) errorKeys.push('facilitator-form');
     return { valid: errorKeys.length === 0, errorKeys };
@@ -135,7 +185,10 @@
       'Format: fern-hall-facilitator-text v1',
       'Entries are statements supplied during this fictional rehearsal. They are not independently verified completion, acceptance, or evidence of usefulness.',
       'Recording source: ' + SOURCE_LABELS[data.sourceRole],
-      'Recorded stages: ' + recordedStages + ' of 6. Completed as reported: ' + completedReported + '. These counts are not a score.'
+      'Recorded stages: ' + recordedStages + ' of 6. Completed as reported: ' + completedReported + '. These counts are not a score.',
+      'Source use (as reported; link activation alone is not evidence of reading): ' +
+        SOURCE_RECORDS.map(([recordId, label]) =>
+          label + ': ' + SOURCE_USE_LABELS[(data.sourceUse && data.sourceUse[recordId]) || '']).join('; ')
     ];
 
     if (data.timing.state === 'not-started') {
@@ -159,6 +212,16 @@
         (stage.assistanceDetail ? ' — ' + stage.assistanceDetail : ''));
       if (stage.notes) lines.push('Notes: ' + stage.notes);
       if (stage.reference) lines.push('Reference: ' + stage.reference);
+      if (index === 3 && data.comparisons && data.comparisons.recipient) {
+        lines.push('Recipient comparison result (as reported): ' +
+          COMPARE_RESULT_LABELS[data.comparisons.recipient.result || ''] +
+          (data.comparisons.recipient.detail ? ' — ' + data.comparisons.recipient.detail : ''));
+      }
+      if (index === 4 && data.comparisons && data.comparisons.sender) {
+        lines.push('Sender comparison result (as reported): ' +
+          COMPARE_RESULT_LABELS[data.comparisons.sender.result || ''] +
+          (data.comparisons.sender.detail ? ' — ' + data.comparisons.sender.detail : ''));
+      }
     });
 
     const gaps = data.stages
@@ -168,6 +231,11 @@
     lines.push('Unrecorded gaps: ' + (gaps.length ? gaps.join('; ') : 'none'));
     lines.push('Next step (as reported/selected): ' + NEXT_STEP_LABELS[data.nextStep || '']);
     if (data.followupNote) lines.push('Follow-up note: ' + data.followupNote);
+    if (data.stop) {
+      lines.push('Run stop (as reported): ' + STOP_LABELS[data.stop.state || ''] +
+        (data.stop.location ? ' at ' + data.stop.location : '') +
+        (data.stop.reason ? '; reason: ' + data.stop.reason : ''));
+    }
     lines.push('Baseline: No comparable baseline recorded in this debrief — comparative benefit is unmeasured. No savings percentage is calculated.');
     lines.push('Limitations: one fictional rehearsal entry; demonstration is not operator completion; reported completion is not independently observed unless the declared source says so; timing excludes pauses and is not a score or independent effort measurement. Sharing a saved debrief is manual and voluntary.');
     return lines.join('\n');
@@ -287,6 +355,9 @@
     if (key === 'facilitator-form') return 'Select at least one stage outcome or enter a stage note.';
     if (key.endsWith('-outcome')) return 'Choose an outcome for the stage entries you entered.';
     if (key.endsWith('-assistance-detail')) return 'Describe the prompt/help or demonstration.';
+    if (key.endsWith('-compare-detail')) return 'Describe what was compared and the result dimension.';
+    if (key === 'run-stop-location') return 'State the stage or prompt where the run ended.';
+    if (key === 'run-stop-reason') return 'Give a useful reason for stopping by difficulty.';
     return 'Please complete this field.';
   }
 
@@ -407,6 +478,27 @@
         state: timer.status,
         elapsedMs: timer.status === 'not-started' ? null : elapsedMs(timer, performance.now()),
         pauseReason: timer.pauseReason || ''
+      },
+      sourceUse: {
+        'record-a': trimmed('source-use-record-a'),
+        'record-b': trimmed('source-use-record-b'),
+        'record-c': trimmed('source-use-record-c'),
+        'record-d': trimmed('source-use-record-d')
+      },
+      comparisons: {
+        recipient: {
+          result: trimmed('stage4-compare-result'),
+          detail: trimmed('stage4-compare-detail')
+        },
+        sender: {
+          result: trimmed('stage5-compare-result'),
+          detail: trimmed('stage5-compare-detail')
+        }
+      },
+      stop: {
+        state: trimmed('run-stop-state'),
+        location: trimmed('run-stop-location'),
+        reason: trimmed('run-stop-reason')
       },
       nextStep: trimmed('participant-next-step'),
       followupNote: trimmed('followup-note')
