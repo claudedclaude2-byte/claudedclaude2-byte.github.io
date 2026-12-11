@@ -1,0 +1,101 @@
+Fern Hall offline practice kit
+Records Intelligence - fictional practice only
+
+WHAT THIS IS
+This ZIP is a self-contained fictional rehearsal of the Fern Hall piano
+valuation fee exercise. The earlier record set supports a dated finding
+as of 6 February. A later 7 February entry has a blank invoice reference
+and pending allocation; a matching amount alone does not prove that it
+applies to invoice PV-17, settles the invoice, or replaces the earlier
+dated snapshot.
+
+START HERE
+1. Extract the entire ZIP first. Do not open pages directly inside a ZIP
+   preview.
+2. Keep the extracted top-level folder together:
+   fern-hall-offline-practice-v1/
+     mark.svg
+     SHA256SUMS.txt
+     expert-fee-exercise/
+3. Open expert-fee-exercise/pilot-handoff-walkthrough.html in a browser.
+   The pages use their sibling local scripts. Keep page, script, PDF,
+   and mark.svg paths exactly as extracted.
+
+ROLE ORDER
+Author:
+- Open two-round-review.html from the walkthrough, or use the
+  intentionally fictional sample downloads in the walkthrough.
+- Enter your own observations, generate a note, and explicitly download
+  a handoff JSON/TXT file if you want to keep that practice version.
+- Keep original downloaded files separate from later downloads so the
+  versions you select remain identifiable.
+
+Recipient:
+- Open handoff-review.html.
+- Choose one saved handoff as Primary and, optionally, a second saved
+  version as Comparison.
+- Inspect Records A, B, C, and D through the fixed exercise links.
+- Record a manual response to selected changed fields and/or unresolved
+  tasks, then generate explicit response JSON/TXT, copy, or print.
+
+Author return-check:
+- Open handoff-return-check.html.
+- Choose the saved response plus the original Primary (and Comparison
+  when the response records one).
+- Inspect field consistency, changed-set agreement, coverage, tasks,
+  and optional exact-byte fingerprints, then generate a receipt.
+
+PAPER AND OPTIONAL FILES
+- Without JavaScript, use review-worksheet.html for the blank paper
+  worksheet; the interactive tools explain their JavaScript requirement.
+- Free-Preview.pdf is an optional local preview already in the folder.
+- JSON/TXT/receipt files exist only when you explicitly download them.
+  Browser pages keep state only in memory: refresh or reset does not
+  restore entries, and nothing is uploaded or automatically stored.
+- Downloads may go to your browser's configured folder. A page can
+  report that a download was prepared, but cannot verify where the
+  browser saved it.
+
+OPTIONAL ONLINE LINKS
+Some existing exercise pages contain public canonical/site-home HTTPS
+links and one mailto kit enquiry. Those leave the offline exercise or
+need internet/mail software and are not required for the practice above.
+Canonical/metadata URLs are not loaded as exercise resources. Do not
+treat optional online navigation as part of the offline rehearsal.
+
+OFFLINE LIMITATIONS
+- Opening local files may restrict clipboard APIs and Web Crypto.
+  Manual copying and recorded-field comparisons still work when those
+  optional features are unavailable.
+- A fingerprint marked unavailable, not calculated, pending, or failed
+  is not a matching result. A calculated digest identifies exact chosen
+  file bytes only; it proves neither authorship nor truth.
+- Schema validity and exact field equality are not signatures,
+  acceptance, approval, or evidence that an assertion is true.
+- Print and PDF output vary by browser and were not visually checked
+  when this kit was assembled.
+- Do not enter real records or sensitive material in this public
+  fictional rehearsal. These local pages make no device-security or
+  encrypted-storage promise.
+
+OPTIONAL PYTHON CHECKER
+The browser rehearsal needs no Python installation. If Python 3 is
+already installed, the included practice_handoff_audit.py can inspect
+saved practice files locally:
+
+  python practice_handoff_audit.py inspect FILE
+  python practice_handoff_audit.py compare EARLIER LATER
+  python practice_handoff_audit.py compare EARLIER LATER --show-values
+  python practice_handoff_audit.py compare EARLIER LATER --show-values --changed-only
+  python practice_handoff_audit.py response-audit RESPONSE
+  python practice_handoff_audit.py response-audit RESPONSE --primary FILE
+  python practice_handoff_audit.py response-audit RESPONSE --primary FILE --comparison FILE
+
+Each command also accepts --json and --show-values. Use --help on a
+command for its exact options. Successful reports exit 0; invalid
+inputs exit 2. This checker compares saved fictional entries and
+recorded digests; it does not verify evidence or approve a handoff.
+
+SHA256SUMS.txt lists the SHA-256 of every shipped payload file except
+itself. It is for identifying the extracted files, not a signature and
+not a hash of the whole ZIP.
