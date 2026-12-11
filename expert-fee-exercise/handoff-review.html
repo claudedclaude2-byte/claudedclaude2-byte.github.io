@@ -6,6 +6,7 @@
   <title>Practice handoff review · Records Intelligence</title>
   <meta name="description" content="A fictional practice handoff review page for inspecting and comparing saved two-round review notes on this device.">
   <script src="review-handoff-format.js" defer></script>
+  <script src="handoff-response-format.js" defer></script>
   <script src="handoff-review.js" defer></script>
   <style>
     :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
@@ -43,6 +44,15 @@
     .value { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
     .toggle { display:flex; align-items:flex-start; gap:.6rem; font-weight:700; }
     .toggle input { margin-top:.25rem; }
+    .response-row, .task-row { border-top:1px solid var(--line); padding:1rem 0; }
+    .response-row .value { margin-top:.35rem; }
+    .response-row label, .task-row label { margin-top:.9rem; }
+    .response-row label:first-child, .task-row label:first-child { margin-top:0; }
+    select { display:block; width:100%; margin-top:.45rem; padding:.65rem .75rem; border:1px solid var(--muted); border-radius:.25rem; background:white; color:var(--ink); font:inherit; }
+    .error { color:#7a3b08; font-weight:700; }
+    [aria-invalid="true"] { border-color:#96521b; }
+    .loaded-block { border-top:1px solid var(--line); padding-top:1rem; margin-top:1rem; }
+    .mode-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
     .print-view { display:none; }
     footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
     @media (max-width:48rem) {
@@ -54,6 +64,10 @@
       .no-print { display:none !important; }
       #handoff-tool { display:none !important; }
       .print-view { display:block; white-space:pre-wrap; color:var(--ink); font:1rem/1.55 "Source Sans 3",system-ui,sans-serif; overflow-wrap:anywhere; }
+      body[data-print-target="response"] #print-view,
+      body[data-print-target="response"] #loaded-print-view { display:none !important; }
+      body[data-print-target="loaded"] #print-view,
+      body[data-print-target="loaded"] #response-print-view { display:none !important; }
     }
   </style>
 </head>
@@ -82,7 +96,12 @@
     </noscript>
 
     <div id="handoff-tool" class="no-print" hidden>
-      <section aria-labelledby="primary-heading">
+      <div class="mode-actions" aria-label="Review modes">
+        <button type="button" id="mode-fresh" aria-pressed="true">Fresh review</button>
+        <button type="button" id="mode-response" class="secondary" aria-pressed="false">Open saved response</button>
+      </div>
+      <p class="note">Switching modes hides the other workspace on this page. Your fresh-review draft stays in this page memory until Reset; a loaded saved response is cleared when you leave that view.</p>
+      <section class="fresh-mode" aria-labelledby="primary-heading">
         <h2 id="primary-heading">Primary practice record</h2>
         <div class="field">
           <label for="primary-file">Primary practice record file</label>
@@ -90,10 +109,14 @@
           <input id="primary-file" type="file" accept=".json,application/json" aria-describedby="primary-file-hint primary-status">
           <p class="slot-status" id="primary-status">No file chosen.</p>
           <p class="summary" id="primary-summary">No primary practice record loaded.</p>
+          <p class="note" id="primary-fingerprint">Fingerprint: Not calculated.</p>
+          <div class="actions">
+            <button type="button" id="primary-fingerprint-button" class="secondary" disabled>Calculate primary fingerprint</button>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="comparison-heading">
+      <section class="fresh-mode" aria-labelledby="comparison-heading">
         <h2 id="comparison-heading">Comparison practice record (optional)</h2>
         <div class="field">
           <label for="comparison-file">Comparison practice record file</label>
@@ -101,13 +124,17 @@
           <input id="comparison-file" type="file" accept=".json,application/json" aria-describedby="comparison-file-hint comparison-status">
           <p class="slot-status" id="comparison-status">No file chosen.</p>
           <p class="summary" id="comparison-summary">No comparison practice record loaded.</p>
+          <p class="note" id="comparison-fingerprint">Fingerprint: Not calculated.</p>
+          <div class="actions">
+            <button type="button" id="comparison-fingerprint-button" class="secondary" disabled>Calculate comparison fingerprint</button>
+          </div>
           <div class="actions">
             <button type="button" id="clear-comparison" class="secondary" disabled>Clear comparison</button>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="view-heading">
+      <section class="fresh-mode" aria-labelledby="view-heading">
         <h2 id="view-heading" tabindex="-1">Current view</h2>
         <p id="view-status">Choose a primary practice record to begin.</p>
         <p id="zero-differences" hidden>No field differences — the two valid records have exactly the same values in all 10 fields.</p>
@@ -121,7 +148,7 @@
         </div>
       </section>
 
-      <section id="view-actions" aria-labelledby="view-actions-heading" hidden>
+      <section id="view-actions" class="fresh-mode" aria-labelledby="view-actions-heading" hidden>
         <h2 id="view-actions-heading">Copy or print current view</h2>
         <p class="note">Exported text is labelled as reader-entered practice notes. It is not proof that any entry is true, approved, allocated, or verified.</p>
         <div class="field">
@@ -134,6 +161,96 @@
         </div>
       </section>
 
+      <section class="fresh-mode" aria-labelledby="response-heading">
+        <h2 id="response-heading" tabindex="-1">Response to current practice records</h2>
+        <p>Write a manual response against the current primary record and, when present, the current comparison. Selecting a changed field is not approval; choose a disposition for each field you respond to. You do not need to respond to every changed field.</p>
+        <p class="note" id="response-basis-status">Choose a valid primary practice record to begin a response.</p>
+
+        <fieldset>
+          <legend>Changed fields</legend>
+          <p class="hint">Dispositions mean only the words shown: Needs evidence, Needs clarification, or Observation recorded. None means approved, paid, verified, or accepted.</p>
+          <div id="changed-field-rows"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Unresolved tasks</legend>
+          <p class="hint">Add up to five unresolved tasks. If evidence is absent, your reference may honestly state that the source has not yet been supplied.</p>
+          <div id="task-rows"></div>
+          <div class="actions">
+            <button type="button" id="add-task" class="secondary" disabled>Add unresolved task</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="response-evidence-request">Next evidence request <span>(required)</span></label>
+          <p class="hint" id="response-evidence-request-hint">Write the evidence requested next. Up to 1,500 characters.</p>
+          <textarea id="response-evidence-request" maxlength="1500" placeholder="Write the next evidence requested" aria-describedby="response-evidence-request-hint"></textarea>
+          <p class="error" id="response-evidence-request-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="response-handoff-owner">Proposed handoff owner <span>(required)</span></label>
+          <p class="hint" id="response-handoff-owner-hint">Write a role or name proposed for the handoff. Up to 120 characters.</p>
+          <input id="response-handoff-owner" type="text" maxlength="120" autocomplete="off" placeholder="Write the proposed owner" aria-describedby="response-handoff-owner-hint">
+          <p class="error" id="response-handoff-owner-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="response-handoff-action">Proposed handoff action <span>(required)</span></label>
+          <p class="hint" id="response-handoff-action-hint">Write the proposed action. Up to 1,500 characters.</p>
+          <textarea id="response-handoff-action" maxlength="1500" placeholder="Write the proposed action" aria-describedby="response-handoff-action-hint"></textarea>
+          <p class="error" id="response-handoff-action-error" hidden></p>
+        </div>
+
+        <p class="error" id="response-form-error" hidden></p>
+        <div class="actions">
+          <button type="button" id="generate-response" disabled>Generate response</button>
+          <button type="button" id="clear-response" class="secondary" disabled>Clear response</button>
+        </div>
+        <p id="response-stale-message" class="note" hidden>Response entries changed — generate the response again before copying, printing, or downloading.</p>
+      </section>
+
+      <section id="response-output" class="fresh-mode no-print" aria-labelledby="response-output-heading" hidden>
+        <h2 id="response-output-heading" tabindex="-1">Your generated response</h2>
+        <p class="note">This response records your manual dispositions against the recorded basis snapshots. It does not verify entries or confirm allocation.</p>
+        <div class="field">
+          <label for="generated-response">Generated response</label>
+          <textarea id="generated-response" rows="18" readonly></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy-response" disabled>Copy response</button>
+          <button type="button" id="print-response" disabled>Print response</button>
+          <button type="button" id="download-response-json" disabled>Download response JSON</button>
+          <button type="button" id="download-response-text" disabled>Download response text</button>
+          <button type="button" id="edit-response" class="secondary" disabled>Edit response</button>
+        </div>
+      </section>
+
+      <section id="response-mode" aria-labelledby="response-mode-heading" hidden>
+        <h2 id="response-mode-heading">Open saved response</h2>
+        <p>Choose a saved fictional practice response to inspect its recorded entries and basis snapshots. The original handoff files are not reopened in this mode, and the editable response form is not filled from it.</p>
+        <div class="field">
+          <label for="response-file">Saved practice response file</label>
+          <p class="hint" id="response-file-hint">Choose one saved response JSON file. It is read only on this device.</p>
+          <input id="response-file" type="file" accept=".json,application/json" aria-describedby="response-file-hint response-file-status">
+          <p class="slot-status" id="response-file-status">No file chosen.</p>
+          <p class="summary" id="response-summary">No saved response loaded.</p>
+          <div class="actions">
+            <button type="button" id="clear-loaded-response" class="secondary" disabled>Clear loaded response</button>
+            <button type="button" id="start-fresh-review" class="secondary">Start fresh review</button>
+          </div>
+        </div>
+        <div id="loaded-response-view"></div>
+        <div id="loaded-actions" hidden>
+          <div class="field">
+            <label for="loaded-response-text">Loaded response text</label>
+            <textarea id="loaded-response-text" rows="18" readonly></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy-loaded-response" disabled>Copy loaded response</button>
+            <button type="button" id="print-loaded-response" disabled>Print loaded response</button>
+          </div>
+        </div>
+      </section>
+
       <div class="actions">
         <button type="button" id="reset-handoff" class="secondary">Reset</button>
       </div>
@@ -141,10 +258,12 @@
     </div>
 
     <div id="print-view" class="print-view" aria-hidden="true"></div>
+    <div id="response-print-view" class="print-view" aria-hidden="true"></div>
+    <div id="loaded-print-view" class="print-view" aria-hidden="true"></div>
   </main>
   <footer class="no-print">
     <p>Fictional training exercise.</p>
-    <p><a href="two-round-review.html">Two-round review desk</a> · <a href="index.html">Exercise landing page</a> · <a href="review-worksheet.html">Blank review worksheet</a></p>
+    <p><a href="two-round-review.html">Two-round review desk</a> · <a href="index.html">Exercise landing page</a> · <a href="review-worksheet.html">Blank review worksheet</a> · <a href="pilot-handoff-walkthrough.html">Guided pilot walkthrough</a></p>
   </footer>
 </body>
 </html>
