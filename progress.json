@@ -8,6 +8,10 @@
       "title": "Completed",
       "items": [
         {
+          "title": "Checked navigation to the fictional fee quiz and preview",
+          "detail": "The browser checks confirmed that the free fee quiz opens from the homepage and still scores answers, supports retry and works from the keyboard. Navigation checks included reduced motion, opening the PDF preview in the same tab and returning from the Serbian guide over a slow connection."
+        },
+        {
           "title": "Rebuilt Windows evaluation checked after the PDF repair",
           "detail": "On 10 December the rebuilt private evaluation passed installation and launch under an ordinary Windows account. All 295 automated Edge checks, 26 installed PDF repair checks and 14 fictional source checks passed. A separate guided walkthrough found the fictional hourly rate on page one of the original two-page PDF. The repair explains exclusions of PDFs with no pages, warns about an invalid saved page range, omits the broken link and preserves the original. These were local checks with fictional files."
         },
@@ -378,10 +382,6 @@
       "id": "working",
       "title": "Acceptance still open",
       "items": [
-        {
-          "title": "Navigation into the fictional fee quiz",
-          "detail": "We reproduced a browser error when opening the free fee quiz from the homepage. A fix is in progress, with scoring, retry, keyboard use and reduced motion to be checked."
-        },
         {
           "title": "Full Linux and Windows checks on the rebuilt evaluation",
           "detail": "The full Windows run of the rebuilt version finished on 10 December with 41,654 passes, one failure and 1,060 skips. The registered Linux retry on the same source ran 490 of 613 files and recorded 31,476 passes, one failure and 2,057 skips. Both runs flagged the same macOS uninstaller test, which had matched a safety scan of the installation directory. All 15 tests that failed on the earlier Linux run passed in the retry. On the earlier build, Windows finished on 4 December with 41,635 passes, 1 failure and 1,060 skips. Linux recorded 31,462 passes, 15 failures, 10 errors during test cleanup and 2,057 skips. On a later private change, the narrower test and the checks for retained folders passed 25 focused Windows checks with two skips. The related Windows regression suite recorded 358 passes and nine skips. The change checks whether differently written paths refer to the same folder before uninstalling. The full Windows recheck of that change on 10 December recorded 41,671 passes, no failures and 1,070 skips. Eight of those skipped checks passed in a separate Windows run on 11 December with PowerShell 7 available. The full Linux recheck of the corrected build started on 11 December. Evaluation on a physical Mac and product acceptance remain open."

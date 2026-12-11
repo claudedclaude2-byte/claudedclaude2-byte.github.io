@@ -63,7 +63,28 @@
       header { gap: .5rem; }
       .language { font-size: .8rem; }
     }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(*) { animation-duration: .18s; }
+    }
   </style>
+  <link rel="expect" href="#sadrzaj" blocking="render">
+  <script>
+    // Outgoing page transitions stay only for HTML pages in this folder, which declare the
+    // opt-in inline. A PDF cannot opt in, and the site's main pages declare it in a stylesheet
+    // that can apply too late on a first visit, so Chromium would abort those transitions.
+    addEventListener('pageswap', (event) => {
+      const transition = event.viewTransition;
+      if (!transition) return;
+      const entry = event.activation && event.activation.entry;
+      const to = entry && entry.url ? new URL(entry.url) : null;
+      const folder = (path) => path.slice(0, path.lastIndexOf('/') + 1);
+      if (to && to.origin === location.origin && folder(to.pathname) === folder(location.pathname)
+          && /(?:\/|\.html)$/.test(to.pathname)) return;
+      transition.ready.catch(() => {});
+      transition.skipTransition();
+    });
+  </script>
 </head>
 <body>
   <a class="skip" href="#sadrzaj">Пређите на садржај</a>

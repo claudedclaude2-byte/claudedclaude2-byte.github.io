@@ -59,11 +59,32 @@
     footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
     @media(max-width:48rem) { .spread { grid-template-columns:1fr; } }
     @media print { header,main,footer { width:100%; } .spread { display:block; } .records { background:white; } fieldset, article { break-inside:avoid; } .actions { display:none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(*) { animation-duration: .18s; }
+    }
   </style>
+  <link rel="expect" href="#main" blocking="render">
+  <script>
+    // Outgoing page transitions stay only for HTML pages in this folder, which declare the
+    // opt-in inline. A PDF cannot opt in, and the site's main pages declare it in a stylesheet
+    // that can apply too late on a first visit, so Chromium would abort those transitions.
+    addEventListener('pageswap', (event) => {
+      const transition = event.viewTransition;
+      if (!transition) return;
+      const entry = event.activation && event.activation.entry;
+      const to = entry && entry.url ? new URL(entry.url) : null;
+      const folder = (path) => path.slice(0, path.lastIndexOf('/') + 1);
+      if (to && to.origin === location.origin && folder(to.pathname) === folder(location.pathname)
+          && /(?:\/|\.html)$/.test(to.pathname)) return;
+      transition.ready.catch(() => {});
+      transition.skipTransition();
+    });
+  </script>
 </head>
 <body>
   <header><a href="https://claudedclaude2-byte.github.io/">Records Intelligence</a></header>
-  <main>
+  <main id="main">
     <h1>Reconcile the piano valuation fee</h1>
     <p class="intro">A colleague is about to chase a balance on the Fern Hall valuation. Read the three fictional records and decide what the accounts team can support as of 6 February.</p>
     <div class="spread">

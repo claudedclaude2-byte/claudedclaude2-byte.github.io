@@ -263,7 +263,28 @@
       .step-link[aria-current="step"] { border-color: Highlight; }
       .control { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
     }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(*) { animation-duration: .18s; }
+    }
   </style>
+  <link rel="expect" href="#main" blocking="render">
+  <script>
+    // Outgoing page transitions stay only for HTML pages in this folder, which declare the
+    // opt-in inline. A PDF cannot opt in, and the site's main pages declare it in a stylesheet
+    // that can apply too late on a first visit, so Chromium would abort those transitions.
+    addEventListener('pageswap', (event) => {
+      const transition = event.viewTransition;
+      if (!transition) return;
+      const entry = event.activation && event.activation.entry;
+      const to = entry && entry.url ? new URL(entry.url) : null;
+      const folder = (path) => path.slice(0, path.lastIndexOf('/') + 1);
+      if (to && to.origin === location.origin && folder(to.pathname) === folder(location.pathname)
+          && /(?:\/|\.html)$/.test(to.pathname)) return;
+      transition.ready.catch(() => {});
+      transition.skipTransition();
+    });
+  </script>
 </head>
 <body>
   <header class="masthead shell">
@@ -271,7 +292,7 @@
     <p class="context">Fictional example · About 60 seconds</p>
   </header>
 
-  <main class="shell">
+  <main id="main" class="shell">
     <div class="hero">
       <h1>Check a disputed expert fee</h1>
       <p>Follow one item from the bill of costs to the original fee note. Then see how a reviewer records a difference and links back to both pages.</p>
