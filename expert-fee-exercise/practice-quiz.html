@@ -89,7 +89,7 @@
     <p class="intro">A colleague is about to chase a balance on the Fern Hall valuation. Read the three fictional records and decide what the accounts team can support as of 6 February.</p>
     <div class="spread">
       <section class="records" aria-labelledby="records">
-        <h2 id="records">The records</h2>
+        <h2 id="records" tabindex="-1">The records</h2>
         <article id="record-a" tabindex="-1"><span class="source">Record A · page 1</span><h3>Valuation invoice · 2 February</h3>
           <p>Invoice PV-17 bills £700 for the instrument valuation and £120 for travel to Fern Hall. The invoice shows £820 due.</p></article>
         <article id="record-b" tabindex="-1"><span class="source">Record B · page 1</span><h3>Credit note · 4 February</h3>
@@ -100,21 +100,24 @@
       </section>
       <section aria-labelledby="review">
         <h2 id="review" tabindex="-1">Your handover</h2>
-        <p class="directions">Select one answer for each question, then check your handover.</p>
+        <p class="directions">Select one answer for each question, then check your handover. <a href="#records">Review the three source records</a>.</p>
         <form id="quiz">
           <fieldset><legend>1. How much credit belongs against PV-17?</legend>
+            <p><a href="#record-b">Review record B</a></p>
             <label><input type="radio" name="credit" value="double" required> £240 across the two attachments</label>
             <label><input type="radio" name="credit" value="single" required> £120 under credit note CN-8</label>
             <label><input type="radio" name="credit" value="zero" required> £0 until cash reaches the bank</label>
             <p id="credit-feedback" class="feedback"></p>
           </fieldset>
           <fieldset><legend>2. What balance do the supplied records show at 6 February?</legend>
+            <p><a href="#record-a">Review record A</a>, <a href="#record-b">Review record B</a>, <a href="#record-c">Review record C</a></p>
             <label><input type="radio" name="balance" value="320" required> £320</label>
             <label><input type="radio" name="balance" value="700" required> £700</label>
             <label><input type="radio" name="balance" value="200" required> £200</label>
             <p id="balance-feedback" class="feedback"></p>
           </fieldset>
           <fieldset><legend>3. What should the reviewer request before chasing the balance today?</legend>
+            <p><a href="#record-c">Review record C</a></p>
             <label><input type="radio" name="handover" value="ledger" required> A receipts and adjustments extract from 7 February through today for PV-17</label>
             <label><input type="radio" name="handover" value="copy" required> Another copy of CN-8 from the valuer</label>
             <label><input type="radio" name="handover" value="chase" required> Immediate collection of the balance shown on 6 February</label>
@@ -128,7 +131,7 @@
       </section>
     </div>
   </main>
-  <footer>Fictional training exercise. All amounts are in GBP.<p><a href="index.html">Explore the Expert Fee Review Kit</a></p></footer>
+  <footer>Fictional training exercise. All amounts are in GBP.<p><a href="index.html#kit">Explore the proposed Expert Fee Review Kit</a></p></footer>
   <script>
     const sourceRecords = {
       A: { id: "record-a", label: "Record A · page 1 — Valuation invoice · 2 February" },
