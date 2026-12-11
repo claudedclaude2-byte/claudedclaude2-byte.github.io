@@ -1,6 +1,6 @@
 """Check a downloaded Fern Hall fictional practice kit using Python 3.10+.
 
-Run: python practice_kit_check.py fern-hall-offline-practice-v2.zip
+Run: python practice_kit_check.py fern-hall-offline-practice-v3.zip
 Use --expect-sha256 with an independently obtained digest to check the whole ZIP.
 Use --json for a machine-readable report. Extraction is unnecessary.
 Exit status 0 means success, 1 means a check failed, and 2 means invalid arguments.
@@ -61,6 +61,14 @@ EXERCISE_FILES = {
         "pilot-observation-sheet.html",
         "pilot-observation-sheet.js",
     },
+    "fern-hall-offline-practice-v3": COMMON_EXERCISE_FILES | {
+        "OFFLINE-GUIDE-v3.txt",
+        "pilot-observation-sheet.html",
+        "pilot-observation-sheet.js",
+        "pilot-facilitator.html",
+        "pilot-facilitator.js",
+        "practice_kit_check.py",
+    },
 }
 
 TRUST_NOTE = (
@@ -68,7 +76,7 @@ TRUST_NOTE = (
     "Whole-file identity depends on the source of the expected digest."
 )
 FRESH_COPY = "Obtain a fresh complete copy of the kit and check it again."
-INTENDED_KIT = "Obtain the intended Fern Hall v1 or v2 kit and check it again."
+INTENDED_KIT = "Obtain the intended Fern Hall v1, v2 or v3 kit and check it again."
 LIMIT_ACTION = "Use the published kit or a reviewed checker for a larger kit."
 DIGEST_ACTION = "Compare with the digest supplied through a separate reliable channel."
 ERRORS = {
@@ -296,7 +304,7 @@ def emit(report: Report, use_json: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     parser = QuietParser(
-        description="Check a downloaded fictional Fern Hall v1 or v2 ZIP.",
+        description="Check a downloaded fictional Fern Hall v1, v2 or v3 ZIP.",
         epilog="The file size limit is 16 MiB. Larger or future kits may require an updated checker.",
         allow_abbrev=False,
     )
