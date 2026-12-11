@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot facilitator: Fern Hall practice rehearsal · Records Intelligence</title>
+  <meta name="description" content="A fictional facilitator run aid for one Fern Hall practice rehearsal, with staged prompts, optional pause-aware timing, and a local debrief.">
+  <script src="pilot-facilitator.js" defer></script>
+  <style>
+    :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); }
+    header, main, footer { width:min(72rem, calc(100% - 2.5rem)); margin:auto; }
+    header { padding:1.3rem 0; border-bottom:2px solid var(--green); color:var(--green); font-weight:700; }
+    header a { display:inline-block; padding-block:.2rem; color:inherit; text-decoration:none; }
+    header a:hover { text-decoration:underline; }
+    h1, h2, h3 { font-family:"STIX Two Text",Georgia,serif; line-height:1.12; font-weight:500; }
+    h1 { font-size:clamp(2.3rem, 1.5rem + 3vw, 4rem); margin:2rem 0 1rem; letter-spacing:-.035em; }
+    h2 { font-size:clamp(1.45rem, 1.15rem + .9vw, 1.9rem); margin:0 0 .7rem; }
+    h3 { font-size:1.08rem; margin:0 0 .45rem; }
+    p { max-width:65ch; margin:.7rem 0 0; }
+    a { color:var(--green); text-underline-offset:.19em; }
+    :focus-visible { outline:3px solid #9d4109; outline-offset:3px; }
+    section, fieldset { border:0; border-top:1px solid var(--line); padding:1.6rem 0 .4rem; margin:1.6rem 0 0; min-width:0; }
+    legend { font-weight:700; padding:0; font-size:1.15rem; }
+    .intro { font-size:1.08rem; }
+    .note, .hint { color:var(--muted); font-size:.94rem; }
+    .field { margin-top:1.15rem; }
+    label { display:block; font-weight:700; }
+    input, select, textarea { display:block; width:100%; margin-top:.45rem; padding:.65rem .75rem; border:1px solid var(--muted); border-radius:.25rem; background:white; color:var(--ink); font:inherit; }
+    textarea { min-height:4.5rem; resize:vertical; }
+    .error { color:#7a3b08; font-weight:700; }
+    [aria-invalid="true"] { border-color:#96521b; }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
+    button { color:white; background:var(--green); border:1px solid var(--green); border-radius:.2rem; padding:.65rem 1rem; font:inherit; font-weight:650; cursor:pointer; }
+    button.secondary { color:var(--green); background:transparent; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .status { min-height:1.55em; font-weight:700; }
+    .timer-display { font-size:1.4rem; font-weight:700; margin-top:.6rem; }
+    .confirm-panel { border:1px solid var(--line); background:#eff4ef; padding:1rem; margin-top:1rem; }
+    ul, ol { margin:.7rem 0 0; padding-inline-start:1.3rem; }
+    li + li { margin-top:.35rem; }
+    details { border-top:1px solid var(--line); margin-top:2rem; padding-top:1.2rem; }
+    summary { font-weight:700; cursor:pointer; padding-block:.3rem; }
+    footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
+    .print-view { display:none; }
+    @media print {
+      body { background:white; }
+      header, main, footer { width:100%; }
+      .no-print { display:none !important; }
+      #facilitator-tool { display:none !important; }
+      .print-view { display:block; white-space:pre-wrap; color:var(--ink); font:1rem/1.55 "Source Sans 3",system-ui,sans-serif; overflow-wrap:anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">Records Intelligence</a></header>
+  <main id="main">
+    <h1>Pilot facilitator: Fern Hall practice rehearsal</h1>
+    <p class="intro">Fictional practice only. Facilitate one rehearsal run: the operator may pause or stop at any time, stages can be used independently, and choices record statements rather than prove results. Do not enter a name, firm, email, ID, device identifier, or real/sensitive material.</p>
+
+    <section aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Run plan</h2>
+      <ol>
+        <li>Choose online or offline at <a href="pilot-kit-start.html">pilot kit start</a>.</li>
+        <li>Identify the cutoff and inspect <a href="practice-quiz.html#record-a">Record A</a>, <a href="practice-quiz.html#record-b">Record B</a>, <a href="practice-quiz.html#record-c">Record C</a>, and later <a href="revision-follow-up.html#record-d">Record D</a>.</li>
+        <li>Author and save handoff versions at the <a href="two-round-review.html">two-round review desk</a>, keeping originals separate.</li>
+        <li>Recipient: compare and review sources at <a href="handoff-review.html">practice handoff review</a> and record a response.</li>
+        <li>Sender: compare the saved response with chosen originals at <a href="handoff-return-check.html">author return-check</a>.</li>
+        <li>Reflect locally at <a href="pilot-observation-sheet.html">pilot observation sheet</a>. Paper alternative: <a href="review-worksheet.html">blank review worksheet</a>. Guidance: <a href="pilot-handoff-walkthrough.html">guided walkthrough</a>.</li>
+      </ol>
+      <p class="note">An opened link does not complete a stage. Rehearsing with supplied expected answers or samples may introduce practice effects; sample handoffs are deliberate teaching inputs, not unassisted participant work.</p>
+    </section>
+
+    <details>
+      <summary>Expected checkpoints — reference only, not recorded outcomes</summary>
+      <h3>Expected checkpoints</h3>
+      <p>Invoice PV-17 is £820. Credit note CN-8 is one £120 credit despite its duplicate copy. The £500 allocated receipt in Record C supports £200 as of 6 February. Record D, page 1, is a 7 February £200 bank/receipts entry with a blank invoice reference and pending allocation; it is not confirmed payment against PV-17. Preserve that cutoff and uncertainty.</p>
+      <p>Return-check compares schema validity, recorded field values, and optional exact-byte fingerprints separately. Equality is not truth, authorship, signature, or acceptance.</p>
+    </details>
+
+    <noscript>
+      <section class="no-print" aria-labelledby="noscript-heading">
+        <h2 id="noscript-heading">Interactive facilitator unavailable</h2>
+        <p>Without JavaScript, use the run plan and links above and the <a href="review-worksheet.html">blank review worksheet</a> on paper. Outcomes, the timer, and debrief generation are unavailable; this static plan does not record any observation.</p>
+      </section>
+    </noscript>
+
+    <div id="facilitator-tool" class="no-print" hidden>
+      <section aria-labelledby="provenance-heading">
+        <h2 id="provenance-heading">Recording provenance</h2>
+        <div class="field">
+          <label for="facilitator-source">Who is recording these entries, by role only?</label>
+          <p class="hint" id="facilitator-source-hint">Required to generate a debrief. This declares the source of the entries; it does not prove an independent observer exists.</p>
+          <select id="facilitator-source" aria-describedby="facilitator-source-hint facilitator-source-error">
+            <option value="">Select recording source</option>
+            <option value="facilitator-notes">Facilitator notes for fictional rehearsal</option>
+            <option value="operator-self-report">Operator self-report</option>
+            <option value="reviewer-observation">Reviewer observation (only if actually observed)</option>
+          </select>
+          <p class="error" id="facilitator-source-error" hidden></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="timer-heading">
+        <h2 id="timer-heading">Facilitator-controlled timer</h2>
+        <p class="note">Optional. Start measures only the attended interval you choose while Running, excluding deliberate pauses. It is not independent measurement of productive work. If this tab becomes hidden while Running, the timer pauses automatically and will not auto-resume; work in another tab is excluded.</p>
+        <p class="status" id="timer-state">Not started</p>
+        <p class="timer-display" id="timer-display" aria-hidden="true">Not measured</p>
+        <p class="note" id="timer-hint">Press Start only when the timed interval should begin.</p>
+        <div class="actions">
+          <button type="button" id="timer-start">Start timer</button>
+          <button type="button" id="timer-pause" disabled>Pause timer</button>
+          <button type="button" id="timer-resume" disabled>Resume timer</button>
+          <button type="button" id="timer-stop" class="secondary" disabled>Stop timer</button>
+          <button type="button" id="timer-reset" class="secondary" disabled>Reset timer</button>
+        </div>
+        <div id="timer-reset-confirm" class="confirm-panel" hidden>
+          <p>Discard the accumulated timer time? Stage notes will be preserved.</p>
+          <div class="actions">
+            <button type="button" id="timer-reset-confirm-button">Confirm reset timer</button>
+            <button type="button" id="timer-reset-cancel" class="secondary">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <fieldset>
+        <legend>Stage 1 — Choose online or offline route</legend>
+        <p>Use <a href="pilot-kit-start.html">pilot kit start</a> to choose the online walkthrough or download/extract the offline kit.</p>
+        <div class="field">
+          <label for="stage1-outcome">Stage 1 outcome</label>
+          <p class="hint" id="stage1-outcome-hint">Unrecorded by default. Opening a link is not completion.</p>
+          <select id="stage1-outcome" aria-describedby="stage1-outcome-hint stage1-outcome-error">
+            <option value="">Unrecorded</option>
+            <option value="not-attempted">Not attempted</option>
+            <option value="attempted-incomplete">Attempted/incomplete</option>
+            <option value="completed-reported">Completed as reported</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+          <p class="error" id="stage1-outcome-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage1-assistance">Stage 1 assistance</label>
+          <select id="stage1-assistance" aria-describedby="stage1-assistance-hint">
+            <option value="">Not recorded</option>
+            <option value="none-reported">None reported</option>
+            <option value="prompt-help-used">Prompt/help used</option>
+            <option value="task-demonstrated">Task demonstrated instead</option>
+          </select>
+          <p class="hint" id="stage1-assistance-hint">A demonstration is not operator completion. “None reported” is a statement, not proof.</p>
+        </div>
+        <div class="field">
+          <label for="stage1-assistance-detail">Stage 1 assistance detail</label>
+          <p class="hint" id="stage1-assistance-detail-hint">Required if prompt/help was used or the task was demonstrated. Up to 1,000 characters.</p>
+          <textarea id="stage1-assistance-detail" maxlength="1000" aria-describedby="stage1-assistance-detail-hint stage1-assistance-detail-error"></textarea>
+          <p class="error" id="stage1-assistance-detail-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage1-notes">Stage 1 notes: difficult, missing, corrected, or not observed</label>
+          <textarea id="stage1-notes" maxlength="1000" aria-describedby="stage1-notes-hint"></textarea>
+          <p class="hint" id="stage1-notes-hint">Optional. Up to 1,000 characters.</p>
+        </div>
+        <div class="field">
+          <label for="stage1-reference">Stage 1 source/page or artifact reference</label>
+          <p class="hint" id="stage1-reference-hint">Optional. Write a precise reference, or state “Not located/not supplied”. Up to 240 characters.</p>
+          <input id="stage1-reference" type="text" maxlength="240" aria-describedby="stage1-reference-hint">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stage 2 — Identify cutoff and inspect Records A/B/C plus later D</legend>
+        <p>Inspect <a href="practice-quiz.html#record-a">Record A</a>, <a href="practice-quiz.html#record-b">Record B</a>, <a href="practice-quiz.html#record-c">Record C</a>, and <a href="revision-follow-up.html#record-d">later Record D</a>, preserving unresolved allocation.</p>
+        <div class="field">
+          <label for="stage2-outcome">Stage 2 outcome</label>
+          <p class="hint" id="stage2-outcome-hint">Unrecorded by default. Opening a link is not completion.</p>
+          <select id="stage2-outcome" aria-describedby="stage2-outcome-hint stage2-outcome-error">
+            <option value="">Unrecorded</option>
+            <option value="not-attempted">Not attempted</option>
+            <option value="attempted-incomplete">Attempted/incomplete</option>
+            <option value="completed-reported">Completed as reported</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+          <p class="error" id="stage2-outcome-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage2-assistance">Stage 2 assistance</label>
+          <select id="stage2-assistance" aria-describedby="stage2-assistance-hint">
+            <option value="">Not recorded</option>
+            <option value="none-reported">None reported</option>
+            <option value="prompt-help-used">Prompt/help used</option>
+            <option value="task-demonstrated">Task demonstrated instead</option>
+          </select>
+          <p class="hint" id="stage2-assistance-hint">A demonstration is not operator completion. “None reported” is a statement, not proof.</p>
+        </div>
+        <div class="field">
+          <label for="stage2-assistance-detail">Stage 2 assistance detail</label>
+          <p class="hint" id="stage2-assistance-detail-hint">Required if prompt/help was used or the task was demonstrated. Up to 1,000 characters.</p>
+          <textarea id="stage2-assistance-detail" maxlength="1000" aria-describedby="stage2-assistance-detail-hint stage2-assistance-detail-error"></textarea>
+          <p class="error" id="stage2-assistance-detail-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage2-notes">Stage 2 notes: difficult, missing, corrected, or not observed</label>
+          <textarea id="stage2-notes" maxlength="1000" aria-describedby="stage2-notes-hint"></textarea>
+          <p class="hint" id="stage2-notes-hint">Optional. Up to 1,000 characters.</p>
+        </div>
+        <div class="field">
+          <label for="stage2-reference">Stage 2 source/page or artifact reference</label>
+          <p class="hint" id="stage2-reference-hint">Optional. Write a precise reference, or state “Not located/not supplied”. Up to 240 characters.</p>
+          <input id="stage2-reference" type="text" maxlength="240" aria-describedby="stage2-reference-hint">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stage 3 — Author and save handoff versions</legend>
+        <p>Use the <a href="two-round-review.html">two-round review desk</a>, generate a note, and explicitly save versions while retaining originals separately.</p>
+        <div class="field">
+          <label for="stage3-outcome">Stage 3 outcome</label>
+          <p class="hint" id="stage3-outcome-hint">Unrecorded by default. Opening a link is not completion.</p>
+          <select id="stage3-outcome" aria-describedby="stage3-outcome-hint stage3-outcome-error">
+            <option value="">Unrecorded</option>
+            <option value="not-attempted">Not attempted</option>
+            <option value="attempted-incomplete">Attempted/incomplete</option>
+            <option value="completed-reported">Completed as reported</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+          <p class="error" id="stage3-outcome-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage3-assistance">Stage 3 assistance</label>
+          <select id="stage3-assistance" aria-describedby="stage3-assistance-hint">
+            <option value="">Not recorded</option>
+            <option value="none-reported">None reported</option>
+            <option value="prompt-help-used">Prompt/help used</option>
+            <option value="task-demonstrated">Task demonstrated instead</option>
+          </select>
+          <p class="hint" id="stage3-assistance-hint">A demonstration is not operator completion. “None reported” is a statement, not proof.</p>
+        </div>
+        <div class="field">
+          <label for="stage3-assistance-detail">Stage 3 assistance detail</label>
+          <p class="hint" id="stage3-assistance-detail-hint">Required if prompt/help was used or the task was demonstrated. Up to 1,000 characters.</p>
+          <textarea id="stage3-assistance-detail" maxlength="1000" aria-describedby="stage3-assistance-detail-hint stage3-assistance-detail-error"></textarea>
+          <p class="error" id="stage3-assistance-detail-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage3-notes">Stage 3 notes: difficult, missing, corrected, or not observed</label>
+          <textarea id="stage3-notes" maxlength="1000" aria-describedby="stage3-notes-hint"></textarea>
+          <p class="hint" id="stage3-notes-hint">Optional. Up to 1,000 characters.</p>
+        </div>
+        <div class="field">
+          <label for="stage3-reference">Stage 3 source/page or artifact reference</label>
+          <p class="hint" id="stage3-reference-hint">Optional. Write a precise reference, or state “Not located/not supplied”. Up to 240 characters.</p>
+          <input id="stage3-reference" type="text" maxlength="240" aria-describedby="stage3-reference-hint">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stage 4 — Recipient compare, review sources, and record a response</legend>
+        <p>Use <a href="handoff-review.html">practice handoff review</a> with the fixed records, including <a href="revision-follow-up.html#record-d">later Record D</a>.</p>
+        <div class="field">
+          <label for="stage4-outcome">Stage 4 outcome</label>
+          <p class="hint" id="stage4-outcome-hint">Unrecorded by default. Opening a link is not completion.</p>
+          <select id="stage4-outcome" aria-describedby="stage4-outcome-hint stage4-outcome-error">
+            <option value="">Unrecorded</option>
+            <option value="not-attempted">Not attempted</option>
+            <option value="attempted-incomplete">Attempted/incomplete</option>
+            <option value="completed-reported">Completed as reported</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+          <p class="error" id="stage4-outcome-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage4-assistance">Stage 4 assistance</label>
+          <select id="stage4-assistance" aria-describedby="stage4-assistance-hint">
+            <option value="">Not recorded</option>
+            <option value="none-reported">None reported</option>
+            <option value="prompt-help-used">Prompt/help used</option>
+            <option value="task-demonstrated">Task demonstrated instead</option>
+          </select>
+          <p class="hint" id="stage4-assistance-hint">A demonstration is not operator completion. “None reported” is a statement, not proof.</p>
+        </div>
+        <div class="field">
+          <label for="stage4-assistance-detail">Stage 4 assistance detail</label>
+          <p class="hint" id="stage4-assistance-detail-hint">Required if prompt/help was used or the task was demonstrated. Up to 1,000 characters.</p>
+          <textarea id="stage4-assistance-detail" maxlength="1000" aria-describedby="stage4-assistance-detail-hint stage4-assistance-detail-error"></textarea>
+          <p class="error" id="stage4-assistance-detail-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage4-notes">Stage 4 notes: difficult, missing, corrected, or not observed</label>
+          <textarea id="stage4-notes" maxlength="1000" aria-describedby="stage4-notes-hint"></textarea>
+          <p class="hint" id="stage4-notes-hint">Optional. Up to 1,000 characters.</p>
+        </div>
+        <div class="field">
+          <label for="stage4-reference">Stage 4 source/page or artifact reference</label>
+          <p class="hint" id="stage4-reference-hint">Optional. Write a precise reference, or state “Not located/not supplied”. Up to 240 characters.</p>
+          <input id="stage4-reference" type="text" maxlength="240" aria-describedby="stage4-reference-hint">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stage 5 — Sender compare response with chosen originals</legend>
+        <p>Use <a href="handoff-return-check.html">author return-check</a> with the saved response and exact original files, and state limitations in your notes.</p>
+        <div class="field">
+          <label for="stage5-outcome">Stage 5 outcome</label>
+          <p class="hint" id="stage5-outcome-hint">Unrecorded by default. Opening a link is not completion.</p>
+          <select id="stage5-outcome" aria-describedby="stage5-outcome-hint stage5-outcome-error">
+            <option value="">Unrecorded</option>
+            <option value="not-attempted">Not attempted</option>
+            <option value="attempted-incomplete">Attempted/incomplete</option>
+            <option value="completed-reported">Completed as reported</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+          <p class="error" id="stage5-outcome-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage5-assistance">Stage 5 assistance</label>
+          <select id="stage5-assistance" aria-describedby="stage5-assistance-hint">
+            <option value="">Not recorded</option>
+            <option value="none-reported">None reported</option>
+            <option value="prompt-help-used">Prompt/help used</option>
+            <option value="task-demonstrated">Task demonstrated instead</option>
+          </select>
+          <p class="hint" id="stage5-assistance-hint">A demonstration is not operator completion. “None reported” is a statement, not proof.</p>
+        </div>
+        <div class="field">
+          <label for="stage5-assistance-detail">Stage 5 assistance detail</label>
+          <p class="hint" id="stage5-assistance-detail-hint">Required if prompt/help was used or the task was demonstrated. Up to 1,000 characters.</p>
+          <textarea id="stage5-assistance-detail" maxlength="1000" aria-describedby="stage5-assistance-detail-hint stage5-assistance-detail-error"></textarea>
+          <p class="error" id="stage5-assistance-detail-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage5-notes">Stage 5 notes: difficult, missing, corrected, or not observed</label>
+          <textarea id="stage5-notes" maxlength="1000" aria-describedby="stage5-notes-hint"></textarea>
+          <p class="hint" id="stage5-notes-hint">Optional. Up to 1,000 characters.</p>
+        </div>
+        <div class="field">
+          <label for="stage5-reference">Stage 5 source/page or artifact reference</label>
+          <p class="hint" id="stage5-reference-hint">Optional. Write a precise reference, or state “Not located/not supplied”. Up to 240 characters.</p>
+          <input id="stage5-reference" type="text" maxlength="240" aria-describedby="stage5-reference-hint">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stage 6 — Reflect locally</legend>
+        <p>Record what was actually attempted or observed in the <a href="pilot-observation-sheet.html">pilot observation sheet</a>.</p>
+        <div class="field">
+          <label for="stage6-outcome">Stage 6 outcome</label>
+          <p class="hint" id="stage6-outcome-hint">Unrecorded by default. Opening a link is not completion.</p>
+          <select id="stage6-outcome" aria-describedby="stage6-outcome-hint stage6-outcome-error">
+            <option value="">Unrecorded</option>
+            <option value="not-attempted">Not attempted</option>
+            <option value="attempted-incomplete">Attempted/incomplete</option>
+            <option value="completed-reported">Completed as reported</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+          <p class="error" id="stage6-outcome-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage6-assistance">Stage 6 assistance</label>
+          <select id="stage6-assistance" aria-describedby="stage6-assistance-hint">
+            <option value="">Not recorded</option>
+            <option value="none-reported">None reported</option>
+            <option value="prompt-help-used">Prompt/help used</option>
+            <option value="task-demonstrated">Task demonstrated instead</option>
+          </select>
+          <p class="hint" id="stage6-assistance-hint">A demonstration is not operator completion. “None reported” is a statement, not proof.</p>
+        </div>
+        <div class="field">
+          <label for="stage6-assistance-detail">Stage 6 assistance detail</label>
+          <p class="hint" id="stage6-assistance-detail-hint">Required if prompt/help was used or the task was demonstrated. Up to 1,000 characters.</p>
+          <textarea id="stage6-assistance-detail" maxlength="1000" aria-describedby="stage6-assistance-detail-hint stage6-assistance-detail-error"></textarea>
+          <p class="error" id="stage6-assistance-detail-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="stage6-notes">Stage 6 notes: difficult, missing, corrected, or not observed</label>
+          <textarea id="stage6-notes" maxlength="1000" aria-describedby="stage6-notes-hint"></textarea>
+          <p class="hint" id="stage6-notes-hint">Optional. Up to 1,000 characters.</p>
+        </div>
+        <div class="field">
+          <label for="stage6-reference">Stage 6 source/page or artifact reference</label>
+          <p class="hint" id="stage6-reference-hint">Optional. Write a precise reference, or state “Not located/not supplied”. Up to 240 characters.</p>
+          <input id="stage6-reference" type="text" maxlength="240" aria-describedby="stage6-reference-hint">
+        </div>
+      </fieldset>
+
+      <section aria-labelledby="next-step-heading">
+        <h2 id="next-step-heading">Participant next step (as reported)</h2>
+        <div class="field">
+          <label for="participant-next-step">Next-step choice</label>
+          <p class="hint" id="participant-next-step-hint">Leave Unrecorded if the facilitator does not know the person’s choice. This is only what was reported/selected here — not consent, agreement, invitation, purchase, or a message sent.</p>
+          <select id="participant-next-step" aria-describedby="participant-next-step-hint">
+            <option value="">Unrecorded</option>
+            <option value="no-next-step">No next step chosen</option>
+            <option value="repeat-exercise">Repeat this fictional exercise</option>
+            <option value="review-source-task">Review a particular source/task again</option>
+            <option value="discuss-separately">Discuss the workflow separately</option>
+            <option value="stop-here">Stop here</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="followup-note">Optional anonymous follow-up note</label>
+          <p class="hint" id="followup-note-hint">Generic wording only; no contact or identifying detail. Up to 1,000 characters.</p>
+          <textarea id="followup-note" maxlength="1000" aria-describedby="followup-note-hint"></textarea>
+        </div>
+      </section>
+
+      <p class="error" id="facilitator-form-error" hidden></p>
+      <div class="actions">
+        <button type="button" id="generate-debrief">Generate debrief</button>
+        <button type="button" id="reset-run" class="secondary" disabled>Reset whole run</button>
+      </div>
+      <div id="run-reset-confirm" class="confirm-panel" hidden>
+        <p>Clear all facilitator choices, notes, timing, and generated output on this page?</p>
+        <div class="actions">
+          <button type="button" id="run-reset-confirm-button">Confirm reset whole run</button>
+          <button type="button" id="run-reset-cancel" class="secondary">Cancel</button>
+        </div>
+      </div>
+      <p id="facilitator-stale-message" class="note" hidden>Entries changed — generate the debrief again before copying, printing, or downloading.</p>
+      <p id="facilitator-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section id="debrief-output" class="no-print" aria-labelledby="debrief-output-heading" hidden>
+      <h2 id="debrief-output-heading" tabindex="-1">Your facilitator debrief</h2>
+      <p class="note">Nothing is submitted by this page. Sharing a saved debrief is manual and voluntary; generating or downloading it does not prove it was shared.</p>
+      <div class="field">
+        <label for="generated-debrief">Generated debrief</label>
+        <textarea id="generated-debrief" rows="26" readonly></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" id="download-debrief" disabled>Download debrief TXT</button>
+        <button type="button" id="copy-debrief" disabled>Copy debrief</button>
+        <button type="button" id="print-debrief" disabled>Print debrief</button>
+        <button type="button" id="edit-debrief" class="secondary" disabled>Edit entries</button>
+      </div>
+    </section>
+
+    <div id="facilitator-print-view" class="print-view" aria-hidden="true"></div>
+  </main>
+  <footer class="no-print">
+    <p>Fictional training exercise.</p>
+    <p><a href="pilot-kit-start.html">Pilot kit start</a> · <a href="pilot-handoff-walkthrough.html">Guided walkthrough</a> · <a href="pilot-observation-sheet.html">Pilot observation sheet</a> · <a href="review-worksheet.html">Blank review worksheet</a> · <a href="index.html">Exercise landing page</a></p>
+  </footer>
+</body>
+</html>
