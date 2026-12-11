@@ -387,8 +387,8 @@
           "detail": "A development change adds an Edit action to the colleague packet preview. It restores the draft note and the selected original pages so a reviewer can make corrections and preview the updated packet before generating a download."
         },
         {
-          "title": "Choosing the complete source folder",
-          "detail": "Work is underway to give the reviewer a deliberate source-folder choice when checking a new matter or a correction. The selected folder holds the complete set of documents for that review."
+          "title": "From source folder to portable review pack",
+          "detail": "The development branch requires the reviewer to choose the complete source folder for a first review or a correction, and can recheck it after fixing a problem. The revision page links to human review and the portable review pack. Reviewers can open a source and return to the same filters, sort order and page. The colleague packet screen links to the local packet check. Pilot acceptance remains open."
         },
         {
           "title": "Full Linux and Windows checks on the rebuilt evaluation",
