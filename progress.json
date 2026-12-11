@@ -384,7 +384,7 @@
       "items": [
         {
           "title": "A local desktop assistant for Windows",
-          "detail": "The private Windows prototype opens beside other apps and uses an installed local model. A fictional test verified reading a source file, saving a draft after approval, and recovering memory and queued work after restart. Reviewable evidence packs and invoice reconciliation are planned professional workflows. Public distribution is pending. Work is now in progress on a monthly review flow with deliberate input selection, source-linked CSV rows and PDF pages, and explicit handling of missed completed months. Isolated synthetic checks cover source identity and calendar rules; integration and a full application walkthrough remain in progress."
+          "detail": "The corrected private Windows build now implements monthly reconciliation with source-linked CSV rows and PDF pages, review before saving, and explicitly activated monthly repeats. Its desktop-focused regression passed 266 tests and 7 subtests. Installed checks used two fictional months with matched totals of GBP 300 and GBP 90; both full evidence ZIPs were saved after approval and passed the independent revision-1 verifier. The correction fixes duplicate identifiers in evidence packs containing multiple preparation notes. Qualification also recorded per-user rollback and reactivation with history preserved, and signed-in local scheduling with controlled dates. These are bounded checks of a private build on the development computer. Physical microphone acceptance, independent pilot participants, acceptance of the proposed price and a public downloadable release remain unverified or pending."
         },
         {
           "title": "A shorter first run on Windows",
