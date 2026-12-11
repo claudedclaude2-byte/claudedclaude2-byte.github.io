@@ -388,7 +388,7 @@
         },
         {
           "title": "From source folder to portable review pack",
-          "detail": "The development branch requires an explicit source folder for each review. A reviewer can recheck the same folder, open sources after preparation, and return to the same entry in the source list. The source pages link to human review and the portable review pack. The pack view shows the current review status and points to the separate transcript anchor when quotations came from reviewed scans. The colleague packet screen links to the local packet check. Pilot acceptance remains open."
+          "detail": "The development branch requires an explicit source folder for each review. A reviewer can recheck the same folder, open sources after preparation, and return to the same entry in the source list. The source pages link to human review and the portable review pack. The pack view shows the current review status and points to the separate transcript anchor when quotations came from reviewed scans. Recipients can open the local packet checker from Matters. The capture page shows the ZIP fingerprint, and the recipient result links to the separate checks, next steps and a fresh summary. The public exercise includes a worked handover linked to its fictional source records. Pilot acceptance remains open."
         },
         {
           "title": "Full Linux and Windows checks on the rebuilt evaluation",
