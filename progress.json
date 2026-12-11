@@ -383,6 +383,10 @@
       "title": "Acceptance still open",
       "items": [
         {
+          "title": "A shorter first run on Windows",
+          "detail": "The private Windows pilot puts the inbox location and New matter at the top of the Matters page. A private walkthrough uses fictional PDFs to show how to prepare a matter, open the linked original page and download handoff details."
+        },
+        {
           "title": "Editing a colleague packet draft",
           "detail": "A development change adds an Edit action to the colleague packet preview. It restores the draft note and the selected original pages so a reviewer can make corrections and preview the updated packet before generating a download."
         },
