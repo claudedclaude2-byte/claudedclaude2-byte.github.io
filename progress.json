@@ -383,6 +383,10 @@
       "title": "Acceptance still open",
       "items": [
         {
+          "title": "A local desktop assistant for Windows",
+          "detail": "Work has started on a desktop panel for typed and spoken requests, selected local folders, saved preferences and a task queue. The proposed first professional workflows are reviewable evidence packs and invoice reconciliation with source links. Windows installation and end-to-end verification are in progress."
+        },
+        {
           "title": "A shorter first run on Windows",
           "detail": "The private Windows pilot puts the inbox location and New matter at the top of the Matters page. A private walkthrough uses fictional PDFs to show how to prepare a matter, open the linked original page and download handoff details."
         },
