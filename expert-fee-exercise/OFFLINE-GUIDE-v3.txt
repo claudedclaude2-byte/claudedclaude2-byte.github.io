@@ -1,0 +1,153 @@
+Fern Hall offline practice kit v3
+Records Intelligence - fictional practice only
+
+WHAT THIS IS
+This version 3 ZIP is a self-contained fictional rehearsal containing the
+author, recipient, response, author return-check, facilitator, pilot
+observation sheet, and Python audit/checker pages. Frozen v1 and v2 ZIPs
+remain previous public downloads; this v3 package does not replace them.
+The browser pilot-kit-start helper is intentionally not inside this kit.
+
+START HERE
+1. Before extraction, you may verify the whole ZIP with the detached
+   checksum and/or the separately obtained Python checker (see CHECKING
+   THE ZIP below). A checker found only inside an already extracted
+   archive cannot retroactively establish pre-extraction trust.
+2. Extract the entire ZIP. Do not open pages directly inside a ZIP
+   preview.
+3. Keep the extracted top-level folder and relative layout together:
+
+     fern-hall-offline-practice-v3/
+       SHA256SUMS.txt
+       mark.svg
+       expert-fee-exercise/
+         OFFLINE-GUIDE-v3.txt
+         pilot-handoff-walkthrough.html
+         pilot-facilitator.html
+         ... exercise pages, scripts, PDF, and Python tools ...
+
+4. Open expert-fee-exercise/pilot-handoff-walkthrough.html or
+   expert-fee-exercise/pilot-facilitator.html in a browser. Pages expect
+   ../mark.svg at the top folder, so preserve that sibling layout.
+
+ROLE ORDER
+1. Inspect the records and cutoff. Records A, B, and C are the earlier
+   fictional records; Record D is the later follow-up record.
+2. Author: open two-round-review.html, enter blank observations yourself
+   or deliberately download a fictional sample, generate a note, and
+   explicitly save a handoff version. Keep earlier saved originals
+   separate from later downloads.
+3. Recipient: open handoff-review.html, choose the saved primary and an
+   optional comparison, inspect the fixed source records, and record a
+   manual response. Save the response explicitly if you want to keep it.
+4. Sender return-check: open handoff-return-check.html, choose the saved
+   response and the exact original files it records, inspect the
+   assessment, and generate a receipt if useful.
+5. Facilitator/observation: pilot-facilitator.html is an optional local
+   run aid for following one rehearsal; pilot-observation-sheet.html is
+   the detailed local reflection route. Neither is a required gate.
+
+OPTIONAL EXPECTED CHECKPOINTS
+These are supplied teaching checkpoints for reference while you rehearse.
+They are not a score, an automatic pass, or evidence that you inspected
+the sources.
+
+- Record A, page 1: invoice PV-17 is 820 pounds in total.
+- Record B, page 1: credit note CN-8 is one 120-pound credit, even
+  though a duplicate copy is attached.
+- Record C, page 1: a 500-pound receipt allocated to PV-17 supports a
+  200-pound balance as of 6 February.
+- Record D, page 1: a 7 February 200-pound bank/receipts entry has a
+  blank invoice reference and pending allocation. It does not state
+  that it applies to PV-17, so it does not by itself prove settlement
+  or replace the 6 February snapshot. Request allocation evidence
+  before proposing a revised conclusion.
+
+HOW THE CHECKS DIFFER
+- Schema validity means a file has the expected practice format.
+- Field consistency means entered values exactly match the recorded
+  basis snapshots in files you separately chose.
+- An optional SHA-256 fingerprint identifies exact original file bytes
+  when calculated. Different formatting can change bytes while fields
+  still match, and a matching digest with different recorded fields is
+  an inconsistency to surface, not a success to choose.
+- None of these proves truth, authorship, signature, approval,
+  allocation, or acceptance. Response entries may cover only a subset
+  of changed fields; uncovered fields are not failures, and unresolved
+  tasks are separate from changed-field dispositions.
+
+FACILITATOR AND OBSERVATION SEMANTICS
+- Blank means unrecorded, which is different from a deliberate
+  Not attempted outcome. Attempted means activity was tried; Completed
+  according to the person is a reported outcome, not independent
+  observation unless the declared source says so.
+- The facilitator timer is manually started, pauses when this tab is
+  hidden without auto-resuming, and measures only attended intervals
+  while Running. It excludes pauses and hidden-tab time and is not
+  independent task-effort measurement. A never-started timer is
+  Not measured, not zero.
+- Record assistance, preparation/correction effort, and prior exposure
+  or order effects only as actually known. No comparable baseline has
+  been recorded by default, so comparative benefit remains unmeasured.
+  No score, savings percentage, readiness conclusion, or invented
+  participant result is produced.
+- Outputs are manual local TXT/print; sharing is voluntary and external.
+  Nothing is submitted or sent by these pages. Do not enter real records
+  or identifying material in this public fictional rehearsal.
+
+CHECKING THE ZIP
+Before extraction, obtain the checker separately (for example the
+standalone public practice_kit_check.py linked beside the v3 download)
+and run it on the complete downloaded ZIP, optionally with an
+independently supplied expected digest:
+
+  python practice_kit_check.py fern-hall-offline-practice-v3.zip
+  python practice_kit_check.py fern-hall-offline-practice-v3.zip --expect-sha256 HEX
+  python practice_kit_check.py fern-hall-offline-practice-v3.zip --json
+
+Requires Python 3.10+. Successful reports exit 0; check failures exit 1;
+invalid arguments exit 2. The checker verifies members and the internal
+manifest without extracting. Internal consistency is not publisher
+authentication, and whole-file identity depends on the source of any
+expected digest. The copy of the checker inside this extracted kit is a
+convenience for later member checks; it cannot retroactively establish
+trust in the ZIP you just extracted. The browser byte comparison on the
+public pilot kit start page remains a v2-only check; do not use its
+pinned digest for v3.
+
+LOCAL LIMITS
+- Interactive pages need JavaScript. Without it, use the blank review
+  worksheet on paper and the walkthrough links.
+- Clipboard and Web Crypto may be unavailable for local files or browser
+  permissions. Manual copying and field comparison remain useful, and a
+  fingerprint marked unavailable is not a failed matching result.
+- Downloads may go to your browser's configured folder; a page cannot
+  prove where a file was saved.
+- Print/PDF layout varies by browser and was not visually checked when
+  this kit was assembled.
+- The pages read only files you choose, keep state in page memory, and
+  make no device-security guarantee.
+
+OPTIONAL PYTHON AUDIT CHECKER
+Browser rehearsal needs no Python installation. If Python 3 is already
+installed, practice_handoff_audit.py provides local commands:
+
+  python practice_handoff_audit.py inspect FILE
+  python practice_handoff_audit.py compare EARLIER LATER
+  python practice_handoff_audit.py compare EARLIER LATER --show-values
+  python practice_handoff_audit.py compare EARLIER LATER --show-values --changed-only
+  python practice_handoff_audit.py response-audit RESPONSE
+  python practice_handoff_audit.py response-audit RESPONSE --primary FILE
+  python practice_handoff_audit.py response-audit RESPONSE --primary FILE --comparison FILE
+
+Each subcommand also accepts --json and --show-values. Run a subcommand
+with --help for its exact options. Successful reports exit 0; invalid
+inputs exit 2. The audit checker compares saved fictional entries and
+recorded digests; it does not verify evidence or approve a handoff.
+
+CHECKSUMS
+SHA256SUMS.txt inside the ZIP lists every shipped payload file except
+itself. The detached fern-hall-offline-practice-v3.sha256 file supplied
+beside the v3 ZIP verifies that ZIP (and this guide). A checksum
+supplied alongside an archive identifies those bytes; it does not
+authenticate their publisher.

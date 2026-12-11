@@ -62,6 +62,7 @@
       <ul>
         <li><a href="pilot-handoff-walkthrough.html">Open the online guided walkthrough</a></li>
         <li><a href="fern-hall-offline-practice-v2.zip" download>Download the offline practice kit v2</a> (<a href="fern-hall-offline-practice-v2.sha256" download>detached checksum</a>; guide: <a href="OFFLINE-GUIDE-v2.txt">OFFLINE-GUIDE-v2.txt</a>)</li>
+        <li><a href="fern-hall-offline-practice-v3.zip" download>Download the fictional offline practice ZIP v3</a> (<a href="fern-hall-offline-practice-v3.sha256" download>detached checksum</a>; guide: <a href="OFFLINE-GUIDE-v3.txt">OFFLINE-GUIDE-v3.txt</a>; standalone checker: <a href="practice_kit_check.py" download>practice_kit_check.py</a>)</li>
       </ul>
       <p>After choosing the download, extract the whole ZIP before opening any page. Keep the extracted layout together, then open <span class="digest">fern-hall-offline-practice-v2/expert-fee-exercise/pilot-handoff-walkthrough.html</span> from the extracted folder. Do not open HTML directly inside a ZIP preview. This browser page cannot automatically open a newly extracted local path.</p>
     </section>
@@ -86,7 +87,7 @@
     <div id="kit-tool" class="no-print" hidden>
       <section aria-labelledby="expected-heading">
         <h2 id="expected-heading">Expected ZIP digest</h2>
-        <p class="note">Choose where the expected whole-ZIP SHA-256 comes from. Nothing is trusted automatically, and changing this choice clears any previous comparison.</p>
+        <p class="note">Choose where the expected whole-ZIP SHA-256 comes from. Nothing is trusted automatically, and changing this choice clears any previous comparison. This browser comparison is v2-only; for v3, use the standalone Python checker or compare a full local SHA-256 result with the v3 expected value from your chosen source.</p>
         <fieldset>
           <legend>Expected digest source</legend>
           <label class="radio-row" for="expected-published"><input id="expected-published" type="radio" name="expected-source" value="published"> Use the published v2 checksum</label>
