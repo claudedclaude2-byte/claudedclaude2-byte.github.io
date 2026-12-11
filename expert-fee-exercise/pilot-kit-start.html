@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pilot kit start: Fern Hall practice rehearsal · Records Intelligence</title>
-  <meta name="description" content="Choose the online guided walkthrough or download the fictional Fern Hall offline practice kit v2, optionally check whole-ZIP bytes locally, then start the extracted rehearsal.">
+  <title>Start the Fern Hall practice rehearsal · Records Intelligence</title>
+  <meta name="description" content="Choose the online guided walkthrough or download the fictional Fern Hall offline practice kit v2 or v3, optionally check whole-ZIP bytes locally, then start the extracted rehearsal.">
   <script src="pilot-kit-start.js" defer></script>
   <style>
     :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); }
+    body { margin:0; background:var(--paper); color:var(--ink); overflow-wrap:anywhere; }
+    fieldset { min-inline-size:0; }
+    input[type="file"] { min-inline-size:0; max-inline-size:100%; }
     header, main, footer { width:min(72rem, calc(100% - 2.5rem)); margin:auto; }
     header { padding:1.3rem 0; border-bottom:2px solid var(--green); color:var(--green); font-weight:700; }
     header a { display:inline-block; padding-block:.2rem; color:inherit; text-decoration:none; }
@@ -54,52 +56,74 @@
 <body>
   <header><a href="index.html">Records Intelligence</a></header>
   <main id="main">
-    <h1>Pilot kit start: Fern Hall practice rehearsal</h1>
-    <p class="intro">Fictional practice only. Choose the online guided walkthrough, or download the offline practice kit v2 and optionally check its whole-ZIP bytes locally before extraction. This website helper is outside the frozen kit; the kit does not contain this page.</p>
+    <h1>Start the Fern Hall practice rehearsal</h1>
+    <p class="intro">For a first run with a colleague, use v3. It contains the fictional records, the walkthrough and a facilitator guide. Allow each person to record what they saw before comparing observations.</p>
 
     <section aria-labelledby="choice-heading">
       <h2 id="choice-heading">Choose how to start</h2>
       <ul>
-        <li><a href="pilot-handoff-walkthrough.html">Open the online guided walkthrough</a></li>
-        <li><a href="fern-hall-offline-practice-v2.zip" download>Download the offline practice kit v2</a> (<a href="fern-hall-offline-practice-v2.sha256" download>detached checksum</a>; guide: <a href="OFFLINE-GUIDE-v2.txt">OFFLINE-GUIDE-v2.txt</a>)</li>
-        <li><a href="fern-hall-offline-practice-v3.zip" download>Download the fictional offline practice ZIP v3</a> (<a href="fern-hall-offline-practice-v3.sha256" download>detached checksum</a>; guide: <a href="OFFLINE-GUIDE-v3.txt">OFFLINE-GUIDE-v3.txt</a>; standalone checker: <a href="practice_kit_check.py" download>practice_kit_check.py</a>)</li>
+        <li><strong><a href="fern-hall-offline-practice-v3.zip" download>Download the v3 practice ZIP</a></strong> and keep the original. The <a href="OFFLINE-GUIDE-v3.txt">v3 opening guide</a> explains which page to open first.</li>
+        <li><a href="pilot-handoff-walkthrough.html">Start the online walkthrough</a> if you prefer to work in your browser without downloading the kit.</li>
+        <li>If someone else is using the kit, <a href="pilot-facilitator.html">open the facilitator guide</a> to record help, stops and open questions.</li>
       </ul>
-      <p>After choosing the download, extract the whole ZIP before opening any page. Keep the extracted layout together, then open <span class="digest">fern-hall-offline-practice-v2/expert-fee-exercise/pilot-handoff-walkthrough.html</span> from the extracted folder. Do not open HTML directly inside a ZIP preview. This browser page cannot automatically open a newly extracted local path.</p>
+      <p><strong>Already have v2?</strong> Keep the version you received. Use the <a href="OFFLINE-GUIDE-v2.txt">v2 opening guide</a>, <a href="fern-hall-offline-practice-v2.sha256" download>v2 ZIP checksum</a> or <a href="fern-hall-offline-practice-v2.zip" download>v2 practice ZIP</a> as needed.</p>
+    </section>
+
+    <section aria-labelledby="before-extraction">
+      <h2 id="before-extraction">Check the download before extraction</h2>
+      <ol>
+        <li>For an optional offline check, <a href="fern-hall-offline-kit-checker-v1.html" download>save the single-file browser checker</a> beside your ZIP. Its <a href="fern-hall-offline-kit-checker-v1.sha256" download>checker checksum</a> applies to the downloaded HTML file.</li>
+        <li>Choose the expected ZIP checksum for your version. The published values are in the <a href="fern-hall-offline-practice-v3.sha256" download>v3 checksum file</a> and the <a href="fern-hall-offline-practice-v2.sha256" download>v2 checksum file</a>. Ask the sender for an expected value through a separate trusted route if you need an independent comparison.</li>
+        <li>Open the saved checker locally, select the target version, then compare your complete ZIP. If it recognises a different published version, confirm which one was intended. For an unrecognised mismatch, keep the original download and check with the sender before extraction.</li>
+      </ol>
+      <p>The <a href="practice_kit_check.py" download>Python archive checker</a> also checks the files listed inside the kit. Matching bytes do not establish authorship or safety.</p>
+      <p id="extracted-guidance">Extract the whole ZIP into a new folder and keep its contents together. Open <span class="digest">expert-fee-exercise/pilot-handoff-walkthrough.html</span> inside the extracted folder.</p>
     </section>
 
     <section aria-labelledby="steps-heading">
-      <h2 id="steps-heading">Startup steps</h2>
+      <h2 id="steps-heading">Run the handoff with a colleague</h2>
       <ol>
-        <li>Author: start blank at the two-round desk, or deliberately use a fictional sample, then explicitly save a handoff version.</li>
-        <li>Recipient: inspect and compare saved handoffs, review Records A/B/C/D, and record a manual response.</li>
-        <li>Sender: compare that response with the exact original files it records using the author return-check.</li>
-        <li>Record what you actually attempted or observed in the <a href="pilot-observation-sheet.html">online observation sheet</a>. Offline, use the corresponding page inside the extracted kit. Paper remains available via the <a href="review-worksheet.html">blank review worksheet</a>.</li>
+        <li>The author starts a blank handoff or chooses the fictional sample, then saves a version for the recipient.</li>
+        <li>The recipient opens that version, checks Records A to D and records a response.</li>
+        <li>The author compares the response with the exact original files used for the handoff.</li>
+        <li>Record what actually happened in the <a href="pilot-observation-sheet.html">observation sheet</a> or use the <a href="review-worksheet.html">printable worksheet</a>. The extracted kit contains its own observation sheet.</li>
       </ol>
     </section>
 
     <noscript>
       <section class="no-print" aria-labelledby="noscript-heading">
         <h2 id="noscript-heading">Byte check unavailable without JavaScript</h2>
-        <p>Without JavaScript you can still use the links above. To check bytes manually, use an existing trusted local SHA-256 tool on the complete downloaded ZIP (for example, a platform command such as <span class="digest">sha256sum fern-hall-offline-practice-v2.zip</span> on Linux/macOS, or <span class="digest">Get-FileHash fern-hall-offline-practice-v2.zip -Algorithm SHA256</span> in PowerShell) and compare the full 64-character result with the expected value from your chosen source. No tool is installed or run by this page.</p>
+        <p>The download links and opening guides still work. The separate browser checker needs JavaScript when you open the saved HTML. You can also compare the ZIP with a trusted local SHA-256 tool. In PowerShell, use <code>Get-FileHash -Algorithm SHA256</code> with the path to your downloaded ZIP and compare all 64 characters with your expected value.</p>
       </section>
     </noscript>
 
     <div id="kit-tool" class="no-print" hidden>
+      <section aria-labelledby="target-heading">
+        <h2 id="target-heading">Target kit version</h2>
+        <p class="note">Choose the version you intend to check. This is separate from where the expected digest comes from, and changing it clears any previous comparison.</p>
+        <fieldset>
+          <legend>Target version</legend>
+          <label class="radio-row" for="target-v2"><input id="target-v2" type="radio" name="target-version" value="v2"> v2 — fern-hall-offline-practice-v2.zip (431973 bytes)</label>
+          <label class="radio-row" for="target-v3"><input id="target-v3" type="radio" name="target-version" value="v3"> v3 — fern-hall-offline-practice-v3.zip (501076 bytes, includes facilitator)</label>
+        </fieldset>
+        <p class="note" id="target-guidance">No target version selected. Both downloads remain available above without JavaScript.</p>
+      </section>
+
       <section aria-labelledby="expected-heading">
         <h2 id="expected-heading">Expected ZIP digest</h2>
-        <p class="note">Choose where the expected whole-ZIP SHA-256 comes from. Nothing is trusted automatically, and changing this choice clears any previous comparison. This browser comparison is v2-only; for v3, use the standalone Python checker or compare a full local SHA-256 result with the v3 expected value from your chosen source.</p>
+        <p class="note">Choose where the expected whole-ZIP SHA-256 comes from. Nothing is trusted automatically, and changing this choice clears any previous comparison. This browser check compares whole ZIP bytes only; member/inventory verification is the standalone Python checker's separate job.</p>
         <fieldset>
           <legend>Expected digest source</legend>
-          <label class="radio-row" for="expected-published"><input id="expected-published" type="radio" name="expected-source" value="published"> Use the published v2 checksum</label>
+          <label class="radio-row" for="expected-published"><input id="expected-published" type="radio" name="expected-source" value="published"> Use the published checksum for the selected target version</label>
           <label class="radio-row" for="expected-pasted"><input id="expected-pasted" type="radio" name="expected-source" value="pasted"> Paste a user-supplied digest</label>
           <label class="radio-row" for="expected-file"><input id="expected-file" type="radio" name="expected-source" value="file"> Select a local checksum file</label>
         </fieldset>
 
         <div id="published-panel" hidden>
           <div class="field">
-            <label for="published-digest">Published v2 ZIP SHA-256 (read-only)</label>
-            <input id="published-digest" class="digest" type="text" value="0a959c3bb85fa286e5d40f3b91b587251041b35549301601854b22903251b359" readonly aria-describedby="published-digest-hint">
-            <p class="hint" id="published-digest-hint">Pinned from the coordinator-bound v2 release. The same value is in the <a href="fern-hall-offline-practice-v2.sha256">detached checksum file</a>; downloading both from the same source checks consistency, not independent authenticity.</p>
+            <label id="published-digest-label" for="published-digest">Published ZIP SHA-256 (read-only)</label>
+            <input id="published-digest" class="digest" type="text" value="" readonly aria-describedby="published-digest-hint">
+            <p class="hint" id="published-digest-hint"><span id="published-digest-hint-text">Select a version to see its published checksum.</span> <a id="published-detached-link" hidden download>Download the separate checksum file</a> A ZIP and checksum from the same source can show consistency. They cannot independently confirm who supplied the files.</p>
           </div>
         </div>
 
@@ -115,7 +139,7 @@
         <div id="file-panel" hidden>
           <div class="field">
             <label for="checksum-file">Local checksum file</label>
-            <p class="hint" id="checksum-file-hint">One file up to 4096 bytes: a single bare digest, or sha256sum-style lines whose ZIP line names exactly fern-hall-offline-practice-v2.zip. A known OFFLINE-GUIDE-v2.txt companion line is allowed.</p>
+            <p class="hint" id="checksum-file-hint">One file up to 4096 bytes: a single bare digest, or sha256sum-style lines whose ZIP line names exactly the selected target ZIP basename. The corresponding guide companion line is allowed; a manifest for the other release is recognized and not silently used.</p>
             <input id="checksum-file" type="file" accept=".sha256,.txt,text/plain" aria-describedby="checksum-file-hint checksum-file-error">
             <p class="error" id="checksum-file-error" hidden></p>
           </div>
@@ -127,18 +151,20 @@
       <section aria-labelledby="zip-heading">
         <h2 id="zip-heading">ZIP file to check locally</h2>
         <div class="field">
-          <label for="zip-file">Fern Hall offline practice v2 ZIP file</label>
+          <label for="zip-file" id="zip-file-label">Fern Hall offline practice ZIP file</label>
           <p class="hint" id="zip-file-hint">Choose the downloaded ZIP on this device. Nothing uploads. Limit: 8 MiB (8388608 bytes); the extension is not validation.</p>
-          <input id="zip-file" type="file" accept=".zip,application/zip" aria-describedby="zip-file-hint zip-file-status">
+          <input id="zip-file" type="file" accept=".zip,application/zip" aria-describedby="zip-file-hint zip-file-status zip-file-error">
           <p class="note" id="zip-file-status">No ZIP selected.</p>
           <p class="error" id="zip-file-error" hidden></p>
-          <p class="note">Expected known v2 length for reference only: 431973 bytes. Length alone is not equality.</p>
+          <p class="note" id="known-length-note">Known published lengths for reference only: v2 431973 bytes; v3 501076 bytes. Length alone is not equality.</p>
         </div>
         <div class="actions">
           <button type="button" id="compare-zip">Compare ZIP bytes</button>
+          <button type="button" id="cancel-compare" class="secondary" disabled>Cancel check</button>
+          <button type="button" id="clear-zip-file" class="secondary" disabled>Clear selected ZIP</button>
           <button type="button" id="reset-kit-start" class="secondary">Reset</button>
         </div>
-        <p class="note">The check hashes the whole selected file locally. It does not inspect members, extract anything, verify a signature/publisher, or prove archive safety or exercise claims. For member/inventory verification, the coordinator’s separate Python checker is the relevant tool.</p>
+        <p class="note">The browser compares the whole selected ZIP on this computer. The separate Python checker can also compare the files inside with the list supplied in the ZIP. Neither check proves who supplied the archive or whether it is safe to open.</p>
       </section>
 
       <section id="compare-result-section" aria-labelledby="compare-result-heading" hidden>
@@ -147,6 +173,11 @@
         <p class="digest" id="compare-computed"></p>
         <p class="digest" id="compare-expected"></p>
         <p id="compare-detail"></p>
+        <div class="actions" id="compare-recovery" hidden>
+          <button type="button" id="result-change-target" class="secondary" hidden>Change target version</button>
+          <button type="button" id="result-choose-zip" class="secondary" hidden>Choose another ZIP file</button>
+          <a id="result-download-intended" href="fern-hall-offline-practice-v2.zip" download hidden>Download selected target ZIP</a>
+        </div>
       </section>
 
       <section aria-labelledby="print-heading">

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IoPxDWoptWFd9okF0juKbeUW+P2vRvtNo/zJWhk4O4A='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'">
+  <title>Fern Hall offline kit byte checker · Records Intelligence</title>
+  <meta name="description" content="Standalone local byte checker for the fictional Fern Hall offline practice kit v2 and v3 ZIPs.">
+
+  <style>
+    :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); overflow-wrap:anywhere; }
+    fieldset { min-inline-size:0; }
+    input[type="file"] { min-inline-size:0; max-inline-size:100%; }
+    header, main, footer { width:min(72rem, calc(100% - 2.5rem)); margin:auto; }
+    header { padding:1.3rem 0; border-bottom:2px solid var(--green); color:var(--green); font-weight:700; }
+    header a { display:inline-block; padding-block:.2rem; color:inherit; text-decoration:none; }
+    header a:hover { text-decoration:underline; }
+    h1, h2, h3 { font-family:"STIX Two Text",Georgia,serif; line-height:1.12; font-weight:500; }
+    h1 { font-size:clamp(2.3rem, 1.5rem + 3vw, 4rem); margin:2rem 0 1rem; letter-spacing:-.035em; }
+    h2 { font-size:clamp(1.45rem, 1.15rem + .9vw, 1.9rem); margin:0 0 .7rem; }
+    h3 { font-size:1.08rem; margin:0 0 .45rem; }
+    p { max-width:65ch; margin:.7rem 0 0; }
+    a { color:var(--green); text-underline-offset:.19em; }
+    :focus-visible { outline:3px solid #9d4109; outline-offset:3px; }
+    section, fieldset { border:0; border-top:1px solid var(--line); padding:1.6rem 0 .4rem; margin:1.6rem 0 0; min-width:0; }
+    legend { font-weight:700; padding:0; font-size:1.15rem; }
+    .intro { font-size:1.08rem; }
+    .note, .hint { color:var(--muted); font-size:.94rem; }
+    .field { margin-top:1.15rem; }
+    label { display:block; font-weight:700; }
+    .radio-row { display:flex; align-items:flex-start; gap:.6rem; margin-top:.7rem; font-weight:400; }
+    .radio-row input { margin-top:.3rem; }
+    input[type="file"], input[type="text"], textarea { display:block; width:100%; margin-top:.45rem; padding:.65rem .75rem; border:1px solid var(--muted); border-radius:.25rem; background:white; color:var(--ink); font:inherit; }
+    .digest { overflow-wrap:anywhere; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .error { color:#7a3b08; font-weight:700; }
+    [aria-invalid="true"] { border-color:#96521b; }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
+    button { color:white; background:var(--green); border:1px solid var(--green); border-radius:.2rem; padding:.65rem 1rem; font:inherit; font-weight:650; cursor:pointer; }
+    button.secondary { color:var(--green); background:transparent; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .status { min-height:1.55em; font-weight:700; }
+    ul, ol { margin:.7rem 0 0; padding-inline-start:1.3rem; }
+    li + li { margin-top:.35rem; }
+    footer { padding:1.5rem 0 2rem; font-size:.88rem; color:var(--muted); }
+    .print-view { display:none; }
+    @media print {
+      body { background:white; }
+      header, main, footer { width:100%; }
+      .no-print { display:none !important; }
+      #kit-tool { display:none !important; }
+      .print-view { display:block; white-space:pre-wrap; color:var(--ink); font:1rem/1.55 "Source Sans 3",system-ui,sans-serif; overflow-wrap:anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <header>Records Intelligence</header>
+  <main id="main">
+    <h1>Pilot kit start: Fern Hall practice rehearsal</h1>
+    <p class="intro">Fictional practice only. This standalone checker was downloaded separately and is not inside the sealed v1/v2/v3 kits. Opened locally, it compares a complete saved v2 or v3 ZIP with an expected SHA-256 you choose. It needs no Python, server, or second file.</p>
+
+    <section aria-labelledby="choice-heading">
+      <h2 id="choice-heading">Choose how to start</h2>
+      <ul>
+        <li>Online guided walkthrough: pilot-handoff-walkthrough.html (obtain separately if needed; not linked offline).</li>
+        <li>Offline practice kit v2: fern-hall-offline-practice-v2.zip with fern-hall-offline-practice-v2.sha256 and OFFLINE-GUIDE-v2.txt (obtain through your chosen trusted channel, then select the saved ZIP below).</li>
+        <li>Offline practice kit v3: fern-hall-offline-practice-v3.zip with fern-hall-offline-practice-v3.sha256 and OFFLINE-GUIDE-v3.txt (obtain through your chosen trusted channel, then select the saved ZIP below).</li>
+      </ul>
+      <p id="extracted-guidance">After a successful comparison, extract the whole ZIP separately. Keep its folders together and open <span class="digest">expert-fee-exercise/pilot-handoff-walkthrough.html</span> inside the extracted v2 or v3 folder. Do not open HTML directly inside a ZIP preview.</p>
+    </section>
+
+    <section aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Startup steps</h2>
+      <ol>
+        <li>Author: start blank at the two-round desk, or deliberately use a fictional sample, then explicitly save a handoff version.</li>
+        <li>Recipient: inspect and compare saved handoffs, review Records A/B/C/D, and record a manual response.</li>
+        <li>Sender: compare that response with the exact original files it records using the author return-check.</li>
+        <li>Record what you actually attempted or observed in pilot-observation-sheet.html inside the extracted kit. Paper remains available via review-worksheet.html inside the extracted kit.</li>
+      </ol>
+    </section>
+
+    <noscript>
+      <section class="no-print" aria-labelledby="noscript-heading">
+        <h2 id="noscript-heading">Byte check unavailable without JavaScript</h2>
+        <p>Without JavaScript you cannot run the comparison below. Use an existing trusted local SHA-256 tool on the complete saved ZIP (for example, <span class="digest">sha256sum fern-hall-offline-practice-v2.zip</span> or <span class="digest">sha256sum fern-hall-offline-practice-v3.zip</span> on Linux/macOS, or the matching <span class="digest">Get-FileHash … -Algorithm SHA256</span> command in PowerShell) and compare the full 64-character result with the expected value from your chosen source. No tool is installed or run by this page.</p>
+      </section>
+    </noscript>
+
+    <div id="kit-tool" class="no-print" hidden>
+      <section aria-labelledby="target-heading">
+        <h2 id="target-heading">Target kit version</h2>
+        <p class="note">Choose the version you intend to check. This is separate from where the expected digest comes from, and changing it clears any previous comparison.</p>
+        <fieldset>
+          <legend>Target version</legend>
+          <label class="radio-row" for="target-v2"><input id="target-v2" type="radio" name="target-version" value="v2"> v2 — fern-hall-offline-practice-v2.zip (431973 bytes)</label>
+          <label class="radio-row" for="target-v3"><input id="target-v3" type="radio" name="target-version" value="v3"> v3 — fern-hall-offline-practice-v3.zip (501076 bytes, includes facilitator)</label>
+        </fieldset>
+        <p class="note" id="target-guidance">No target version selected. Both downloads remain available above without JavaScript.</p>
+      </section>
+
+      <section aria-labelledby="expected-heading">
+        <h2 id="expected-heading">Expected ZIP digest</h2>
+        <p class="note">Choose where the expected whole-ZIP SHA-256 comes from. Nothing is trusted automatically, and changing this choice clears any previous comparison. This browser check compares whole ZIP bytes only; member/inventory verification is the standalone Python checker's separate job.</p>
+        <fieldset>
+          <legend>Expected digest source</legend>
+          <label class="radio-row" for="expected-published"><input id="expected-published" type="radio" name="expected-source" value="published"> Use the published checksum for the selected target version</label>
+          <label class="radio-row" for="expected-pasted"><input id="expected-pasted" type="radio" name="expected-source" value="pasted"> Paste a user-supplied digest</label>
+          <label class="radio-row" for="expected-file"><input id="expected-file" type="radio" name="expected-source" value="file"> Select a local checksum file</label>
+        </fieldset>
+
+        <div id="published-panel" hidden>
+          <div class="field">
+            <label id="published-digest-label" for="published-digest">Published ZIP SHA-256 (read-only)</label>
+            <input id="published-digest" class="digest" type="text" value="" readonly aria-describedby="published-digest-hint">
+            <p class="hint" id="published-digest-hint"><span id="published-digest-hint-text">Select a version to see its published checksum.</span> <span id="published-detached-link">detached checksum file (obtain separately through your chosen trusted channel)</span> A ZIP and checksum from the same source can show consistency. They cannot independently confirm who supplied the files.</p>
+          </div>
+        </div>
+
+        <div id="pasted-panel" hidden>
+          <div class="field">
+            <label for="pasted-digest">User-supplied expected SHA-256</label>
+            <p class="hint" id="pasted-digest-hint">Paste exactly 64 hexadecimal characters, optionally surrounded by whitespace. Prefixes, internal spaces, extra values, and partial values are rejected.</p>
+            <input id="pasted-digest" class="digest" type="text" maxlength="128" autocomplete="off" spellcheck="false" aria-describedby="pasted-digest-hint pasted-digest-error">
+            <p class="error" id="pasted-digest-error" hidden></p>
+          </div>
+        </div>
+
+        <div id="file-panel" hidden>
+          <div class="field">
+            <label for="checksum-file">Local checksum file</label>
+            <p class="hint" id="checksum-file-hint">One file up to 4096 bytes: a single bare digest, or sha256sum-style lines whose ZIP line names exactly the selected target ZIP basename. The corresponding guide companion line is allowed; a manifest for the other release is recognized and not silently used.</p>
+            <input id="checksum-file" type="file" accept=".sha256,.txt,text/plain" aria-describedby="checksum-file-hint checksum-file-error">
+            <p class="error" id="checksum-file-error" hidden></p>
+          </div>
+        </div>
+
+        <p class="note" id="effective-expected">Effective expected digest: none selected.</p>
+      </section>
+
+      <section aria-labelledby="zip-heading">
+        <h2 id="zip-heading">ZIP file to check locally</h2>
+        <div class="field">
+          <label for="zip-file" id="zip-file-label">Fern Hall offline practice ZIP file</label>
+          <p class="hint" id="zip-file-hint">Choose the downloaded ZIP on this device. Nothing uploads. Limit: 8 MiB (8388608 bytes); the extension is not validation.</p>
+          <input id="zip-file" type="file" accept=".zip,application/zip" aria-describedby="zip-file-hint zip-file-status">
+          <p class="note" id="zip-file-status">No ZIP selected.</p>
+          <p class="error" id="zip-file-error" hidden></p>
+          <p class="note" id="known-length-note">Known published lengths for reference only: v2 431973 bytes; v3 501076 bytes. Length alone is not equality.</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="compare-zip">Compare ZIP bytes</button>
+          <button type="button" id="cancel-compare" class="secondary" disabled>Cancel check</button>
+          <button type="button" id="clear-zip-file" class="secondary" disabled>Clear selected ZIP</button>
+          <button type="button" id="reset-kit-start" class="secondary">Reset</button>
+        </div>
+        <p class="note">The browser compares the whole selected ZIP on this computer. The separate Python checker can also compare the files inside with the list supplied in the ZIP. Neither check proves who supplied the archive or whether it is safe to open.</p>
+      </section>
+
+      <section id="compare-result-section" aria-labelledby="compare-result-heading" hidden>
+        <h2 id="compare-result-heading" tabindex="-1">Comparison result</h2>
+        <p id="compare-state">No comparison yet.</p>
+        <p class="digest" id="compare-computed"></p>
+        <p class="digest" id="compare-expected"></p>
+        <p id="compare-detail"></p>
+        <div class="actions" id="compare-recovery" hidden>
+          <button type="button" id="result-change-target" class="secondary" hidden>Change target version</button>
+          <button type="button" id="result-choose-zip" class="secondary" hidden>Choose another ZIP file</button>
+          <span id="result-download-intended" hidden>Obtain the intended ZIP through your chosen trusted channel.</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="print-heading">
+        <h2 id="print-heading">Print startup steps</h2>
+        <div class="actions">
+          <button type="button" id="print-startup">Print startup steps</button>
+        </div>
+        <p class="note">Printing uses the current check state shown above; after Reset or any input change, an old match is not printed.</p>
+      </section>
+
+      <p id="kit-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="start-print-view" class="print-view" aria-hidden="true"></div>
+  </main>
+  <footer class="no-print">
+    <p>Fictional training exercise.</p>
+    <p>Fictional training exercise. Standalone offline kit byte checker — no live links are needed for the check.</p>
+  </footer>
+<script>
+(() => {
+  'use strict';
+
+  const RELEASES = Object.freeze([
+    Object.freeze({
+      id: 'v2',
+      label: 'v2',
+      zipName: 'fern-hall-offline-practice-v2.zip',
+      detachedName: 'fern-hall-offline-practice-v2.sha256',
+      guideName: 'OFFLINE-GUIDE-v2.txt',
+      size: 431973,
+      digest: '0a959c3bb85fa286e5d40f3b91b587251041b35549301601854b22903251b359'
+    }),
+    Object.freeze({
+      id: 'v3',
+      label: 'v3',
+      zipName: 'fern-hall-offline-practice-v3.zip',
+      detachedName: 'fern-hall-offline-practice-v3.sha256',
+      guideName: 'OFFLINE-GUIDE-v3.txt',
+      size: 501076,
+      digest: 'fcfd999351c2b83daf61bcde1bc09b4664aa6cd1335d83c4ce59b58db338c529'
+    })
+  ]);
+  const PUBLISHED_DIGEST = RELEASES[0].digest;
+  const ZIP_NAME = RELEASES[0].zipName;
+  const GUIDE_NAME = RELEASES[0].guideName;
+  const KNOWN_ZIP_LENGTH = RELEASES[0].size;
+
+  function releaseById(id) {
+    return RELEASES.find((release) => release.id === id) || null;
+  }
+
+  function recognizedRelease(computed, size) {
+    const release = RELEASES.find((item) => item.digest === computed) || null;
+    return release ? { id: release.id, sizeMatches: size === release.size } : null;
+  }
+  const MAX_ZIP_BYTES = 8 * 1024 * 1024;
+  const MAX_CHECKSUM_BYTES = 4096;
+
+  function parsePastedDigest(raw) {
+    if (typeof raw !== 'string') return null;
+    const text = raw.trim();
+    return /^[0-9a-fA-F]{64}$/.test(text) ? text.toLowerCase() : null;
+  }
+
+  function parseChecksumText(text, targetId) {
+    if (typeof text !== 'string') return null;
+    if (targetId !== undefined && targetId !== null && targetId !== '' && !releaseById(targetId)) return null;
+    if (typeof TextEncoder !== 'undefined' &&
+        new TextEncoder().encode(text).byteLength > MAX_CHECKSUM_BYTES) {
+      return null;
+    }
+    const lines = text.split(/\r\n|\r|\n/).map((line) => line.trim()).filter(Boolean);
+    if (lines.length === 0) return null;
+
+    const zipEntries = [];
+    const guideEntries = [];
+    let bareDigest = null;
+    let bareCount = 0;
+
+    for (const line of lines) {
+      if (/^[0-9a-fA-F]{64}$/.test(line)) {
+        bareCount += 1;
+        bareDigest = line.toLowerCase();
+        continue;
+      }
+      const match = line.match(/^([0-9a-fA-F]{64})(?:[ \t]{2,}|[ \t]+\*)(.+)$/);
+      if (!match) return null;
+      const filename = match[2].trim();
+      if (!filename || /\s/.test(filename) || filename.includes('/') || filename.includes('\\')) return null;
+      const zipRelease = RELEASES.find((release) => release.zipName === filename) || null;
+      const guideRelease = RELEASES.find((release) => release.guideName === filename) || null;
+      if (zipRelease) {
+        zipEntries.push({ releaseId: zipRelease.id, digest: match[1].toLowerCase() });
+      } else if (guideRelease) {
+        guideEntries.push({ releaseId: guideRelease.id, digest: match[1].toLowerCase() });
+      } else {
+        return null;
+      }
+    }
+
+    if (bareCount > 0) {
+      return lines.length === 1 ? { digest: bareDigest, releaseId: null } : null;
+    }
+    if (zipEntries.length !== 1 || guideEntries.length > 1) return null;
+    if (guideEntries.length === 1 && guideEntries[0].releaseId !== zipEntries[0].releaseId) return null;
+    return { digest: zipEntries[0].digest, releaseId: zipEntries[0].releaseId };
+  }
+
+  function describeComparison(computed, expectedDigest, targetId, size) {
+    const target = releaseById(targetId);
+    const recognized = recognizedRelease(computed, size);
+    const expectedEqual = compareDigests(computed, expectedDigest);
+    const recognizedId = recognized ? recognized.id : null;
+    const sizeMatches = recognized ? recognized.sizeMatches : false;
+    if (recognized && !recognized.sizeMatches) {
+      return {
+        state: 'metadata-inconsistent',
+        stateLabel: 'Digest matches a pinned release but size is inconsistent',
+        detail: 'This matches the pinned ' + recognizedId + ' digest but not its published length. Treat it as a metadata inconsistency, not a success.',
+        recognizedId,
+        sizeMatches
+      };
+    }
+    if (expectedEqual && recognized && recognized.id === targetId) {
+      return {
+        state: 'match',
+        stateLabel: 'Match to selected expected digest',
+        detail: 'The whole selected ZIP bytes match the expected digest you chose and are recognized as the selected target release. This does not prove safety, publisher identity, signatures, or exercise claims.',
+        recognizedId,
+        sizeMatches
+      };
+    }
+    if (expectedEqual && recognized) {
+      return {
+        state: 'recognized-other',
+        stateLabel: 'Expected digest matches — recognized ' + recognizedId + '; selected target was ' + targetId,
+        detail: 'Your expected-value check matches, but the bytes identify a different supported release than the selected target. Change the target explicitly or choose the intended ZIP; nothing was relabelled automatically.',
+        recognizedId,
+        sizeMatches
+      };
+    }
+    if (expectedEqual) {
+      return {
+        state: 'expected-match-unknown',
+        stateLabel: 'Match to selected expected digest — not a pinned v2/v3 release',
+        detail: 'The whole selected ZIP bytes match the expected digest you chose, but they are not the pinned v2 or v3 release bytes. This does not prove safety, publisher identity, signatures, or exercise claims.',
+        recognizedId,
+        sizeMatches
+      };
+    }
+    if (recognized && recognized.id === targetId) {
+      return {
+        state: 'target-match-expected-mismatch',
+        stateLabel: 'Selected bytes match published target — supplied expected value differs',
+        detail: 'The selected bytes are recognized as the published target release, but they do not match the expected digest you supplied. Keep both facts; neither was silently discarded.',
+        recognizedId,
+        sizeMatches
+      };
+    }
+    if (recognized) {
+      return {
+        state: 'mismatch-recognized-other',
+        stateLabel: 'Mismatch to selected expected digest — recognized ' + recognizedId,
+        detail: 'The selected ZIP bytes are recognized as a different supported release from the selected target. Change the target explicitly or choose the intended ZIP.',
+        recognizedId,
+        sizeMatches
+      };
+    }
+    const sizeClue = size === RELEASES[0].size
+      ? ' Its length matches the published v2 length alone, which is not equality.'
+      : size === RELEASES[1].size
+        ? ' Its length matches the published v3 length alone, which is not equality.'
+        : '';
+    return {
+      state: 'mismatch-unknown',
+      stateLabel: 'Mismatch — not recognized as published v2 or v3 bytes',
+      detail: 'It may be a different file or version, or a changed/incomplete download.' + sizeClue + ' Check the selected version and expected value; do not rely on this ZIP as a successful byte check.',
+      recognizedId,
+      sizeMatches
+    };
+  }
+
+  function validateZipSize(size) {
+    if (typeof size !== 'number' || !Number.isFinite(size) || size < 0) return 'invalid';
+    if (size === 0) return 'empty';
+    if (size > MAX_ZIP_BYTES) return 'too-large';
+    return 'ok';
+  }
+
+  function compareDigests(computed, expected) {
+    if (typeof computed !== 'string' || typeof expected !== 'string') return null;
+    if (!/^[0-9a-f]{64}$/.test(computed) || !/^[0-9a-f]{64}$/.test(expected)) return null;
+    return computed === expected;
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {
+      RELEASES,
+      PUBLISHED_DIGEST,
+      ZIP_NAME,
+      GUIDE_NAME,
+      KNOWN_ZIP_LENGTH,
+      MAX_ZIP_BYTES,
+      MAX_CHECKSUM_BYTES,
+      parsePastedDigest,
+      parseChecksumText,
+      validateZipSize,
+      compareDigests,
+      recognizedRelease,
+      describeComparison
+    };
+  }
+  if (typeof document === 'undefined') return;
+
+  const tool = document.getElementById('kit-tool');
+  if (!tool) return;
+  tool.hidden = false;
+
+  const status = document.getElementById('kit-status');
+  const effectiveExpectedEl = document.getElementById('effective-expected');
+  const publishedPanel = document.getElementById('published-panel');
+  const pastedPanel = document.getElementById('pasted-panel');
+  const filePanel = document.getElementById('file-panel');
+  const pastedInput = document.getElementById('pasted-digest');
+  const pastedError = document.getElementById('pasted-digest-error');
+  const checksumInput = document.getElementById('checksum-file');
+  const checksumError = document.getElementById('checksum-file-error');
+  const zipInput = document.getElementById('zip-file');
+  const zipStatus = document.getElementById('zip-file-status');
+  const zipError = document.getElementById('zip-file-error');
+  const compareButton = document.getElementById('compare-zip');
+  const resetButton = document.getElementById('reset-kit-start');
+  const printButton = document.getElementById('print-startup');
+  const resultSection = document.getElementById('compare-result-section');
+  const resultHeading = document.getElementById('compare-result-heading');
+  const resultState = document.getElementById('compare-state');
+  const resultComputed = document.getElementById('compare-computed');
+  const resultExpected = document.getElementById('compare-expected');
+  const resultDetail = document.getElementById('compare-detail');
+  const printView = document.getElementById('start-print-view');
+  const modeRadios = Array.from(document.querySelectorAll('input[name="expected-source"]'));
+  const targetRadios = Array.from(document.querySelectorAll('input[name="target-version"]'));
+  const targetGuidance = document.getElementById('target-guidance');
+  const extractedGuidance = document.getElementById('extracted-guidance');
+  const publishedDigestLabel = document.getElementById('published-digest-label');
+  const publishedDigestInput = document.getElementById('published-digest');
+  const publishedHintText = document.getElementById('published-digest-hint-text');
+  const publishedDetachedLink = document.getElementById('published-detached-link');
+  const zipFileLabel = document.getElementById('zip-file-label');
+  const knownLengthNote = document.getElementById('known-length-note');
+  const cancelButton = document.getElementById('cancel-compare');
+  const clearZipButton = document.getElementById('clear-zip-file');
+  const recoveryContainer = document.getElementById('compare-recovery');
+  const changeTargetButton = document.getElementById('result-change-target');
+  const chooseZipButton = document.getElementById('result-choose-zip');
+  const downloadIntendedLink = document.getElementById('result-download-intended');
+
+  let targetVersion = '';
+  let expectedMode = '';
+  let expectedToken = 0;
+  let effectiveExpected = null;
+  let checksumPending = false;
+  let checksumParsed = null;
+  let zipToken = 0;
+  let zipFile = null;
+  let zipBytes = null;
+  let zipSize = 0;
+  let computedDigest = null;
+  let compareOperation = 0;
+  let resultGeneration = 0;
+  let currentResult = null;
+
+  function cryptoAvailable() {
+    return typeof window.crypto !== 'undefined' && window.crypto !== null &&
+      typeof window.crypto.subtle !== 'undefined' && window.crypto.subtle !== null &&
+      typeof window.crypto.subtle.digest === 'function';
+  }
+
+  function modeLabel(mode, version) {
+    if (mode === 'published') return 'Published ' + (version || targetVersion || 'selected-target') + ' checksum';
+    if (mode === 'pasted') return 'User-supplied pasted digest';
+    if (mode === 'file') return 'User-supplied checksum file';
+    return 'No expected source selected';
+  }
+
+  function updateEffectiveDisplay() {
+    if (effectiveExpected) {
+      effectiveExpectedEl.textContent =
+        'Effective expected digest (' + modeLabel(effectiveExpected.mode, effectiveExpected.targetVersion) + '): ' + effectiveExpected.digest;
+      return;
+    }
+    if (expectedMode === 'file' && checksumParsed && !targetVersion) {
+      effectiveExpectedEl.textContent = 'Effective expected digest: checksum loaded for ' +
+        (checksumParsed.releaseId || 'an unspecified release') + ' — select that target version to use it.';
+      return;
+    }
+    if (expectedMode === 'file' && checksumPending) {
+      effectiveExpectedEl.textContent = 'Effective expected digest: pending checksum read…';
+    } else if (expectedMode === 'pasted' && pastedInput.value.trim()) {
+      effectiveExpectedEl.textContent = 'Effective expected digest: invalid pasted value.';
+    } else {
+      effectiveExpectedEl.textContent = 'Effective expected digest: none selected.';
+    }
+  }
+
+  function setPastedError(message) {
+    if (message) {
+      pastedError.textContent = message;
+      pastedError.hidden = false;
+      pastedInput.setAttribute('aria-invalid', 'true');
+    } else {
+      pastedError.textContent = '';
+      pastedError.hidden = true;
+      pastedInput.removeAttribute('aria-invalid');
+    }
+  }
+
+  function setChecksumError(message) {
+    if (message) {
+      checksumError.textContent = message;
+      checksumError.hidden = false;
+      checksumInput.setAttribute('aria-invalid', 'true');
+    } else {
+      checksumError.textContent = '';
+      checksumError.hidden = true;
+      checksumInput.removeAttribute('aria-invalid');
+    }
+  }
+
+  function setZipError(message) {
+    if (message) {
+      zipError.textContent = message;
+      zipError.hidden = false;
+      zipInput.setAttribute('aria-invalid', 'true');
+    } else {
+      zipError.textContent = '';
+      zipError.hidden = true;
+      zipInput.removeAttribute('aria-invalid');
+    }
+  }
+
+  function buildPrintSummary() {
+    const lines = [
+      'Fern Hall practice kit startup steps',
+      'Extract the whole ZIP first; do not open HTML inside a ZIP preview.',
+      'Open fern-hall-offline-practice-v2/expert-fee-exercise/pilot-handoff-walkthrough.html from the extracted folder.',
+      'Roles: author and save handoffs; recipient compare/review and save a response; sender return-check against originals; record an observation.',
+      'Paper option: blank review worksheet.'
+    ];
+    const printTarget = (currentResult && currentResult.targetVersion) || targetVersion;
+    if (printTarget) {
+      lines[2] = 'Open fern-hall-offline-practice-' + printTarget +
+        '/expert-fee-exercise/pilot-handoff-walkthrough.html from the extracted folder.';
+    }
+    if (currentResult) {
+      lines.push('Byte check: ' + currentResult.stateLabel);
+      lines.push('Target version: ' + (currentResult.targetVersion || 'none selected'));
+      lines.push('Recognized release: ' + (currentResult.recognizedId
+        ? currentResult.recognizedId + (currentResult.sizeMatches ? ' (size consistent)' : ' (size inconsistent with pinned length)')
+        : 'Not recognized as published v2 or v3 bytes'));
+      if (currentResult.expected) lines.push('Expected (' + modeLabel(currentResult.mode, currentResult.targetVersion) + '): ' + currentResult.expected);
+      if (currentResult.computed) lines.push('Computed SHA-256: ' + currentResult.computed);
+      if (currentResult.size) lines.push('Compared bytes: ' + currentResult.size);
+    } else if (effectiveExpected) {
+      lines.push('Byte check: Not checked yet.');
+      lines.push('Expected (' + modeLabel(expectedMode) + '): ' + effectiveExpected.digest);
+      if (zipSize) lines.push('Selected ZIP bytes: ' + zipSize + ' (not yet hashed)');
+    } else if (!cryptoAvailable()) {
+      lines.push('Byte check: Unavailable in this browser context.');
+    } else {
+      lines.push('Byte check: Not checked.');
+    }
+    lines.push('A byte match checks consistency with the chosen expected digest only; it does not prove safety, publisher identity, signatures, or exercise claims.');
+    return lines.join('\n');
+  }
+
+  function showResult(info) {
+    resultGeneration += 1;
+    currentResult = {
+      state: info.state,
+      stateLabel: info.stateLabel,
+      computed: info.computed || '',
+      expected: effectiveExpected ? effectiveExpected.digest : null,
+      mode: effectiveExpected ? effectiveExpected.mode : expectedMode,
+      targetVersion,
+      recognizedId: info.recognizedId || null,
+      sizeMatches: Boolean(info.sizeMatches),
+      size: zipSize
+    };
+    resultSection.hidden = false;
+    resultState.textContent = info.stateLabel;
+    resultComputed.textContent = info.computed ? 'Computed SHA-256: ' + info.computed : '';
+    resultExpected.textContent = effectiveExpected
+      ? 'Expected (' + modeLabel(effectiveExpected.mode, effectiveExpected.targetVersion) + '): ' + effectiveExpected.digest
+      : '';
+    resultDetail.textContent = info.detail;
+    const recognizedOther = Boolean(info.recognizedId && targetVersion && info.recognizedId !== targetVersion);
+    changeTargetButton.hidden = !recognizedOther;
+    if (recognizedOther) {
+      changeTargetButton.textContent = 'Change target to ' + info.recognizedId;
+      changeTargetButton.dataset.targetVersion = info.recognizedId;
+    }
+    const showChoose = ['mismatch-unknown', 'mismatch-recognized-other', 'recognized-other',
+      'target-match-expected-mismatch', 'metadata-inconsistent', 'unavailable', 'read-failed'].includes(info.state);
+    chooseZipButton.hidden = !showChoose;
+    const targetRelease = releaseById(targetVersion);
+    downloadIntendedLink.hidden = !(targetRelease && info.state !== 'match');
+    if (targetRelease) downloadIntendedLink.removeAttribute('href');
+    recoveryContainer.hidden = changeTargetButton.hidden && chooseZipButton.hidden && downloadIntendedLink.hidden;
+    cancelButton.disabled = info.state !== 'pending';
+    printView.textContent = buildPrintSummary();
+  }
+
+  function invalidateResult() {
+    compareOperation += 1;
+    resultGeneration += 1;
+    currentResult = null;
+    resultSection.hidden = true;
+    resultState.textContent = 'No comparison yet.';
+    resultComputed.textContent = '';
+    resultExpected.textContent = '';
+    resultDetail.textContent = '';
+    cancelButton.disabled = true;
+    printView.textContent = '';
+    if (document.body.dataset.printTarget === 'start') delete document.body.dataset.printTarget;
+  }
+
+  function applyTarget(version) {
+    targetVersion = version && releaseById(version) ? version : '';
+    expectedToken += 1;
+    const release = releaseById(targetVersion);
+
+    if (release) {
+      targetGuidance.textContent = 'You chose ' + release.id + '. Select the expected checksum and then the ZIP to compare.';
+      extractedGuidance.textContent = 'After choosing the download, extract the whole ZIP before opening any page. Keep the extracted layout together, then open ' +
+        'fern-hall-offline-practice-' + release.id + '/expert-fee-exercise/pilot-handoff-walkthrough.html from the extracted folder. Do not open HTML directly inside a ZIP preview. This browser page cannot automatically open a newly extracted local path.';
+      publishedDigestLabel.textContent = 'Published ' + release.id + ' ZIP SHA-256 (read-only)';
+      publishedDigestInput.value = release.digest;
+      publishedHintText.textContent = 'This page includes the published checksum for ' + release.id + '.';
+      publishedDetachedLink.removeAttribute('href');
+      publishedDetachedLink.hidden = false;
+      zipFileLabel.textContent = 'Fern Hall offline practice ' + release.id + ' ZIP file';
+      knownLengthNote.textContent = 'Known published ' + release.id + ' length for reference only: ' + release.size +
+        ' bytes. Length alone is not equality.';
+    } else {
+      targetGuidance.textContent = 'No target version selected. Both downloads remain available above without JavaScript.';
+      extractedGuidance.textContent = 'After choosing a download, extract the whole ZIP before opening any page. Keep the extracted layout together, then open ' +
+        'fern-hall-offline-practice-v2/expert-fee-exercise/pilot-handoff-walkthrough.html for v2 or ' +
+        'fern-hall-offline-practice-v3/expert-fee-exercise/pilot-handoff-walkthrough.html for v3 from the extracted folder. Do not open HTML directly inside a ZIP preview. This browser page cannot automatically open a newly extracted local path.';
+      publishedDigestLabel.textContent = 'Published ZIP SHA-256 (read-only)';
+      publishedDigestInput.value = '';
+      publishedHintText.textContent = 'Select a target version to pin its published digest.';
+      publishedDetachedLink.removeAttribute('href');
+      publishedDetachedLink.hidden = true;
+      zipFileLabel.textContent = 'Fern Hall offline practice ZIP file';
+      knownLengthNote.textContent = 'Known published lengths for reference only: v2 431973 bytes; v3 501076 bytes. Length alone is not equality.';
+    }
+
+    if (expectedMode === 'published') {
+      effectiveExpected = release
+        ? { digest: release.digest, mode: 'published', targetVersion: release.id, identity: 'published:' + release.id + ':' + release.digest }
+        : null;
+    } else if (expectedMode === 'file') {
+      if (checksumParsed && checksumParsed.releaseId && release && checksumParsed.releaseId !== release.id) {
+        effectiveExpected = null;
+        setChecksumError('This checksum file is for ' + checksumParsed.releaseId +
+          '. Choose target ' + checksumParsed.releaseId + ' or select the ' + release.id + ' checksum file.');
+      } else if (checksumParsed) {
+        effectiveExpected = {
+          digest: checksumParsed.digest,
+          mode: 'file',
+          targetVersion: release ? release.id : (checksumParsed.releaseId || ''),
+          identity: 'file:' + checksumParsed.token + ':' + (release ? release.id : '') + ':' + checksumParsed.digest
+        };
+        setChecksumError('');
+      } else {
+        effectiveExpected = null;
+      }
+    } else if (expectedMode === 'pasted' && effectiveExpected) {
+      effectiveExpected = {
+        digest: effectiveExpected.digest,
+        mode: 'pasted',
+        targetVersion: release ? release.id : '',
+        identity: 'pasted:' + (release ? release.id : '') + ':' + effectiveExpected.digest
+      };
+    }
+
+    updateEffectiveDisplay();
+    invalidateResult();
+  }
+
+  targetRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) applyTarget(radio.value);
+    });
+  });
+
+  function applyMode(mode) {
+    expectedMode = mode;
+    expectedToken += 1;
+    checksumPending = false;
+    publishedPanel.hidden = mode !== 'published';
+    pastedPanel.hidden = mode !== 'pasted';
+    filePanel.hidden = mode !== 'file';
+    pastedInput.disabled = mode !== 'pasted';
+    checksumInput.disabled = mode !== 'file';
+
+    if (mode === 'published') {
+      const release = releaseById(targetVersion);
+      effectiveExpected = release
+        ? { digest: release.digest, mode, targetVersion: release.id, identity: 'published:' + release.id + ':' + release.digest }
+        : null;
+      setPastedError('');
+    } else if (mode === 'pasted') {
+      const parsed = parsePastedDigest(pastedInput.value);
+      effectiveExpected = parsed ? { digest: parsed, mode, targetVersion, identity: 'pasted:' + targetVersion + ':' + parsed } : null;
+      if (pastedInput.value.trim() && !parsed) {
+        setPastedError('Enter exactly 64 hexadecimal characters, with no prefix or extra text.');
+      } else {
+        setPastedError('');
+      }
+    } else if (mode === 'file') {
+      if (checksumParsed && checksumParsed.releaseId && targetVersion && checksumParsed.releaseId !== targetVersion) {
+        effectiveExpected = null;
+        setChecksumError('This checksum file is for ' + checksumParsed.releaseId +
+          '. Choose target ' + checksumParsed.releaseId + ' or select the ' + targetVersion + ' checksum file.');
+      } else {
+        effectiveExpected = checksumParsed
+          ? { digest: checksumParsed.digest, mode, targetVersion: targetVersion || checksumParsed.releaseId || '', identity: 'file:' + checksumParsed.token + ':' + targetVersion + ':' + checksumParsed.digest }
+          : null;
+      }
+    } else {
+      effectiveExpected = null;
+    }
+    updateEffectiveDisplay();
+    invalidateResult();
+  }
+
+  modeRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) applyMode(radio.value);
+    });
+  });
+
+  pastedInput.addEventListener('input', () => {
+    expectedToken += 1;
+    checksumParsed = null;
+    const parsed = parsePastedDigest(pastedInput.value);
+    effectiveExpected = parsed ? { digest: parsed, mode: 'pasted', targetVersion, identity: 'pasted:' + targetVersion + ':' + parsed } : null;
+    if (pastedInput.value.trim() && !parsed) {
+      setPastedError('Enter exactly 64 hexadecimal characters, with no prefix or extra text.');
+    } else {
+      setPastedError('');
+    }
+    updateEffectiveDisplay();
+    invalidateResult();
+  });
+
+  checksumInput.addEventListener('change', async () => {
+    expectedToken += 1;
+    const token = expectedToken;
+    checksumParsed = null;
+    effectiveExpected = null;
+    checksumPending = false;
+    setChecksumError('');
+    invalidateResult();
+
+    const file = checksumInput.files && checksumInput.files[0] ? checksumInput.files[0] : null;
+    if (!file) {
+      updateEffectiveDisplay();
+      status.textContent = 'No checksum file chosen.';
+      return;
+    }
+    if (file.size > MAX_CHECKSUM_BYTES) {
+      setChecksumError('This checksum file is too large (limit 4096 bytes). Choose a smaller checksum file.');
+      updateEffectiveDisplay();
+      status.textContent = 'Checksum file is too large.';
+      return;
+    }
+
+    checksumPending = true;
+    updateEffectiveDisplay();
+    status.textContent = 'Reading checksum file…';
+    let text;
+    try {
+      text = await file.text();
+    } catch {
+      if (token !== expectedToken || expectedMode !== 'file') return;
+      checksumPending = false;
+      setChecksumError('This checksum file could not be read. Choose another checksum file.');
+      updateEffectiveDisplay();
+      status.textContent = 'Checksum file could not be read.';
+      return;
+    }
+    if (token !== expectedToken || expectedMode !== 'file') return;
+    checksumPending = false;
+    const parsed = parseChecksumText(text, targetVersion || undefined);
+    if (!parsed) {
+      setChecksumError('Choose a checksum file with one bare digest, or sha256sum lines for the selected target ZIP (its guide companion line is allowed).');
+      updateEffectiveDisplay();
+      status.textContent = 'Checksum file is malformed or has no ZIP digest line.';
+      return;
+    }
+    checksumParsed = { token, digest: parsed.digest, releaseId: parsed.releaseId, fileRef: file };
+    if (parsed.releaseId && targetVersion && parsed.releaseId !== targetVersion) {
+      effectiveExpected = null;
+      setChecksumError('This checksum file is for ' + parsed.releaseId +
+        '. Choose target ' + parsed.releaseId + ' or select the ' + targetVersion + ' checksum file.');
+      updateEffectiveDisplay();
+      status.textContent = 'Checksum file is for a different supported release.';
+      return;
+    }
+    if (!targetVersion) {
+      effectiveExpected = null;
+      setChecksumError('');
+      updateEffectiveDisplay();
+      status.textContent = 'Checksum loaded. Select its target version to use it.';
+      return;
+    }
+    effectiveExpected = { digest: parsed.digest, mode: 'file', targetVersion, identity: 'file:' + token + ':' + targetVersion + ':' + parsed.digest };
+    setChecksumError('');
+    updateEffectiveDisplay();
+    status.textContent = 'Expected digest loaded from checksum file.';
+  });
+
+  zipInput.addEventListener('change', () => {
+    zipToken += 1;
+    zipFile = zipInput.files && zipInput.files[0] ? zipInput.files[0] : null;
+    zipBytes = null;
+    computedDigest = null;
+    setZipError('');
+    clearZipButton.disabled = !zipFile;
+    invalidateResult();
+    if (!zipFile) {
+      zipSize = 0;
+      zipStatus.textContent = 'No ZIP selected.';
+      status.textContent = 'ZIP selection cleared.';
+      return;
+    }
+    const sizeState = validateZipSize(zipFile.size);
+    zipSize = zipFile.size;
+    if (sizeState === 'empty') {
+      setZipError('Choose a nonempty ZIP file.');
+      zipStatus.textContent = 'Selected ZIP is empty.';
+      status.textContent = 'Selected ZIP is empty.';
+    } else if (sizeState === 'too-large') {
+      setZipError('This ZIP exceeds the 8 MiB helper limit. Choose a smaller file.');
+      zipStatus.textContent = 'Selected ZIP is ' + zipFile.size + ' bytes (too large for this helper).';
+      status.textContent = 'Selected ZIP is too large for this helper.';
+    } else {
+      zipStatus.textContent = zipFile.size + ' bytes selected. Not checked yet.';
+      status.textContent = 'ZIP selected. Choose an expected digest and compare bytes.';
+    }
+  });
+
+  function isCurrentOperation(operation, token, expectedIdentity, fileRef, targetAtStart) {
+    return operation === compareOperation && token === zipToken &&
+      targetVersion === targetAtStart &&
+      effectiveExpected && effectiveExpected.identity === expectedIdentity &&
+      zipFile === fileRef;
+  }
+
+  compareButton.addEventListener('click', async () => {
+    if (!targetVersion) {
+      status.textContent = 'Choose a target kit version first.';
+      (targetRadios[0] || zipInput).focus();
+      return;
+    }
+    if (!effectiveExpected) {
+      if (expectedMode === 'pasted') {
+        if (!pastedInput.value.trim()) setPastedError('Enter exactly 64 hexadecimal characters.');
+        pastedInput.focus();
+      } else if (expectedMode === 'file') {
+        checksumInput.focus();
+      } else {
+        (modeRadios[0] || zipInput).focus();
+      }
+      status.textContent = 'Choose a valid expected digest first.';
+      return;
+    }
+    if (!zipFile || validateZipSize(zipFile.size) !== 'ok') {
+      if (zipFile && validateZipSize(zipFile.size) === 'empty') setZipError('Choose a nonempty ZIP file.');
+      if (zipFile && validateZipSize(zipFile.size) === 'too-large') setZipError('This ZIP exceeds the 8 MiB helper limit. Choose a smaller file.');
+      zipInput.focus();
+      status.textContent = 'Choose a valid ZIP file first.';
+      return;
+    }
+
+    compareOperation += 1;
+    const operation = compareOperation;
+    const token = zipToken;
+    const targetAtStart = targetVersion;
+    const expectedIdentity = effectiveExpected.identity;
+    const expectedDigest = effectiveExpected.digest;
+    const fileRef = zipFile;
+    const size = zipFile.size;
+
+    if (computedDigest && computedDigest.zipToken === token &&
+        computedDigest.fileRef === fileRef && computedDigest.bufferRef && zipBytes === computedDigest.bufferRef) {
+      const info = describeComparison(computedDigest.digest, expectedDigest, targetAtStart, size);
+      showResult({ state: info.state, stateLabel: info.stateLabel, computed: computedDigest.digest, detail: info.detail, recognizedId: info.recognizedId, sizeMatches: info.sizeMatches });
+      status.textContent = info.stateLabel + '.';
+      resultHeading.focus();
+      return;
+    }
+
+    if (!cryptoAvailable()) {
+      showResult({ state: 'unavailable', stateLabel: 'Unavailable — comparison unavailable in this browser context', computed: '', detail: 'Use an existing trusted local SHA-256 tool on the complete downloaded ZIP and compare its full result with the expected value from the chosen source.' });
+      status.textContent = 'Comparison unavailable in this browser context.';
+      resultHeading.focus();
+      return;
+    }
+
+    showResult({ state: 'pending', stateLabel: 'Reading/hashing…', computed: '', detail: 'Hashing the whole selected ZIP locally; no percentages are shown. Cancel check remains available.' });
+    status.textContent = 'Hashing selected ZIP bytes…';
+
+    let buffer;
+    try {
+      buffer = zipBytes || await fileRef.arrayBuffer();
+      if (!isCurrentOperation(operation, token, expectedIdentity, fileRef, targetAtStart)) return;
+      zipBytes = buffer;
+    } catch {
+      if (!isCurrentOperation(operation, token, expectedIdentity, fileRef, targetAtStart)) return;
+      showResult({ state: 'read-failed', stateLabel: 'Read failed — selected ZIP could not be read', computed: '', detail: 'Choose the ZIP again and compare. No digest was calculated from a partial read.' });
+      status.textContent = 'Selected ZIP could not be read.';
+      resultHeading.focus();
+      return;
+    }
+
+    try {
+      const digestBuffer = await window.crypto.subtle.digest('SHA-256', buffer);
+      if (!isCurrentOperation(operation, token, expectedIdentity, fileRef, targetAtStart)) return;
+      const hex = Array.from(new Uint8Array(digestBuffer), (byte) => byte.toString(16).padStart(2, '0')).join('');
+      computedDigest = { zipToken: token, fileRef, bufferRef: buffer, digest: hex };
+      const info = describeComparison(hex, expectedDigest, targetAtStart, size);
+      showResult({ state: info.state, stateLabel: info.stateLabel, computed: hex, detail: info.detail, recognizedId: info.recognizedId, sizeMatches: info.sizeMatches });
+      status.textContent = info.stateLabel + '.';
+      resultHeading.focus();
+    } catch {
+      if (!isCurrentOperation(operation, token, expectedIdentity, fileRef, targetAtStart)) return;
+      showResult({ state: 'unavailable', stateLabel: 'Unavailable — comparison unavailable in this browser context', computed: '', detail: 'Use an existing trusted local SHA-256 tool on the complete downloaded ZIP and compare its full result with the expected value from the chosen source.' });
+      status.textContent = 'Comparison unavailable in this browser context.';
+      resultHeading.focus();
+    }
+  });
+
+  cancelButton.addEventListener('click', () => {
+    invalidateResult();
+    status.textContent = 'Comparison cancelled. Any already-started browser read or hash cannot be undone; its late result will be ignored.';
+    compareButton.focus();
+  });
+
+  clearZipButton.addEventListener('click', () => {
+    zipToken += 1;
+    zipFile = null;
+    zipBytes = null;
+    zipSize = 0;
+    computedDigest = null;
+    zipInput.value = '';
+    clearZipButton.disabled = true;
+    setZipError('');
+    zipStatus.textContent = 'No ZIP selected.';
+    invalidateResult();
+    status.textContent = 'Selected ZIP cleared.';
+    zipInput.focus();
+  });
+
+  changeTargetButton.addEventListener('click', () => {
+    const id = changeTargetButton.dataset.targetVersion;
+    const radio = targetRadios.find((item) => item.value === id);
+    if (!radio) return;
+    radio.checked = true;
+    applyTarget(id);
+    status.textContent = 'Target changed to ' + id + '. Compare again with the intended ZIP and expected digest.';
+    compareButton.focus();
+  });
+
+  chooseZipButton.addEventListener('click', () => {
+    zipInput.focus();
+  });
+
+  printButton.addEventListener('click', () => {
+    printView.textContent = buildPrintSummary();
+    document.body.dataset.printTarget = 'start';
+    window.print();
+    setTimeout(() => {
+      if (document.body.dataset.printTarget === 'start') delete document.body.dataset.printTarget;
+    }, 1000);
+  });
+
+  resetButton.addEventListener('click', () => {
+    zipToken += 1;
+    expectedToken += 1;
+    zipFile = null;
+    zipBytes = null;
+    zipSize = 0;
+    computedDigest = null;
+    checksumParsed = null;
+    checksumPending = false;
+    effectiveExpected = null;
+    expectedMode = '';
+    modeRadios.forEach((radio) => { radio.checked = false; });
+    targetRadios.forEach((radio) => { radio.checked = false; });
+    clearZipButton.disabled = true;
+    publishedPanel.hidden = true;
+    pastedPanel.hidden = true;
+    filePanel.hidden = true;
+    pastedInput.value = '';
+    pastedInput.disabled = true;
+    checksumInput.disabled = true;
+    checksumInput.value = '';
+    zipInput.value = '';
+    zipStatus.textContent = 'No ZIP selected.';
+    setPastedError('');
+    setChecksumError('');
+    setZipError('');
+    applyTarget('');
+    updateEffectiveDisplay();
+    invalidateResult();
+    status.textContent = 'Form cleared.';
+    (targetRadios[0] || modeRadios[0]).focus();
+  });
+
+  applyMode('');
+  applyTarget('');
+})();
+
+</script>
+</body>
+</html>
