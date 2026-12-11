@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Two-round review desk: Fern Hall piano valuation fee · Records Intelligence</title>
   <meta name="description" content="A fictional two-round review desk for recording earlier and later observations in the Fern Hall piano valuation fee exercise.">
+  <script src="review-handoff-format.js" defer></script>
   <script src="two-round-review.js" defer></script>
   <style>
     :root { color-scheme:light; --ink:#192d31; --green:#185548; --muted:#4b6263; --line:#b8cbc5; --paper:#fffefa; font:100%/1.55 "Source Sans 3",system-ui,sans-serif; }
@@ -65,7 +66,7 @@
         <li><a href="practice-quiz.html#record-c">Record C · page 1 — Receipts extract</a></li>
         <li><a href="revision-follow-up.html#record-d">Record D · page 1 — Receipts extract</a></li>
       </ul>
-      <p><a href="index.html">Exercise landing page</a> · <a href="review-worksheet.html">Blank review worksheet</a> · <a href="worked-handover.html">Worked handover</a></p>
+      <p><a href="index.html">Exercise landing page</a> · <a href="review-worksheet.html">Blank review worksheet</a> · <a href="worked-handover.html">Worked handover</a> · <a href="handoff-review.html">Review a saved practice handoff</a></p>
     </section>
 
     <noscript>
@@ -174,6 +175,7 @@
       <section id="note-section" class="no-print" aria-labelledby="note-heading" hidden>
         <h2 id="note-heading" tabindex="-1">Your generated note</h2>
         <p class="note">This note reflects only the entries you wrote. It is not a worked answer or a verification of those entries.</p>
+        <p class="note">Downloads save these fictional practice notes only when you choose them. Nothing is uploaded or stored automatically by this page.</p>
         <div class="field">
           <label for="generated-note">Generated note</label>
           <textarea id="generated-note" rows="14" readonly></textarea>
@@ -181,6 +183,8 @@
         <div class="actions">
           <button type="button" id="copy-note" disabled>Copy note</button>
           <button type="button" id="print-note-button" disabled>Print note</button>
+          <button type="button" id="download-json" disabled>Download handoff JSON</button>
+          <button type="button" id="download-note" disabled>Download note text</button>
           <button type="button" id="edit-note" class="secondary" disabled>Edit entries</button>
         </div>
       </section>
