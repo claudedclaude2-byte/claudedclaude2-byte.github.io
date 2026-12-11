@@ -384,7 +384,7 @@
       "items": [
         {
           "title": "A local desktop assistant for Windows",
-          "detail": "The private Windows prototype opens beside other apps and uses an installed local model. A fictional test verified reading a source file, saving a draft after approval, and recovering memory and queued work after restart. Reviewable evidence packs and invoice reconciliation are planned professional workflows. Public distribution is pending."
+          "detail": "The private Windows prototype opens beside other apps and uses an installed local model. A fictional test verified reading a source file, saving a draft after approval, and recovering memory and queued work after restart. Reviewable evidence packs and invoice reconciliation are planned professional workflows. Public distribution is pending. Work is now in progress on a monthly review flow with deliberate input selection, source-linked CSV rows and PDF pages, and explicit handling of missed completed months. Isolated synthetic checks cover source identity and calendar rules; integration and a full application walkthrough remain in progress."
         },
         {
           "title": "A shorter first run on Windows",
