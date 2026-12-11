@@ -384,7 +384,7 @@
       "items": [
         {
           "title": "A local desktop assistant for Windows",
-          "detail": "Work has started on a desktop panel for typed and spoken requests, selected local folders, saved preferences and a task queue. The proposed first professional workflows are reviewable evidence packs and invoice reconciliation with source links. Windows installation and end-to-end verification are in progress."
+          "detail": "The private Windows prototype opens beside other apps and uses an installed local model. A fictional test verified reading a source file, saving a draft after approval, and recovering memory and queued work after restart. Reviewable evidence packs and invoice reconciliation are planned professional workflows. Public distribution is pending."
         },
         {
           "title": "A shorter first run on Windows",
