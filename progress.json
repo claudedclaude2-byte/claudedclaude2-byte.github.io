@@ -383,6 +383,14 @@
       "title": "Acceptance still open",
       "items": [
         {
+          "title": "Editing a colleague packet draft",
+          "detail": "A development change adds an Edit action to the colleague packet preview. It restores the draft note and the selected original pages so a reviewer can make corrections and preview the updated packet before generating a download."
+        },
+        {
+          "title": "Choosing the complete source folder",
+          "detail": "Work is underway to give the reviewer a deliberate source-folder choice when checking a new matter or a correction. The selected folder holds the complete set of documents for that review."
+        },
+        {
           "title": "Full Linux and Windows checks on the rebuilt evaluation",
           "detail": "The full Windows run of the rebuilt version finished on 10 December with 41,654 passes, one failure and 1,060 skips. The registered Linux retry on the same source ran 490 of 613 files and recorded 31,476 passes, one failure and 2,057 skips. Both runs flagged the same macOS uninstaller test, which had matched a safety scan of the installation directory. All 15 tests that failed on the earlier Linux run passed in the retry. On the earlier build, Windows finished on 4 December with 41,635 passes, 1 failure and 1,060 skips. Linux recorded 31,462 passes, 15 failures, 10 errors during test cleanup and 2,057 skips. On a later private change, the narrower test and the checks for retained folders passed 25 focused Windows checks with two skips. The related Windows regression suite recorded 358 passes and nine skips. The change checks whether differently written paths refer to the same folder before uninstalling. The full Windows recheck of that change on 10 December recorded 41,671 passes, no failures and 1,070 skips. Eight of those skipped checks passed in a separate Windows run on 11 December with PowerShell 7 available. The Linux recheck of the corrected build on 11 December ran 490 of 613 registered test files, with 31,503 passes, no failures and 2,057 skips. The macOS uninstaller test that failed on the earlier build passed on the corrected build. The rebuilt private Windows installer passed its embedded payload and extracted runtime checks on a development computer. All 51 checks agreed in the fictional demo run from the unpacked installer. Evaluation on a physical Mac and product acceptance remain open."
         },

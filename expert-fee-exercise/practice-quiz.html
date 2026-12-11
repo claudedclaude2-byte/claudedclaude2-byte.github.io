@@ -90,11 +90,11 @@
     <div class="spread">
       <section class="records" aria-labelledby="records">
         <h2 id="records">The records</h2>
-        <article><span class="source">Record A · page 1</span><h3>Valuation invoice · 2 February</h3>
+        <article id="record-a" tabindex="-1"><span class="source">Record A · page 1</span><h3>Valuation invoice · 2 February</h3>
           <p>Invoice PV-17 bills £700 for the instrument valuation and £120 for travel to Fern Hall. The invoice shows £820 due.</p></article>
-        <article><span class="source">Record B · page 1</span><h3>Credit note · 4 February</h3>
+        <article id="record-b" tabindex="-1"><span class="source">Record B · page 1</span><h3>Credit note · 4 February</h3>
           <p>Credit CN-8 applies £120 to PV-17 after the visit was cancelled. A second attachment is marked “Copy of CN-8” and carries the same issue date and reference.</p></article>
-        <article><span class="source">Record C · page 1</span><h3>Receipts extract · to 6 February</h3>
+        <article id="record-c" tabindex="-1"><span class="source">Record C · page 1</span><h3>Receipts extract · to 6 February</h3>
           <p>The accounts ledger records £500 received and allocated to PV-17 on 5 February. The extract ends on 6 February.</p></article>
       </section>
       <section aria-labelledby="review">
@@ -129,22 +129,27 @@
   </main>
   <footer>Fictional training exercise. All amounts are in GBP.<p><a href="index.html">Explore the Expert Fee Review Kit</a></p></footer>
   <script>
+    const sourceRecords = {
+      A: { id: "record-a", label: "Record A · page 1 — Valuation invoice · 2 February" },
+      B: { id: "record-b", label: "Record B · page 1 — Credit note · 4 February" },
+      C: { id: "record-c", label: "Record C · page 1 — Receipts extract · to 6 February" }
+    };
     const questions = [
       { name: "credit", correct: "single", explanations: {
         single: "Record B, page 1 identifies both attachments as CN-8. Count the £120 credit once.",
         double: "Check the reference in Record B, page 1. Both attachments are CN-8, so the second £120 would duplicate the first.",
         zero: "Record B, page 1 applies the credit directly to PV-17. The cash receipt is a separate entry in Record C."
-      }},
+      }, sourcesByAnswer: { single: ["B"], double: ["B"], zero: ["B", "C"] }},
       { name: "balance", correct: "200", explanations: {
         "200": "Record A, page 1 bills £820. Subtract £120 from Record B, page 1 and £500 received in Record C, page 1. That leaves £200.",
         "320": "£320 reflects the cash receipt alone. Apply the £120 credit in Record B, page 1 as well.",
         "700": "£700 is the revised invoice total after the credit. Record C, page 1 also shows a £500 receipt against PV-17."
-      }},
+      }, sourcesByAnswer: { "200": ["A", "B", "C"], "320": ["A", "B", "C"], "700": ["A", "B", "C"] }},
       { name: "handover", correct: "ledger", explanations: {
         ledger: "Record C, page 1 stops on 6 February. Later entries can show whether the £200 remained outstanding.",
         copy: "Record B, page 1 already identifies the credit. A further copy cannot show whether a later payment arrived.",
         chase: "Record C, page 1 only covers receipts through 6 February. The file needs later receipts and adjustments to establish today's position."
-      }}
+      }, sourcesByAnswer: { ledger: ["C"], copy: ["B", "C"], chase: ["C"] }}
     ];
     const quiz = document.getElementById("quiz");
     const score = document.getElementById("score");
@@ -161,6 +166,21 @@
         output.textContent = "";
         delete output.dataset.match;
       }
+    }
+    function appendSourceLinks(output, question, answer) {
+      const keys = question.sourcesByAnswer[answer] || [];
+      if (!keys.length) return;
+      const wrap = document.createElement("span");
+      wrap.append(keys.length === 1 ? " Relevant source: " : " Relevant sources: ");
+      keys.forEach((key, index) => {
+        if (index) wrap.append(", ");
+        const record = sourceRecords[key];
+        const link = document.createElement("a");
+        link.href = "#" + record.id;
+        link.textContent = record.label;
+        wrap.append(link);
+      });
+      output.append(wrap);
     }
     quiz.addEventListener("change", clearFeedback);
     quiz.addEventListener("reset", () => {
@@ -181,6 +201,7 @@
         const output = document.getElementById(question.name + "-feedback");
         output.dataset.match = String(match);
         output.textContent = (match ? "Correct. " : "Review this decision. ") + question.explanations[answer];
+        appendSourceLinks(output, question, answer);
       }
       score.textContent = total + " of 3 correct. Read the source notes beneath each decision.";
       // The notes above can push the buttons off a small screen: move focus to the score and show it.
