@@ -99,6 +99,51 @@
         </div>
       </section>
 
+      <section aria-labelledby="source-use-heading">
+        <h2 id="source-use-heading">Source pages used (as reported)</h2>
+        <p class="note">Choose only what you state you opened or observed. Activating a link is not evidence anyone read it; these selections are statements entered here, not browser instrumentation.</p>
+        <div class="field">
+          <label for="source-use-record-a"><a href="practice-quiz.html#record-a">Record A · page 1 — Valuation invoice</a></label>
+          <select id="source-use-record-a" aria-describedby="source-use-record-a-hint">
+            <option value="">Unrecorded</option>
+            <option value="not-opened">Not opened</option>
+            <option value="opened-reported">Opened as reported</option>
+            <option value="opened-observed">Opened and observed by the recorder</option>
+          </select>
+          <p class="hint" id="source-use-record-a-hint">Record A use as reported.</p>
+        </div>
+        <div class="field">
+          <label for="source-use-record-b"><a href="practice-quiz.html#record-b">Record B · page 1 — Credit note</a></label>
+          <select id="source-use-record-b" aria-describedby="source-use-record-b-hint">
+            <option value="">Unrecorded</option>
+            <option value="not-opened">Not opened</option>
+            <option value="opened-reported">Opened as reported</option>
+            <option value="opened-observed">Opened and observed by the recorder</option>
+          </select>
+          <p class="hint" id="source-use-record-b-hint">Record B use as reported.</p>
+        </div>
+        <div class="field">
+          <label for="source-use-record-c"><a href="practice-quiz.html#record-c">Record C · page 1 — Receipts extract</a></label>
+          <select id="source-use-record-c" aria-describedby="source-use-record-c-hint">
+            <option value="">Unrecorded</option>
+            <option value="not-opened">Not opened</option>
+            <option value="opened-reported">Opened as reported</option>
+            <option value="opened-observed">Opened and observed by the recorder</option>
+          </select>
+          <p class="hint" id="source-use-record-c-hint">Record C use as reported.</p>
+        </div>
+        <div class="field">
+          <label for="source-use-record-d"><a href="revision-follow-up.html#record-d">Record D · page 1 — Receipts extract</a></label>
+          <select id="source-use-record-d" aria-describedby="source-use-record-d-hint">
+            <option value="">Unrecorded</option>
+            <option value="not-opened">Not opened</option>
+            <option value="opened-reported">Opened as reported</option>
+            <option value="opened-observed">Opened and observed by the recorder</option>
+          </select>
+          <p class="hint" id="source-use-record-d-hint">Record D use as reported.</p>
+        </div>
+      </section>
+
       <fieldset>
         <legend>Stage 1 — Identify the earlier cutoff and precise source pages</legend>
         <p>Use <a href="practice-quiz.html#records">the earlier records</a> (<a href="practice-quiz.html#record-a">A</a>, <a href="practice-quiz.html#record-b">B</a>, <a href="practice-quiz.html#record-c">C</a>) and note the exact pages you used.</p>
@@ -165,7 +210,7 @@
         </div>
         <div class="field">
           <label for="stage1-assistance-detail">Stage 1 assistance description</label>
-          <p class="hint" id="stage1-assistance-detail-hint">Required only if assistance used. Up to 1,000 characters.</p>
+          <p class="hint" id="stage1-assistance-detail-hint">Required only if assistance used. Name the prompt involved (for example identifying the cutoff or a precise A/B/C page). Up to 1,000 characters.</p>
           <textarea id="stage1-assistance-detail" maxlength="1000" aria-describedby="stage1-assistance-detail-hint stage1-assistance-detail-error"></textarea>
           <p class="error" id="stage1-assistance-detail-error" hidden></p>
         </div>
@@ -242,7 +287,7 @@
         </div>
         <div class="field">
           <label for="stage2-assistance-detail">Stage 2 assistance description</label>
-          <p class="hint" id="stage2-assistance-detail-hint">Required only if assistance used. Up to 1,000 characters.</p>
+          <p class="hint" id="stage2-assistance-detail-hint">Required only if assistance used. Name the prompt involved (for example locating Records A/B/C/D or the allocation question). Up to 1,000 characters.</p>
           <textarea id="stage2-assistance-detail" maxlength="1000" aria-describedby="stage2-assistance-detail-hint stage2-assistance-detail-error"></textarea>
           <p class="error" id="stage2-assistance-detail-error" hidden></p>
         </div>
@@ -319,7 +364,7 @@
         </div>
         <div class="field">
           <label for="stage3-assistance-detail">Stage 3 assistance description</label>
-          <p class="hint" id="stage3-assistance-detail-hint">Required only if assistance used. Up to 1,000 characters.</p>
+          <p class="hint" id="stage3-assistance-detail-hint">Required only if assistance used. Name the prompt involved (for example an earlier/later field, citation, Generate, or saving a version). Up to 1,000 characters.</p>
           <textarea id="stage3-assistance-detail" maxlength="1000" aria-describedby="stage3-assistance-detail-hint stage3-assistance-detail-error"></textarea>
           <p class="error" id="stage3-assistance-detail-error" hidden></p>
         </div>
@@ -362,6 +407,24 @@
           <input id="stage4-reference" type="text" maxlength="240" aria-describedby="stage4-reference-hint">
         </div>
         <div class="field">
+          <label for="stage4-compare-result">Recipient comparison result (as reported)</label>
+          <p class="hint" id="stage4-compare-result-hint">Record what the recipient page displayed. Field/snapshot consistency and byte-digest equality are different results; neither is computed here.</p>
+          <select id="stage4-compare-result" aria-describedby="stage4-compare-result-hint stage4-compare-detail-error">
+            <option value="">Unrecorded</option>
+            <option value="not-run">Not run</option>
+            <option value="exact-match-reported">Exact match reported</option>
+            <option value="mismatch-reported">Mismatch reported</option>
+            <option value="mixed-results">Mixed results</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stage4-compare-detail">Recipient comparison description</label>
+          <p class="hint" id="stage4-compare-detail-hint">Required for an exact/mismatch/mixed result. Identify the fictional handoff versions/snapshots or byte relationship compared, without real paths. Up to 240 characters.</p>
+          <input id="stage4-compare-detail" type="text" maxlength="240" aria-describedby="stage4-compare-detail-hint stage4-compare-detail-error">
+          <p class="error" id="stage4-compare-detail-error" hidden></p>
+        </div>
+        <div class="field">
           <label for="stage4-time">Stage 4 active time in minutes (optional)</label>
           <p class="hint" id="stage4-time-hint">Blank means Not measured, not zero. Enter a nonnegative decimal such as 4 or 4.5, up to 10080.</p>
           <input id="stage4-time" type="text" inputmode="decimal" maxlength="20" aria-describedby="stage4-time-hint stage4-time-error">
@@ -396,7 +459,7 @@
         </div>
         <div class="field">
           <label for="stage4-assistance-detail">Stage 4 assistance description</label>
-          <p class="hint" id="stage4-assistance-detail-hint">Required only if assistance used. Up to 1,000 characters.</p>
+          <p class="hint" id="stage4-assistance-detail-hint">Required only if assistance used. Name the prompt involved (for example selecting Primary/Comparison, a changed field, or a response disposition/reference). Up to 1,000 characters.</p>
           <textarea id="stage4-assistance-detail" maxlength="1000" aria-describedby="stage4-assistance-detail-hint stage4-assistance-detail-error"></textarea>
           <p class="error" id="stage4-assistance-detail-error" hidden></p>
         </div>
@@ -439,6 +502,24 @@
           <input id="stage5-reference" type="text" maxlength="240" aria-describedby="stage5-reference-hint">
         </div>
         <div class="field">
+          <label for="stage5-compare-result">Sender comparison result (as reported)</label>
+          <p class="hint" id="stage5-compare-result-hint">Record what the return-check displayed. Field/snapshot consistency and byte-digest equality are different results; neither is computed here.</p>
+          <select id="stage5-compare-result" aria-describedby="stage5-compare-result-hint stage5-compare-detail-error">
+            <option value="">Unrecorded</option>
+            <option value="not-run">Not run</option>
+            <option value="exact-match-reported">Exact match reported</option>
+            <option value="mismatch-reported">Mismatch reported</option>
+            <option value="mixed-results">Mixed results</option>
+            <option value="unable-determine">Unable to determine</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stage5-compare-detail">Sender comparison description</label>
+          <p class="hint" id="stage5-compare-detail-hint">Required for an exact/mismatch/mixed result. Identify the fictional handoff versions/snapshots or byte relationship compared, without real paths. Up to 240 characters.</p>
+          <input id="stage5-compare-detail" type="text" maxlength="240" aria-describedby="stage5-compare-detail-hint stage5-compare-detail-error">
+          <p class="error" id="stage5-compare-detail-error" hidden></p>
+        </div>
+        <div class="field">
           <label for="stage5-time">Stage 5 active time in minutes (optional)</label>
           <p class="hint" id="stage5-time-hint">Blank means Not measured, not zero. Enter a nonnegative decimal such as 4 or 4.5, up to 10080.</p>
           <input id="stage5-time" type="text" inputmode="decimal" maxlength="20" aria-describedby="stage5-time-hint stage5-time-error">
@@ -473,7 +554,7 @@
         </div>
         <div class="field">
           <label for="stage5-assistance-detail">Stage 5 assistance description</label>
-          <p class="hint" id="stage5-assistance-detail-hint">Required only if assistance used. Up to 1,000 characters.</p>
+          <p class="hint" id="stage5-assistance-detail-hint">Required only if assistance used. Name the prompt involved (for example selecting originals, field consistency, or fingerprint relationship). Up to 1,000 characters.</p>
           <textarea id="stage5-assistance-detail" maxlength="1000" aria-describedby="stage5-assistance-detail-hint stage5-assistance-detail-error"></textarea>
           <p class="error" id="stage5-assistance-detail-error" hidden></p>
         </div>
@@ -554,6 +635,29 @@
           <label for="reflection-next-owner">Proposed next-action owner (generic role only)</label>
           <p class="hint" id="reflection-next-owner-hint">Optional role only; do not enter a name or contact detail. Up to 240 characters.</p>
           <input id="reflection-next-owner" type="text" maxlength="240" aria-describedby="reflection-next-owner-hint">
+        </div>
+        <div class="field">
+          <label for="run-stop-state">Run stop point (as reported)</label>
+          <p class="hint" id="run-stop-state-hint">Stopping the rehearsal is separate from any timer on another page and does not change it. Voluntary stopping is a valid outcome.</p>
+          <select id="run-stop-state" aria-describedby="run-stop-state-hint run-stop-location-error">
+            <option value="">Unrecorded</option>
+            <option value="still-in-progress">Still in progress</option>
+            <option value="stopped-by-choice">Stopped by choice</option>
+            <option value="stopped-by-difficulty">Stopped by difficulty</option>
+            <option value="finished-scope">Finished the intended scope as reported</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="run-stop-location">Stage/prompt where it ended</label>
+          <p class="hint" id="run-stop-location-hint">Required when a stop state is recorded. Up to 240 characters.</p>
+          <input id="run-stop-location" type="text" maxlength="240" aria-describedby="run-stop-location-hint run-stop-location-error">
+          <p class="error" id="run-stop-location-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="run-stop-reason">Stop reason (required only for stopped by difficulty)</label>
+          <p class="hint" id="run-stop-reason-hint">Optional otherwise. Up to 1,000 characters.</p>
+          <textarea id="run-stop-reason" maxlength="1000" aria-describedby="run-stop-reason-hint run-stop-reason-error"></textarea>
+          <p class="error" id="run-stop-reason-error" hidden></p>
         </div>
       </section>
 

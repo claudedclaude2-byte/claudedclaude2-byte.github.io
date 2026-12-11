@@ -24,6 +24,33 @@
     'no-assistance': 'No assistance reported',
     'assistance-used': 'Assistance used'
   };
+  const SOURCE_USE_LABELS = {
+    '': 'Unrecorded',
+    'not-opened': 'Not opened',
+    'opened-reported': 'Opened as reported',
+    'opened-observed': 'Opened and observed by the recorder'
+  };
+  const SOURCE_RECORDS = [
+    ['record-a', 'Record A · page 1'],
+    ['record-b', 'Record B · page 1'],
+    ['record-c', 'Record C · page 1'],
+    ['record-d', 'Record D · page 1']
+  ];
+  const COMPARE_RESULT_LABELS = {
+    '': 'Unrecorded',
+    'not-run': 'Not run',
+    'exact-match-reported': 'Exact match reported',
+    'mismatch-reported': 'Mismatch reported',
+    'mixed-results': 'Mixed results',
+    'unable-determine': 'Unable to determine'
+  };
+  const STOP_LABELS = {
+    '': 'Unrecorded',
+    'still-in-progress': 'Still in progress',
+    'stopped-by-choice': 'Stopped by choice',
+    'stopped-by-difficulty': 'Stopped by difficulty',
+    'finished-scope': 'Finished the intended scope as reported'
+  };
 
   function parseTimeValue(raw) {
     if (typeof raw !== 'string') return { ok: false };
@@ -70,6 +97,29 @@
       }
     });
 
+    const sourceUse = data.sourceUse || {};
+    SOURCE_RECORDS.forEach(([recordId]) => {
+      if (!(sourceUse[recordId] in SOURCE_USE_LABELS)) errorKeys.push('source-use-' + recordId);
+    });
+
+    [['recipient', data.comparisons && data.comparisons.recipient, 'stage4'],
+     ['sender', data.comparisons && data.comparisons.sender, 'stage5']].forEach(([, comparison, prefix]) => {
+      if (!comparison) return;
+      if (!(comparison.result in COMPARE_RESULT_LABELS)) errorKeys.push(prefix + '-compare-result');
+      if (['exact-match-reported', 'mismatch-reported', 'mixed-results'].includes(comparison.result) &&
+          !comparison.detail) {
+        errorKeys.push(prefix + '-compare-detail');
+      }
+    });
+
+    if (data.stop) {
+      if (!(data.stop.state in STOP_LABELS)) errorKeys.push('run-stop-state');
+      if (data.stop.state && !data.stop.location) errorKeys.push('run-stop-location');
+      if (data.stop.state === 'stopped-by-difficulty' && !data.stop.reason) {
+        errorKeys.push('run-stop-reason');
+      }
+    }
+
     if (data.baseline && data.baseline.state === 'described') {
       if (!data.baseline.task) errorKeys.push('baseline-task');
       if (!data.baseline.source) errorKeys.push('baseline-source');
@@ -101,7 +151,10 @@
         '. Completed according to the person: ' + completed + '. These counts are not a score.',
       'Observation source: ' + SOURCE_LABELS[data.sourceRole],
       'Environment: ' + (data.environmentNote || 'Not supplied'),
-      'Prior exposure/order: ' + (data.priorExposure || 'Not recorded')
+      'Prior exposure/order: ' + (data.priorExposure || 'Not recorded'),
+      'Source use (as reported; link activation alone is not evidence of reading): ' +
+        SOURCE_RECORDS.map(([recordId, label]) =>
+          label + ': ' + SOURCE_USE_LABELS[(data.sourceUse && data.sourceUse[recordId]) || '']).join('; ')
     ];
 
     if (data.sourceRole === 'supplier-demonstration') {
@@ -131,7 +184,24 @@
       lines.push('Assistance: ' + ASSISTANCE_LABELS[stage.assistance] +
         (stage.assistance === 'assistance-used' ? ' — ' + stage.assistanceDetail : ''));
       if (stage.effort) lines.push('Effort note: ' + stage.effort);
+      if (index === 3 && data.comparisons && data.comparisons.recipient) {
+        lines.push('Recipient comparison result (as reported): ' +
+          COMPARE_RESULT_LABELS[data.comparisons.recipient.result || ''] +
+          (data.comparisons.recipient.detail ? ' — ' + data.comparisons.recipient.detail : ''));
+      }
+      if (index === 4 && data.comparisons && data.comparisons.sender) {
+        lines.push('Sender comparison result (as reported): ' +
+          COMPARE_RESULT_LABELS[data.comparisons.sender.result || ''] +
+          (data.comparisons.sender.detail ? ' — ' + data.comparisons.sender.detail : ''));
+      }
     });
+
+    if (data.stop) {
+      lines.push('');
+      lines.push('Run stop (as reported): ' + STOP_LABELS[data.stop.state || ''] +
+        (data.stop.location ? ' at ' + data.stop.location : '') +
+        (data.stop.reason ? '; reason: ' + data.stop.reason : ''));
+    }
 
     lines.push('');
     lines.push('Baseline and comparison limitation:');
@@ -253,6 +323,9 @@
     if (key.endsWith('-time-source')) return 'Choose the timing source for the entered time.';
     if (key.endsWith('-time-method')) return 'Describe the timing method.';
     if (key.endsWith('-assistance-detail')) return 'Describe the assistance used.';
+    if (key.endsWith('-compare-detail')) return 'Describe what was compared and the result dimension.';
+    if (key === 'run-stop-location') return 'State the stage or prompt where the run ended.';
+    if (key === 'run-stop-reason') return 'Give a useful reason for stopping by difficulty.';
     if (key === 'baseline-task') return 'Describe the same baseline task and criteria.';
     if (key === 'baseline-source') return 'State the source of the baseline description or timing.';
     return 'Please complete this field.';
@@ -291,6 +364,27 @@
       sourceRole: trimmed('observation-source'),
       environmentNote: trimmed('environment-note'),
       priorExposure: trimmed('prior-exposure-note'),
+      sourceUse: {
+        'record-a': trimmed('source-use-record-a'),
+        'record-b': trimmed('source-use-record-b'),
+        'record-c': trimmed('source-use-record-c'),
+        'record-d': trimmed('source-use-record-d')
+      },
+      comparisons: {
+        recipient: {
+          result: trimmed('stage4-compare-result'),
+          detail: trimmed('stage4-compare-detail')
+        },
+        sender: {
+          result: trimmed('stage5-compare-result'),
+          detail: trimmed('stage5-compare-detail')
+        }
+      },
+      stop: {
+        state: trimmed('run-stop-state'),
+        location: trimmed('run-stop-location'),
+        reason: trimmed('run-stop-reason')
+      },
       stages,
       baseline: {
         state: trimmed('baseline-state') || 'none',
