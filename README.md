@@ -1,23 +1,42 @@
-# Records Intelligence — public website
+[![Records Intelligence — From records to a reviewable case. Private document review pilot.](assets/records-intelligence.png)](https://claudedclaude2-byte.github.io/)
 
-[Open the website](https://claudedclaude2-byte.github.io/) · [Roadmap](ROADMAP.md) · [Development progress](PROGRESS.md)
+<p align="center">
+  <a href="https://claudedclaude2-byte.github.io/#sample"><strong>Explore a fictional case</strong></a> &nbsp; · &nbsp;
+  <a href="https://claudedclaude2-byte.github.io/platform.html">Platform</a> &nbsp; · &nbsp;
+  <a href="https://claudedclaude2-byte.github.io/trust.html">Trust and scope</a> &nbsp; · &nbsp;
+  <a href="https://claudedclaude2-byte.github.io/roadmap.html#progress">Progress</a>
+</p>
 
-The modern project presentation includes the interactive fictional example, platform guide, six-stage roadmap and a named progress checklist. Completed work is ticked; current work and next milestones are shown separately. The implementation repository and investigation records remain private.
+**Records Intelligence** helps reviewers trace a factual question through a set of documents. Open the page behind each figure, compare the wording and see which questions the file leaves unanswered.
 
-## Keep progress current
+## Where did the extra £150 come from?
 
-The website reads `progress.json` on page load. Update its dated `done`, `working` and `next` groups when the corresponding work changes, and keep `PROGRESS.md` in agreement. Check the relevant completion or validation evidence before moving an item into Completed. Describe the specific completed task, rather than implying that the whole product is released.
+In the fictional Northbank file, an expert’s invoice is higher than the estimate. Compare the amounts before VAT.
 
-Normal updates go through a pull request. GitHub Pages deploys `main` from the repository root. Branch protections remain enabled.
+| Record | What it establishes |
+| --- | --- |
+| [Estimate · page 2](https://claudedclaude2-byte.github.io/#case-finding-0) | The report was estimated at **£900**. |
+| [Invoice · page 5](https://claudedclaude2-byte.github.io/#case-finding-1) | The subtotal is **£1,050**. A one-hour conference accounts for the extra £150. |
+| [Correspondence · page 7](https://claudedclaude2-byte.github.io/#case-finding-2) | The supplied records leave one question open. Who authorised the conference? |
 
-## Website files
+The arithmetic explains the difference. The reviewer can now ask for the missing authorisation without treating it as an established fact.
 
-- `index.html`: overview, a fictional fee case with three illustrative source pages, current progress and roadmap summary. Its head declares the canonical address and the link-preview card.
-- `platform.html`: platform and bounded-pilot guide.
-- `roadmap.html`: built capabilities, current priorities and future ambitions, plus the progress checklist.
-- `trust.html`: source, revision and review principles.
-- `assets/` and `mark.svg` contain the built styles, scripts, Manrope and Barlow Condensed fonts, optical hero images, the link-preview card and the project mark.
-- `business-motion/` contains the three locally hosted 1920 × 1080 films, their opening-frame posters and the accessible playback controls.
-- `licenses/` contains notices for the bundled fonts, animation tools and shaders.
+**[Open the three records →](https://claudedclaude2-byte.github.io/#sample)** &nbsp; · &nbsp; [Try the fee quiz](https://claudedclaude2-byte.github.io/expert-fee-exercise/practice-quiz.html) &nbsp; · &nbsp; [Walk through item 14](https://claudedclaude2-byte.github.io/costs-demo/)
 
-This repository contains only the public website and its public progress data. Keep product source, private records, runtime databases, credentials and internal work logs out of it.
+## The private Windows pilot
+
+| Scope | Limit |
+| --- | --- |
+| Factual questions | One per pilot |
+| Source material | Up to 25 born-digital PDFs, 250 pages in total |
+| Corrections | One round |
+
+A reviewer can inspect the cited pages, check the findings and decide what to do next. The public examples use fictional records. The application and investigation records stay private.
+
+[Read the pilot scope](https://claudedclaude2-byte.github.io/platform.html#pilot) · [What verification covers](https://claudedclaude2-byte.github.io/trust.html#checks) · [Discuss a pilot](https://claudedclaude2-byte.github.io/#contact)
+
+## Follow development
+
+[Roadmap](ROADMAP.md) · [Detailed progress](PROGRESS.md) · [Website maintenance](MAINTAINING.md)
+
+This repository hosts the public website, fictional examples and progress history. The interactive examples work in a browser without a software download.
