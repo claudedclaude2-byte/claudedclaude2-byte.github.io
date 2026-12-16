@@ -1,0 +1,46 @@
+/* Shared public guide typography and navigation. */
+@font-face{font-family:"Review Serif";src:url("instrument-serif-italic-DKMiL14s.woff2") format("woff2");font-style:italic;font-display:swap}
+:root{--review-amber:#ff824b;--review-ink:#0d0e10}
+.site-header{background:#0c0c0e}
+.site-header .brand{letter-spacing:-.01em;gap:.65rem}
+.site-header .brand-mark{color:#ff9760;width:1.75rem;height:1.75rem}
+.site-header .header-cta{color:#fff2e7;border-color:#9a5c3c;background:#2c1d16;border-radius:9px}
+.site-header .header-cta:hover{background:#58311f;border-color:#ffbb91}
+.site-header .site-menu a{font-size:.93rem;font-weight:620}
+.site-menu a[aria-current="page"]{color:#ff9a66}
+:where(nav,main,footer) :is(a,button,summary,input):focus-visible{outline:3px solid #448cff;outline-offset:4px}
+.hero-title{line-height:.96;letter-spacing:-.019em;font-size:var(--hero-type);max-width:none}
+.hero-title em{display:block;font:italic 1.055em/.99 "Review Serif",Georgia,serif;letter-spacing:-.022em;color:#ffb68b}
+.hero-lead{max-width:43ch;margin-top:.95rem;line-height:1.5;font-size:clamp(1.025rem,1.27vw,1.2rem)}
+.hero-copy .edition-label{font-family:inherit;font-size:.71rem;font-weight:760;text-transform:uppercase;letter-spacing:.145em;display:flex;align-items:center;gap:.85rem;color:var(--review-amber);margin-bottom:1.1rem}
+.edition-label::before{content:"";display:block;width:32px;height:2px;background:currentColor}
+.hero .instrument-tag{border-color:#936344;background:#241a15;color:#ffd1b0}
+.hero .readout-head .locator,.hero .station .locator{color:#ffa371}
+.hero .readout .button{border-radius:8px;background:#ff8c53;color:#17100c;border-color:#ff8c53;font-weight:760}
+.hero .readout .button:hover{background:#ffb287}
+.hero .hero-more{font-size:.92rem}
+.hero .hero-more a{color:#f5e4da}
+#sample .display:not(.record-title){letter-spacing:-.02em}
+#sample .record{border-radius:14px;box-shadow:0 9px 27px #341e1210}
+#sample .record:target{outline:3px solid #de5e26;outline-offset:4px}
+#sample .record-quote{line-height:1.5}
+.section-heading .section-intro{max-width:55ch}
+.review-links{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;background:#151516;color:#f8f5f1;border-top:1px solid #363231;border-bottom:1px solid #363231;padding:1.4rem max(calc((100vw - 1320px)/2),var(--gutter));font-size:.94rem}
+.review-links strong{margin-right:auto;font-size:1rem;color:#ffac80}
+.review-links a{color:inherit;text-underline-offset:.34rem;text-decoration-color:#856958;min-height:32px;display:inline-flex;align-items:center;font-weight:600}
+.review-links a:hover{color:#ffb488}
+@media(min-width:900px) and (min-aspect-ratio:11/10){
+ .hero .hero-copy{width:min(46vw,40rem);padding-bottom:clamp(1rem,2.6vh,2rem)}
+ .hero{--hero-h:clamp(732px,100svh,1000px);--hero-type:clamp(3.5rem,min(6vw,8.8vh),5.6rem)}
+ .hero-lead{max-width:44ch}
+}
+@media(max-width:899px),(max-aspect-ratio:11/10){
+ .hero .hero-copy{padding-top:2rem}
+ .hero-title{font-size:clamp(2.8rem,9vw,4.8rem)}
+ .hero-copy .edition-label{font-size:.64rem;letter-spacing:.1em;gap:.6rem}
+ .hero-lead{font-size:1rem}
+ .review-links{gap:.6rem 1.45rem}
+ .review-links strong{width:100%}
+}
+@media(max-width:500px){.site-header .brand{gap:.4rem}.site-header .brand-mark{width:1.42rem;height:1.42rem}.review-links{font-size:.89rem}.review-links a{min-height:40px}}
+@media(forced-colors:active){.hero-title em,.hero-copy .edition-label{color:CanvasText}}
