@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" width="960" height="366" role="img" aria-labelledby="t d">
+<title id="t">Follow the difference between two documents</title><desc id="d">The £900 estimate and £1,050 invoice differ by one £150 conference. The file does not say who authorised it.</desc>
+<defs>
+ <linearGradient id="paper" x2="1" y2=".9"><stop stop-color="#fff9ee"/><stop offset="1" stop-color="#dfd6c9"/></linearGradient>
+ <linearGradient id="dark" x2="1" y2=".6"><stop stop-color="#101012"/><stop offset=".65" stop-color="#27201d"/><stop offset="1" stop-color="#121214"/></linearGradient>
+ <linearGradient id="rule"><stop stop-color="#ff6220" stop-opacity="0"/><stop offset=".24" stop-color="#ffa064"/><stop offset=".68" stop-color="#ff6c13"/><stop offset="1" stop-color="#ff4700" stop-opacity="0"/></linearGradient>
+ <style>
+ text{font-family:Arial,sans-serif;fill:#251f1b}.eyebrow{font-size:14px;letter-spacing:2px;font-weight:700}
+ .figure{font-family:Georgia,serif;font-size:48px}.iv{animation:lift .8s .4s ease-out both}
+ .beam{animation:scan 2.4s .35s ease both}.result{animation:lift .7s 2.15s ease-out both}
+ .note{animation:lift .7s 3.2s ease-out both}
+ @keyframes scan{0%{opacity:0;transform:translateY(-120px)}20%,80%{opacity:1}100%{opacity:0;transform:translateY(96px)}}
+ @keyframes lift{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+ @media(prefers-reduced-motion:reduce){.iv,.result,.note{animation:none}.beam{opacity:0;animation:none}}
+ </style>
+</defs>
+<rect width="960" height="366" rx="19" fill="url(#dark)"/>
+<text x="37" y="43" class="eyebrow" style="fill:#ff9b68">NORTHBANK FILE</text>
+<text x="920" y="43" text-anchor="end" font-size="16" style="fill:#e8ddcf">Fictional records · Excluding VAT</text>
+<g transform="translate(36 79)">
+ <rect width="264" height="216" rx="6" fill="url(#paper)"/>
+ <text x="23" y="34" class="eyebrow">NB–01   /   PAGE 2</text>
+ <path d="M22 51h218" stroke="#b6ad9f"/>
+ <text x="22" y="84" font-size="21">Fee estimate</text>
+ <text x="22" y="148" class="figure">£900</text>
+ <text x="22" y="185" font-size="17">Written report</text>
+</g>
+<g transform="translate(322 79)"><g class="iv">
+ <rect width="264" height="216" rx="6" fill="url(#paper)"/>
+ <text x="23" y="34" class="eyebrow">NB–02   /   PAGE 5</text>
+ <path d="M22 51h218" stroke="#b6ad9f"/>
+ <text x="22" y="84" font-size="21">Invoice subtotal</text>
+ <text x="22" y="148" class="figure">£1,050</text>
+ <rect x="17" y="162" width="204" height="33" fill="#ffbe8c" rx="4"/>
+ <text x="22" y="185" font-size="17">Report + conference</text>
+</g></g>
+<g class="beam"><path d="M8 202H650" stroke="url(#rule)" stroke-width="12" opacity=".32"/><path d="M8 202H650" stroke="url(#rule)" stroke-width="3"/></g>
+<g class="result">
+ <text x="636" y="113" class="eyebrow" style="fill:#ff9b68">DIFFERENCE</text>
+ <text x="630" y="186" style="fill:#ff965d;font-family:Georgia,serif" font-size="71">+£150</text>
+ <text x="636" y="227" font-size="23" style="fill:#fff7ec">One-hour conference</text>
+ <path d="M635 249H922" stroke="#80604b"/>
+</g>
+<g class="note"><text x="636" y="283" style="fill:#f8eddf" font-size="22">Who authorised it?</text>
+<text x="636" y="316" style="fill:#ffae80" font-size="18">Check the third record →</text></g>
+</svg>

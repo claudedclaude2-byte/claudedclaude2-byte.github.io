@@ -1,13 +1,15 @@
 [![Records Intelligence — From records to a reviewable case. Private document review pilot.](assets/records-intelligence.png)](https://claudedclaude2-byte.github.io/)
 
 <p align="center">
-  <a href="https://claudedclaude2-byte.github.io/#sample"><strong>Explore a fictional case</strong></a> &nbsp; · &nbsp;
-  <a href="https://claudedclaude2-byte.github.io/platform.html">Platform</a> &nbsp; · &nbsp;
-  <a href="https://claudedclaude2-byte.github.io/trust.html">Trust and scope</a> &nbsp; · &nbsp;
-  <a href="https://claudedclaude2-byte.github.io/roadmap.html#progress">Progress</a>
+  <a href="https://claudedclaude2-byte.github.io/#challenge"><img src="assets/case.svg" alt="Try the case" width="202"></a> &nbsp;
+  <a href="https://claudedclaude2-byte.github.io/#films"><img src="assets/watch.svg" alt="Watch the films" width="202"></a>
 </p>
 
 **Records Intelligence** helps reviewers trace a factual question through a set of documents. Open the page behind each figure, compare the wording and see which questions the file leaves unanswered.
+
+[![Compare the £900 estimate with a £1,050 invoice. An extra hour explains the difference.](assets/fee-demo.svg)](https://claudedclaude2-byte.github.io/#challenge)
+
+[Platform](https://claudedclaude2-byte.github.io/platform.html) · [Trust and scope](https://claudedclaude2-byte.github.io/trust.html) · [Progress](https://claudedclaude2-byte.github.io/roadmap.html#progress)
 
 ## Where did the extra £150 come from?
 

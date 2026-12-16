@@ -44,3 +44,26 @@
 }
 @media(max-width:500px){.site-header .brand{gap:.4rem}.site-header .brand-mark{width:1.42rem;height:1.42rem}.review-links{font-size:.89rem}.review-links a{min-height:40px}}
 @media(forced-colors:active){.hero-title em,.hero-copy .edition-label{color:CanvasText}}
+
+/* Northbank exercise and the existing public film series. */
+.case-question,.case-films{background:#121213;color:#faf6ef;padding-block:clamp(3.6rem,7vw,7rem);scroll-margin-top:74px}
+.case-question .frame{display:grid;align-items:center;grid-template-columns:.95fr 1.05fr;gap:clamp(2.25rem,7vw,7.5rem)}
+.case-kicker{font-size:.75rem;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:#ffab7e}
+.case-question h2,.case-films h2{font-family:"Review Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(3.2rem,5.8vw,6rem);line-height:1.02;margin:1.2rem 0 1.45rem;letter-spacing:-.02em;color:inherit}
+.case-question p:not(.case-kicker),.film-shelf p{font-size:1.05rem;line-height:1.56;color:#d0cac4;max-width:51ch}
+.case-question a,.film-shelf article>a{font-size:.98rem;display:inline-block;margin-top:1.05rem;color:#ffac80;text-decoration:underline;text-underline-offset:.28rem;text-decoration-color:#916951}
+.case-answer button{font:inherit;font-size:1.02rem;font-weight:530;line-height:1.36;display:flex;align-items:center;gap:.9rem;background:#1e1e1f;color:#faf6ef;border:1px solid #434140;text-align:left;width:100%;padding:1rem;margin:0 0 .58rem;border-radius:12px;cursor:pointer}
+.case-answer button span{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:50%;background:#333233;color:#ffc9ac;font-size:.86rem;font-weight:700}
+.case-answer button:hover{border-color:#edb998}
+.case-answer button[aria-pressed=true]{border-color:#ff985e;background:#33251e}
+.case-answer button[aria-pressed=true] span{background:#ffa26e;color:#180f0b}
+.case-answer button:focus-visible,.case-films video:focus-visible{outline:3px solid #ffbd9b;outline-offset:3px}
+.case-reason{padding-top:.65rem;min-height:6.8rem}
+.case-reason a{margin-top:.45rem}.case-reason a[hidden]{display:none}
+.case-films{background:#181819}
+.film-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.6vw,2.8rem);margin-top:2.4rem}
+.film-shelf video{width:100%;aspect-ratio:16/9;height:auto;display:block;object-fit:cover;border-radius:12px;border:1px solid #464544;background:#101010}
+.film-shelf h3{font-size:clamp(1.23rem,1.85vw,1.65rem);font-weight:570;line-height:1.2;margin:1.4rem 0 .6rem;color:inherit;letter-spacing:-.02em}
+.film-shelf p{font-size:.98rem}
+@media(max-width:820px){.case-question .frame,.film-shelf{grid-template-columns:minmax(0,1fr);gap:2.2rem}.case-reason{min-height:0}.film-shelf article{max-width:36rem}}
+@media(forced-colors:active){.case-answer button[aria-pressed=true]{outline:3px solid Highlight}}
