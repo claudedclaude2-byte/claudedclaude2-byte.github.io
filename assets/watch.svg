@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" role="img" aria-label="Watch the films">
+ <rect x=".75" y=".75" width="210.5" height="46.5" rx="11" fill="#2c201b" stroke="#ff955d" stroke-width="1.5"/>
+ <g color="#ffffff"><rect x="16" y="16" width="20" height="16" rx="3" stroke="currentColor" fill="none" stroke-width="2"/><path d="M24 20 30 24 24 28Z" fill="currentColor"/><text x="45" y="29.5" font-family="Segoe UI,Arial,sans-serif" font-weight="bold" font-size="16" fill="currentColor">Watch the films</text>
+ <path stroke="currentColor" fill="none" stroke-width="2" d="m184 29 10-10m-10 0h10v10"/></g>
+</svg>

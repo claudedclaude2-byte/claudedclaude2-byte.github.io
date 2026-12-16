@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" role="img" aria-label="Try the case">
+ <rect x=".75" y=".75" width="210.5" height="46.5" rx="11" fill="#ff955d" stroke="#ff955d" stroke-width="1.5"/>
+ <g color="#091329"><path d="M20 15 34 24 20 33Z" fill="currentColor"/><text x="45" y="29.5" font-family="Segoe UI,Arial,sans-serif" font-weight="bold" font-size="16" fill="currentColor">Try the case</text>
+ <path stroke="currentColor" fill="none" stroke-width="2" d="m184 29 10-10m-10 0h10v10"/></g>
+</svg>
